@@ -1,0 +1,376 @@
+---
+title: Page settings - Ornadoc
+seo:
+  description: Ornadoc page settings - every front matter and .ornarc key for themes, colors, fonts, layout, SEO, favicon and website defaults.
+  url: https://ornadoc.com/docs/page-settings/
+---
+::: include file:/_nav.orna
+
+::: container
+::: include file:/docs/_docnav.orna
+
+# Page settings
+
+The front matter is the part between two `---` lines at the very top of the file. It sets up the whole page. All keys are optional.
+
+```yaml
+---
+title: Quarterly report
+theme:
+  name: auto
+  accent: "#db2777"
+pdf:
+  size: A4
+  footer-right: Page {page} of {pages}
+vars:
+  company: Acme Corp
+---
+```
+
+`title` and `layout` stand on their own. Everything else sits in a group, indented by two spaces under its name: `theme:` for the look, `pdf:` for PDF pages, `vars:` for your own values, `seo:` for search and link previews, and `card:` for the page's card in a [`::: pages`](/docs/blocks.orna#pages) list. Because your values have their own group, a variable can have any name, even `theme` or `title`.
+
+Settings that many documents share belong in a [shared settings file](#shared-settings-ornarc), not in each document.
+
+::: toc depth:2 title:"On this page"
+
+## Page
+
+| Key | Example | What it does |
+|-----|---------|--------------|
+| `title` | `Quarterly report` | Browser tab title, PDF title, `{title}` in headers |
+| `layout` | `slides` | Makes the file a [slide deck](/docs/reports.orna#slides) |
+| `permalink` | `/about/` | The page's address on a built website, from the site root. See [Page addresses](#page-addresses) |
+| `draft` | `true` | Leaves the page out of `orna build`; preview still shows it, with a Draft badge. See [Drafts](#drafts) |
+
+### Drafts
+
+Mark a page `draft: true` while you write it:
+
+````
+---
+title: Launch announcement
+draft: true
+---
+````
+
+- **`orna build`** renders the page, so a broken draft still fails the build, but does not write it: it gets no HTML file, is left out of the search index and of [`::: pages`](#card-in-a-list-of-pages) cards. The build reports how many drafts it left out.
+- **`orna preview`** and single-file builds show the page as usual, with a **Draft** badge in the top-right corner.
+
+Links from published pages to a draft are broken in the built site until you publish it: remove the line (or set `draft: false`) when it is ready. `draft` takes only `true` or `false`.
+
+## Search and link previews
+
+Put these under `seo:`, indented, so search engines show a good summary and links shared in Slack, LinkedIn or X get a preview card. All are optional; leave out `seo:` and the page has only its title.
+
+````
+---
+title: Pricing - Acme
+seo:
+  description: Plans and prices for teams of every size.
+  keywords: pricing, plans, teams
+  author: Acme Corp
+  image: https://acme.com/img/pricing-card.png
+  url: https://acme.com/pricing.html
+  lang: en
+  robots: noindex
+---
+````
+
+| Key under `seo:` | Example | What it does |
+|-----|---------|--------------|
+| `description` | `Plans and prices for teams` | The summary under the title in search results and link previews |
+| `keywords` | `pdf, reports, slides` | Keywords for the page |
+| `author` | `Ana Pop` | Who wrote it |
+| `image` | `https://example.com/card.png` | The picture on link previews. Use a full `https://` address, about 1200x630 |
+| `url` | `https://example.com/pricing.html` | The page's public address, so search engines count copies of it as one page |
+| `lang` | `en` `de` `pt-BR` | The page's language (default `en`), for search engines and screen readers |
+| `robots` | `noindex` | Keeps the page out of search results |
+
+The page `title` is used for the preview title. To set defaults for every page, and a favicon, use [`website:`](#defaults-for-a-whole-website).
+
+### Defaults for a whole website
+
+In the [shared settings file](#shared-settings-ornarc), a `website:` group sets the site's name and icon, and the search and preview values for every page that does not set its own. A page's `seo:` keys win one by one: a page with only `seo: description` still gets the website's `image` and `author`.
+
+````
+# .ornarc at the top of the site
+website:
+  name: Acme
+  favicon: /favicon.svg
+  description: Reports, slides and docs from Acme.
+  image: https://acme.com/img/card.png
+  author: Acme Corp
+  lang: en
+````
+
+| Key under `website:` | What it does |
+|-----|---------|
+| `name` | The site's name, shown on link previews |
+| `favicon` | The icon in the browser tab: an `.svg`, `.png` or `.ico` file. `/favicon.svg` works from every page |
+| `description`, `keywords`, `author`, `image`, `lang`, `robots` | Used on every page that does not set the same key under `seo:` |
+| `noindex` | Keeps some pages out of search results: a comma-separated list of folders (`examples/`), pages (`about.orna`) or patterns (`drafts/*.orna`), from the site's top folder. See [Hide pages from search](#hide-pages-from-search) |
+| `clean-urls` | `true`: pages get addresses like `/about/` instead of `/about.html`. See [Page addresses](#page-addresses) |
+
+`url` has no website default: every page has its own address. The [sitemap plugin](/plugins/sitemap.orna) reads `url` under `website:` as the site's address, for pages without their own.
+
+### Hide pages from search
+
+To keep one page out of search results, give it `robots: noindex` under `seo:`. To hide a whole group of pages, list them once under `website:` in the `.ornarc`:
+
+````
+website:
+  noindex: examples/, drafts/*.orna, thank-you.orna
+````
+
+- A folder ends in `/` and covers every page under it, subfolders too.
+- `*` matches any part of one name: `drafts/*.orna` covers `drafts/a.orna` but not `drafts/old/b.orna`.
+- The listed pages get `<meta name="robots" content="noindex">`, and the [sitemap plugin](/plugins/sitemap.orna) leaves them out.
+- A page's own `seo: robots` wins, so one page in a hidden folder can still be indexed with `robots: index, follow`.
+- When you build a single file, only page names and patterns match, not folders.
+
+### Page addresses
+
+By default `orna build` writes `about.md` as `about.html`, and links to it point to `about.html`. With `clean-urls: true` under `website:`, it writes `about/index.html` and links point to `about/`, so the address bar shows `/about/`. `index.md` in a folder stays that folder's address (`docs/index.md` is `/docs/`).
+
+````
+# .ornarc at the top of the site
+website:
+  clean-urls: true
+````
+
+A page can choose its own address with `permalink` in its front matter, whatever its file name or folder:
+
+````
+---
+title: Hello world
+permalink: /hello/
+---
+````
+
+| `permalink` | Written as | Linked as |
+|-----|---------|---------|
+| `/hello/` | `hello/index.html` | `hello/` |
+| `/hello` | `hello.html`, or `hello/index.html` with `clean-urls` | `hello.html` or `hello/` |
+| `/blog/hello.html` | `blog/hello.html` | `blog/hello.html` |
+| `/` | `index.html` | the home page |
+
+Keep linking to the source file (`[Hello](blog/hello.md)`): every link, `::: pages` card and search result follows the page's address, and the page's own relative links and pictures still work after it moves. A permalink starts with `/` and uses letters, digits and `. _ ~ / -`; two pages with the same address stop the build.
+
+::: box warning title:"Things to know"
+- **Clean addresses need a web server.** The server opens `about/index.html` for `/about/` (GitHub Pages, Netlify, nginx and `orna preview` all do). Opened from disk with `file://`, links to folders show a file listing instead of the page.
+- **A page cannot take the place of a file.** If a page's address gives the same path as a file that is copied as is (`permalink: /hello.html` next to an existing `hello.html`), `orna build` stops and names both, `orna check` reports it and `orna preview` shows the error instead of the page. Change the permalink or rename the file.
+:::
+
+## Card in a list of pages
+
+A [`::: pages`](/docs/blocks.orna#pages) block shows a card for every page in its folder. Put these under `card:` to choose what this page's card shows. All are optional; the card's title is the page `title`.
+
+```yaml
+---
+title: We launched
+card:
+  image: img/launch.jpg
+  icon: rocket
+  description: Three months of work, one big day.
+---
+```
+
+| Key under `card:` | Example | What it does |
+|-------------------|---------|--------------|
+| `image` | `img/launch.jpg` | Picture across the top of the card, relative to the page's folder |
+| `icon` | `rocket` or `🚀` | Emoji above the title: an [emoji name](/docs/inline.orna) or the emoji itself |
+| `description` | `Three months of work` | Text under the title. Without it, the card uses `seo: description` |
+
+## Theme: colors and fonts
+
+````
+---
+theme:
+  name: dark
+  accent: "#f472b6"
+  font-family: Georgia, serif
+  --brand: "#db2777"
+---
+````
+
+| Key under `theme:` | Example | What it does |
+|-----|---------|--------------|
+| `name` | `light` `dark` `auto` `sepia` `ocean` | Color theme (default `light`). `auto` follows the reader's system. Every theme has a light and a dark mode for the [theme-toggle](/docs/blocks.orna#theme-toggle) button |
+| `max-width` | `960px` | Width of the text column (default 820px) |
+| `font-family` | `"Georgia, serif"` | Font of the page |
+| `background`, `background-color` | `"#0f172a"`, `"linear-gradient(#fff, #eef)"` | Page background |
+| `background-image` | `paper.jpg` | Page background image, drawn over the background color. In PDFs it covers the margins too |
+| `background-size` | `cover` (default), `contain`, `40px` | Image size |
+| `background-position` | `center` (default), `top`, `left bottom` | Image position |
+| `background-repeat` | `no-repeat` (default), `repeat` | `repeat` tiles a small pattern image |
+| `background-attachment` | `fixed` (default), `scroll` | `fixed` keeps the image still while the page scrolls |
+| `color` | `"#1f2933"` | Text color |
+| `accent` | `"#6d28d9"` | Links, buttons, badges, chart highlights |
+| `--name` | `--brand: "#db2777"` | Your own CSS variable, used as `var(--brand)` in any [property](/docs/properties.orna) |
+
+Themes are sets of variables you can also use in properties: `var(--page-bg)`, `var(--text)`, `var(--muted)`, `var(--accent)`, `var(--surface)`, `var(--surface-2)`, `var(--border)` and `var(--code-bg)`. Using them, a block looks right in both light and dark themes:
+
+````
+::: card background-color:var(--surface-2) border-color:var(--accent)
+Readable in every theme.
+:::
+````
+
+Values can be quoted or not: `accent: #db2777` and `accent: "#db2777"` are the same.
+
+## PDF pages
+
+````
+---
+pdf:
+  size: A4 landscape
+  margin: 18mm 20mm
+  header-left: "{title}"
+  footer-right: Page {page} of {pages}
+---
+````
+
+| Key under `pdf:` | Example | What it does |
+|-----|---------|--------------|
+| `size` | `A3`-`A6` `B4` `B5` `letter` `legal` `ledger` `"A4 landscape"` `"210mm 297mm"` `"8.5in 11in"` | Paper size (default A4). Add `landscape` or `portrait` to a named size |
+| `margin` | `16mm` `"18mm 20mm"` | Page margins (default 16mm 18mm) |
+| `header`, `header-left`, `header-right` | `{title}` | Text at the top of every page |
+| `footer`, `footer-left`, `footer-right` | `Page {page} of {pages}` | Text at the bottom of every page |
+
+In headers and footers, `{title}` is the title, `{page}` the page number, `{pages}` the page count, and `{{name}}` any variable. A [`cover`](/docs/blocks.orna#cover) page has no header or footer.
+
+## Variables
+
+Your own values go under `vars:`. Write `{{name}}` anywhere in the text, and in headers and footers. `{{title}}` is the title, unless `vars:` has its own `title`.
+
+````
+---
+vars:
+  client: Acme Corp
+  theme: Winter sale
+---
+Prepared for {{client}} - {{theme}}.
+````
+
+A key outside a group that Ornadoc does not know is an error that says where it belongs, so a typo never turns silently into a variable.
+
+## Custom CSS, page ids and classes
+
+Optional: a `custom.css` file changes any part of the output. Ornadoc adds it after its own styles, so your rules win. Without one, nothing changes.
+
+Ornadoc looks for it in the document's folder, then in the website's top folder, then next to the `.ornarc` in use. A brand folder with a `.ornarc` and a `custom.css` styles every project that uses it.
+
+Every page gets one `id`, on its `<main>`, from its file name and folder. Every block gets a class for its kind, `orna-` and the block's name. Together they pick out one kind of block on one page:
+
+| Source | Selector |
+|--------|----------|
+| `report.orna` | `#page-report` |
+| `docs/intro.md` in a website | `#page-docs-intro` |
+| `::: card`, `::: box`, `::: alert` | `.orna-card`, `.orna-box`, `.orna-alert` |
+| `` ```csv ``, `` ```excel `` | `.orna-csv`, `.orna-excel` |
+| a plugin block `::: note` | `.orna-note` |
+| `::: box id:promo` | `#promo` - an id you set yourself, for one item or an in-page link |
+
+```css
+/* custom.css */
+h1 { letter-spacing: -0.02em; }
+.orna-card { border-radius: 4px; }                 /* every card */
+#page-docs-intro .orna-card { border: 2px solid var(--accent); } /* cards on one page */
+#promo { background: #fef3c7; }                    /* one block */
+```
+
+- Page ids don't change when you add or move blocks. A website build stops with an error if two pages would get the same id (`docs/intro.md` and `docs-intro.md`). A document read from stdin has no file name, so no page id.
+- The page colors are CSS variables (`--accent`, `--text`, `--page-bg`).
+- Treat it like the `.ornarc`: CSS from it is trusted.
+
+### Dark mode
+
+The page's `<html>` has `data-theme="light"` or `data-theme="dark"`, so dark-mode rules start with `[data-theme=dark]`. They also follow the [theme-toggle](/docs/blocks.orna#theme-toggle) button. Change the colors with variables, or style any block:
+
+```css
+/* custom.css */
+[data-theme=dark] { --accent: #a5b4fc; --page-bg: #0b1020; }
+[data-theme=dark] #promo { background: #422006; }
+[data-theme=dark] img.logo { filter: invert(1); }
+```
+
+With `name: auto` under `theme:`, a small script sets `data-theme`. If the reader turns JavaScript off, the page still follows their system colors, but the `[data-theme=dark]` rules are skipped. During PDF export, its `url()` and `@import` links are downloaded.
+
+## Conditions and loops
+
+Go template actions, as in Helm, work in the text. `.name` is a value from `vars:` (in the front matter or the `.ornarc`), and `.title` is the title.
+
+````
+---
+vars:
+  env: prod
+  draft: false
+  regions: EU, US, Asia
+---
+{{ if eq .env "prod" }}
+::: box success
+Live numbers.
+:::
+{{ else }}
+Test data - do not share.
+{{ end }}
+
+{{ if not .draft }}Approved by {{ .owner | default "the team" }}.{{ end }}
+
+{{ range split "," .regions }}
+- {{ . }}{{ end }}
+````
+
+- Logic: `if`, `else if`, `else`, `with`, `range`, `and`, `or`, `not`, `eq`, `ne`, `len`. For names with `-`, use `index . "valid-until"`.
+- Functions: `default`, `empty`, `upper`, `lower`, `trim`, `contains`, `hasPrefix`, `hasSuffix`, `replace`, `split`, `join`.
+- `true` and `false` are real booleans, so `draft: false` is false. A missing value is empty.
+- Code blocks and inline code are not run, so you can still show Helm or Go templates. `{{name}}` keeps working.
+- Included files run with the page's values.
+- Limits, so a document can't slow a build down: templates can't read files or the environment; `range` works only over `split` (1,000 items each, 10,000 on a page, two levels deep); range bodies hold 10,000 characters in all; functions read at most 100 MB per page; the output is capped at 10 MB; and `printf`, `print`, `html`, `js`, `lt`, `gt`, `define` and `template` are not available.
+
+## Shared settings (.ornarc)
+
+Optionally, keep your colors, fonts, variables, headers and page setup in one `.ornarc` file, and every document uses them. Without one, nothing changes: each document uses its own front matter and the defaults. It has the same `key: value` lines as the front matter, without the `---` lines. Lines starting with `#` are comments.
+
+````
+# Acme brand: every document below this folder uses it
+theme:
+  name: auto
+  accent: #6d28d9
+  --brand: #be185d
+  font-family: Inter, system-ui, sans-serif
+pdf:
+  footer-right: {{company}} - page {page} of {pages}
+vars:
+  company: Acme Corp
+````
+
+A document then needs no settings at all, and `{{company}}` and `var(--brand)` just work.
+
+::: grid 3
+::: card title:"Nearest file"
+Ornadoc uses the nearest `.ornarc` in the document's folder or a folder above it. One file at the top of your projects folder styles all of them.
+:::
+::: card title:"One file for everything"
+Keep it anywhere and point to it with `-config ~/brand.ornarc`, or set `ORNA_CONFIG=~/brand.ornarc` once: the command line, the preview and the VS Code extension all use it.
+:::
+::: card title:"Documents still decide"
+A document's own front matter wins, key by key: it can change `accent` under `theme:` and keep everything else.
+:::
+:::
+
+### Full example
+
+Every setting, with its default value. Commented lines (`#`) show the settings that are off or set by the theme. Get your own copy to edit with:
+
+```
+orna config -o .ornarc
+```
+
+::: include file:_default-ornarc.orna
+
+Values are checked like front matter, and errors name the file. A website never publishes its `.ornarc`; this website uses one for the `auto` theme and its page width. Don't put secrets in it: any document using it can show its variables.
+
+:::
+
+::: include file:/_footer.orna

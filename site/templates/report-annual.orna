@@ -1,0 +1,63 @@
+---
+title: Annual report
+theme:
+  max-width: 960px
+  name: light
+  accent: "#7c3aed"
+  font-family: "Inter, system-ui, sans-serif"
+pdf:
+  size: A4
+  header-left: "{{company}} · {title} {{year}}"
+  footer-right: Page {page} of {pages}
+vars:
+  company: Your Company
+  year: 2027
+---
+::: cover background:"linear-gradient(135deg, #1e1b4b, #7c3aed)" color:white
+![Ornadoc](logo-white.svg)
+
+# Annual report {{year}}
+
+### {{company}}
+
+A year of growth, in three pages.
+:::
+
+## Letter from the CEO
+
+This was the year we doubled down on what our customers love. Revenue grew **38%**, we opened two offices and our team grew to 140 people. Thank you for your trust.
+
+::: grid 3
+::: card title:"Revenue" border-top:"4px solid #7c3aed"
+**$18.4M** :badge[+38%]{success}
+:::
+::: card title:"Customers" border-top:"4px solid #db2777"
+**2 140** :badge[+52%]{success}
+:::
+::: card title:"Team" border-top:"4px solid #0891b2"
+**140** people in 3 offices
+:::
+:::
+
+::: chart line title:"Revenue by quarter (M$)" colors:"#7c3aed,#c4b5fd"
+labels: Q1, Q2, Q3, Q4
+2026: 2.8, 3.1, 3.4, 4.0
+2027: 3.9, 4.3, 4.8, 5.4
+:::
+
+::: pagebreak
+
+## Highlights of the year
+
+::: timeline
+- **March** - Launched the mobile app.
+- **June** - Opened the Berlin office.
+- **September** - Passed 2 000 customers.
+- **December** - SOC 2 Type II certified.
+:::
+
+## Looking ahead
+
+::: box tip title:"Our goal for next year"
+Reach $25M in revenue and open in two new markets.
+:::

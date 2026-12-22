@@ -1,0 +1,41 @@
+---
+title: Ember - product launch template
+layout: slides
+theme:
+  name: dark
+  background-color: "#0c0a09"
+  color: "#fafaf9"
+  accent: "#f97316"
+  font-family: "Impact, 'Arial Black', sans-serif"
+vars:
+  product: Product X
+---
+::: center
+:span[Introducing]{color:#f97316 letter-spacing:6px text-transform:uppercase}
+
+# {{product}}
+
+### Faster. Lighter. Yours.
+
+![Ornadoc](logo-white.svg)
+:::
+
+---
+
+## Why you will love it
+
+::: grid 3
+::: card title:"⚡ 2x faster" background-color:"#1c1917" border-color:"#f97316"
+Rebuilt from the ground up.
+:::
+::: card title:"🪶 40% lighter" background-color:"#1c1917" border-color:"#f97316"
+Goes everywhere you go.
+:::
+::: card title:"🔒 Private" background-color:"#1c1917" border-color:"#f97316"
+Your data never leaves your device.
+:::
+:::
+
+::: center
+**Available today** · from $49
+:::

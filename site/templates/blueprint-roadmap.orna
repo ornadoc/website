@@ -1,0 +1,42 @@
+---
+title: Blueprint - product roadmap template
+layout: slides
+theme:
+  name: dark
+  background-color: "#0c2340"
+  color: "#e0f2fe"
+  accent: "#38bdf8"
+vars:
+  product: Your Product
+  year: 2027
+---
+![Ornadoc](logo-white.svg)
+
+# {{product}} roadmap {{year}}
+
+### Where we are going, and in what order
+
+---
+
+## Now · Next · Later
+
+::: grid 3
+::: card title:"🔨 Now" background-color:"rgba(56,189,248,.12)" border-color:"#38bdf8"
+- Single sign-on
+- Faster search
+:::
+::: card title:"🧭 Next" background-color:"rgba(56,189,248,.06)" border-color:"#0ea5e9" border-style:dashed
+- Mobile app
+- Public API
+:::
+::: card title:"🔭 Later" background-color:"transparent" border-color:"#475569" border-style:dotted
+- Marketplace
+- Offline mode
+:::
+:::
+
+::: timeline
+- **Q1** - SSO and search
+- **Q2** - Mobile beta
+- **Q3** - Public API
+:::

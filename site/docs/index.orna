@@ -1,0 +1,107 @@
+---
+title: Documentation - Ornadoc
+seo:
+  description: Ornadoc documentation - guides for reports, data, slides and websites, and a full reference of blocks, properties and settings.
+  url: https://ornadoc.com/docs/
+---
+::: include file:/_nav.orna
+
+::: container
+::: include file:/docs/_docnav.orna
+
+# Documentation
+
+Everything Ornadoc can do, from your first document to writing your own blocks. New here? Start with [Get started](/docs/getting-started.orna).
+
+Stuck? See [FAQ & troubleshooting](/docs/faq.orna).
+
+Looking for finished documents to start from? See the [templates](/templates/index.orna) and [examples](/examples.orna).
+
+## Guides
+
+::: grid 3
+::: card title:":fa[rocket] Get started"
+Install, write and build your first document, preview it live, check it in CI.
+
+[Read →](/docs/getting-started.orna)
+:::
+::: card title:":fa[robot] Write with AI"
+Let Claude, ChatGPT or a coding agent write designed reports: prompts and a cheat sheet.
+
+[Read →](/docs/ai.orna)
+:::
+::: card title:":fa[pen-nib] Basics"
+Blocks, attributes, inline elements, variables and page settings in ten minutes.
+
+[Read →](/docs/syntax.orna)
+:::
+::: card title:":fa[chart-column] Data & charts"
+Charts, sortable tables from CSV and Excel, diagrams, math and API docs.
+
+[Read →](/docs/data.orna)
+:::
+::: card title:":fa[print] Reports & slides"
+Themes, PDF page setup, covers, headers and footers, slide decks.
+
+[Read →](/docs/reports.orna)
+:::
+::: card title:":fa[globe] Websites"
+Turn a folder of `.orna` files into a site with navigation and search.
+
+[Read →](/docs/sites.orna)
+:::
+::: card title:":fa[puzzle-piece] Plugins and extending"
+Add diagrams, icons and a sitemap with ready-made plugins, or write your own blocks and themes.
+
+[Plugins →](/plugins/index.orna) · [Developers →](/dev/index.orna)
+:::
+:::
+
+## Reference
+
+::: grid 3
+::: card title:":fa[cubes] Blocks"
+Every `:::` block with its options and an example.
+
+[Open →](/docs/blocks.orna)
+:::
+::: card title:":fa[code] Fenced blocks"
+`csv`, `excel`, `math`, `openapi`, code highlighting, and `mermaid` with a [plugin](/plugins/mermaid.orna).
+
+[Open →](/docs/fences.orna)
+:::
+::: card title:":fa[font] Typography"
+Everything you write in the text, Markdown included, each with its source and result side by side.
+
+[Open →](/docs/typography.orna)
+:::
+::: card title:":fa[tag] Inline elements"
+Badges, keys, highlights, styled words, icons, variables and math.
+
+[Open →](/docs/inline.orna)
+:::
+::: card title:":fa[palette] Properties"
+The CSS properties blocks accept, and the values allowed.
+
+[Open →](/docs/properties.orna)
+:::
+::: card title:":fa[gear] Page settings"
+Every front matter key: themes, colors, PDF pages, layout, variables.
+
+[Open →](/docs/page-settings.orna)
+:::
+::: card title:"⌨️ Command line"
+`build`, `check` and `preview`, their flags and exit codes.
+
+[Open →](/docs/cli.orna)
+:::
+::: card title:":fa[shield-halved] Safety & limits"
+What Ornadoc guarantees for untrusted documents, and what it does not do yet.
+
+[Open →](/docs/limits.orna)
+:::
+:::
+
+:::
+
+::: include file:/_footer.orna

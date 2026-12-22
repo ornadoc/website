@@ -1,0 +1,18 @@
+::: section id:topbar
+::: container
+::: nav
+- [![Ornadoc](/logo-white.svg)](/)
+- [Docs](/docs/index.orna)
+- [Examples](/examples.orna)
+- [Templates](/templates/index.orna)
+- [Plugins](/plugins/index.orna)
+- [VS Code](/vscode.orna)
+- [Beta :badge[test it]{warning}](/beta.orna)
+::: theme-toggle
+:::
+:::
+:::
+
+::: container
+::: search placeholder:"Search the docs..."
+:::

@@ -1,0 +1,42 @@
+---
+title: Terminal - tech talk template
+layout: slides
+theme:
+  name: dark
+  background-color: "#0b1220"
+  color: "#d1fae5"
+  accent: "#22c55e"
+  font-family: "'JetBrains Mono', 'Fira Code', ui-monospace, monospace"
+vars:
+  speaker: Your Name
+---
+:span[$ whoami]{color:#22c55e}
+
+# Shipping faster with plain text
+
+### {{speaker}} · Platform team
+
+![Ornadoc](logo-white.svg)
+
+---
+
+## The build in one command
+
+```bash
+orna check docs/
+orna build docs/ -o dist/
+```
+
+::: box tip title:"Why it matters"
+Docs are checked in CI like code: a broken link fails the build.
+:::
+
+---
+
+## Before → after
+
+| Step | Before | After |
+|------|--------|-------|
+| Write | Word, by email | Markdown, in git |
+| Review | Comments in a PDF | Pull request |
+| Publish | 2 days | 1 minute |

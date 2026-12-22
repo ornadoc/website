@@ -1,0 +1,45 @@
+---
+title: Technical white paper
+theme:
+  max-width: 960px
+  name: light
+  accent: "#2563eb"
+  font-family: "'Source Serif Pro', Georgia, serif"
+pdf:
+  size: letter
+  header-right: "{title}"
+  footer-right: "{page}"
+vars:
+  topic: Cutting cloud costs by 40%
+  author: Engineering team
+---
+::: cover background:"#0f172a" color:"#e2e8f0"
+![Ornadoc](logo-white.svg)
+
+:span[WHITE PAPER]{letter-spacing:5px color:#60a5fa}
+
+# {{topic}}
+
+{{author}} · December 2027
+:::
+
+::: toc
+
+## Abstract
+
+We moved 120 services to right-sized instances and spot capacity. Monthly spend fell from **$410k to $246k** with no change in uptime.
+
+## Method
+
+::: steps
+1. **Measure** - tag every resource with its team and service.
+2. **Right-size** - shrink instances with CPU below 20% for 14 days.
+3. **Shift** - move stateless workloads to spot capacity.
+:::
+
+## Results
+
+::: chart bar title:"Monthly spend (k$)" colors:"#2563eb" lines:"Target: 260"
+labels: Jun, Jul, Aug, Sep, Oct, Nov
+Spend: 410, 372, 318, 284, 255, 246
+:::

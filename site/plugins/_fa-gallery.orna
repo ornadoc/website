@@ -1,0 +1,224 @@
+::: grid 3
+::: card title:"Interface"
+:fa[house]{font-size:1.25em width:1.5em} `house`\
+:fa[magnifying-glass]{font-size:1.25em width:1.5em} `magnifying-glass`\
+:fa[bars]{font-size:1.25em width:1.5em} `bars`\
+:fa[xmark]{font-size:1.25em width:1.5em} `xmark`\
+:fa[check]{font-size:1.25em width:1.5em} `check`\
+:fa[plus]{font-size:1.25em width:1.5em} `plus`\
+:fa[minus]{font-size:1.25em width:1.5em} `minus`\
+:fa[gear]{font-size:1.25em width:1.5em} `gear`\
+:fa[sliders]{font-size:1.25em width:1.5em} `sliders`\
+:fa[filter]{font-size:1.25em width:1.5em} `filter`\
+:fa[ellipsis]{font-size:1.25em width:1.5em} `ellipsis`\
+:fa[arrow-right]{font-size:1.25em width:1.5em} `arrow-right`\
+:fa[arrow-left]{font-size:1.25em width:1.5em} `arrow-left`\
+:fa[arrow-up-right-from-square]{font-size:1.25em width:1.5em} `arrow-up-right-from-square`\
+:fa[link]{font-size:1.25em width:1.5em} `link`\
+:fa[share-nodes]{font-size:1.25em width:1.5em} `share-nodes`\
+:fa[download]{font-size:1.25em width:1.5em} `download`\
+:fa[upload]{font-size:1.25em width:1.5em} `upload`
+:::
+::: card title:"Status"
+:fa[circle-check]{font-size:1.25em width:1.5em} `circle-check`\
+:fa[circle-xmark]{font-size:1.25em width:1.5em} `circle-xmark`\
+:fa[circle-info]{font-size:1.25em width:1.5em} `circle-info`\
+:fa[circle-exclamation]{font-size:1.25em width:1.5em} `circle-exclamation`\
+:fa[triangle-exclamation]{font-size:1.25em width:1.5em} `triangle-exclamation`\
+:fa[circle-question]{font-size:1.25em width:1.5em} `circle-question`\
+:fa[bell]{font-size:1.25em width:1.5em} `bell`\
+:fa[flag]{font-size:1.25em width:1.5em} `flag`\
+:fa[star]{font-size:1.25em width:1.5em} `star`\
+:fa[heart]{font-size:1.25em width:1.5em} `heart`\
+:fa[thumbs-up]{font-size:1.25em width:1.5em} `thumbs-up`\
+:fa[thumbs-down]{font-size:1.25em width:1.5em} `thumbs-down`\
+:fa[fire]{font-size:1.25em width:1.5em} `fire`\
+:fa[bolt]{font-size:1.25em width:1.5em} `bolt`
+:::
+::: card title:"Files and writing"
+:fa[file]{font-size:1.25em width:1.5em} `file`\
+:fa[file-lines]{font-size:1.25em width:1.5em} `file-lines`\
+:fa[file-pdf]{font-size:1.25em width:1.5em} `file-pdf`\
+:fa[file-excel]{font-size:1.25em width:1.5em} `file-excel`\
+:fa[file-word]{font-size:1.25em width:1.5em} `file-word`\
+:fa[file-csv]{font-size:1.25em width:1.5em} `file-csv`\
+:fa[file-code]{font-size:1.25em width:1.5em} `file-code`\
+:fa[file-image]{font-size:1.25em width:1.5em} `file-image`\
+:fa[folder]{font-size:1.25em width:1.5em} `folder`\
+:fa[folder-open]{font-size:1.25em width:1.5em} `folder-open`\
+:fa[book]{font-size:1.25em width:1.5em} `book`\
+:fa[bookmark]{font-size:1.25em width:1.5em} `bookmark`\
+:fa[clipboard]{font-size:1.25em width:1.5em} `clipboard`\
+:fa[copy]{font-size:1.25em width:1.5em} `copy`\
+:fa[print]{font-size:1.25em width:1.5em} `print`\
+:fa[pen]{font-size:1.25em width:1.5em} `pen`\
+:fa[pen-nib]{font-size:1.25em width:1.5em} `pen-nib`\
+:fa[highlighter]{font-size:1.25em width:1.5em} `highlighter`\
+:fa[paperclip]{font-size:1.25em width:1.5em} `paperclip`
+:::
+::: card title:"Data and business"
+:fa[chart-line]{font-size:1.25em width:1.5em} `chart-line`\
+:fa[chart-column]{font-size:1.25em width:1.5em} `chart-column`\
+:fa[chart-pie]{font-size:1.25em width:1.5em} `chart-pie`\
+:fa[chart-area]{font-size:1.25em width:1.5em} `chart-area`\
+:fa[table]{font-size:1.25em width:1.5em} `table`\
+:fa[database]{font-size:1.25em width:1.5em} `database`\
+:fa[calculator]{font-size:1.25em width:1.5em} `calculator`\
+:fa[coins]{font-size:1.25em width:1.5em} `coins`\
+:fa[money-bill]{font-size:1.25em width:1.5em} `money-bill`\
+:fa[credit-card]{font-size:1.25em width:1.5em} `credit-card`\
+:fa[wallet]{font-size:1.25em width:1.5em} `wallet`\
+:fa[cart-shopping]{font-size:1.25em width:1.5em} `cart-shopping`\
+:fa[bag-shopping]{font-size:1.25em width:1.5em} `bag-shopping`\
+:fa[store]{font-size:1.25em width:1.5em} `store`\
+:fa[receipt]{font-size:1.25em width:1.5em} `receipt`\
+:fa[briefcase]{font-size:1.25em width:1.5em} `briefcase`\
+:fa[building]{font-size:1.25em width:1.5em} `building`\
+:fa[handshake]{font-size:1.25em width:1.5em} `handshake`
+:::
+::: card title:"People and messages"
+:fa[user]{font-size:1.25em width:1.5em} `user`\
+:fa[users]{font-size:1.25em width:1.5em} `users`\
+:fa[user-group]{font-size:1.25em width:1.5em} `user-group`\
+:fa[id-card]{font-size:1.25em width:1.5em} `id-card`\
+:fa[envelope]{font-size:1.25em width:1.5em} `envelope`\
+:fa[comment]{font-size:1.25em width:1.5em} `comment`\
+:fa[comments]{font-size:1.25em width:1.5em} `comments`\
+:fa[phone]{font-size:1.25em width:1.5em} `phone`\
+:fa[video]{font-size:1.25em width:1.5em} `video`\
+:fa[microphone]{font-size:1.25em width:1.5em} `microphone`\
+:fa[address-book]{font-size:1.25em width:1.5em} `address-book`\
+:fa[at]{font-size:1.25em width:1.5em} `at`\
+:fa[paper-plane]{font-size:1.25em width:1.5em} `paper-plane`
+:::
+::: card title:"Time and places"
+:fa[calendar]{font-size:1.25em width:1.5em} `calendar`\
+:fa[calendar-days]{font-size:1.25em width:1.5em} `calendar-days`\
+:fa[clock]{font-size:1.25em width:1.5em} `clock`\
+:fa[hourglass-half]{font-size:1.25em width:1.5em} `hourglass-half`\
+:fa[stopwatch]{font-size:1.25em width:1.5em} `stopwatch`\
+:fa[location-dot]{font-size:1.25em width:1.5em} `location-dot`\
+:fa[map]{font-size:1.25em width:1.5em} `map`\
+:fa[globe]{font-size:1.25em width:1.5em} `globe`\
+:fa[earth-europe]{font-size:1.25em width:1.5em} `earth-europe`\
+:fa[plane]{font-size:1.25em width:1.5em} `plane`\
+:fa[car]{font-size:1.25em width:1.5em} `car`\
+:fa[truck]{font-size:1.25em width:1.5em} `truck`\
+:fa[train]{font-size:1.25em width:1.5em} `train`\
+:fa[ship]{font-size:1.25em width:1.5em} `ship`
+:::
+::: card title:"Tech and security"
+:fa[code]{font-size:1.25em width:1.5em} `code`\
+:fa[terminal]{font-size:1.25em width:1.5em} `terminal`\
+:fa[laptop]{font-size:1.25em width:1.5em} `laptop`\
+:fa[desktop]{font-size:1.25em width:1.5em} `desktop`\
+:fa[mobile-screen]{font-size:1.25em width:1.5em} `mobile-screen`\
+:fa[server]{font-size:1.25em width:1.5em} `server`\
+:fa[cloud]{font-size:1.25em width:1.5em} `cloud`\
+:fa[wifi]{font-size:1.25em width:1.5em} `wifi`\
+:fa[microchip]{font-size:1.25em width:1.5em} `microchip`\
+:fa[bug]{font-size:1.25em width:1.5em} `bug`\
+:fa[robot]{font-size:1.25em width:1.5em} `robot`\
+:fa[lock]{font-size:1.25em width:1.5em} `lock`\
+:fa[lock-open]{font-size:1.25em width:1.5em} `lock-open`\
+:fa[key]{font-size:1.25em width:1.5em} `key`\
+:fa[shield-halved]{font-size:1.25em width:1.5em} `shield-halved`\
+:fa[fingerprint]{font-size:1.25em width:1.5em} `fingerprint`\
+:fa[eye]{font-size:1.25em width:1.5em} `eye`\
+:fa[eye-slash]{font-size:1.25em width:1.5em} `eye-slash`\
+:fa[puzzle-piece]{font-size:1.25em width:1.5em} `puzzle-piece`\
+:fa[cubes]{font-size:1.25em width:1.5em} `cubes`
+:::
+::: card title:"Media and ideas"
+:fa[image]{font-size:1.25em width:1.5em} `image`\
+:fa[camera]{font-size:1.25em width:1.5em} `camera`\
+:fa[film]{font-size:1.25em width:1.5em} `film`\
+:fa[music]{font-size:1.25em width:1.5em} `music`\
+:fa[play]{font-size:1.25em width:1.5em} `play`\
+:fa[pause]{font-size:1.25em width:1.5em} `pause`\
+:fa[palette]{font-size:1.25em width:1.5em} `palette`\
+:fa[brush]{font-size:1.25em width:1.5em} `brush`\
+:fa[font]{font-size:1.25em width:1.5em} `font`\
+:fa[wand-magic-sparkles]{font-size:1.25em width:1.5em} `wand-magic-sparkles`\
+:fa[lightbulb]{font-size:1.25em width:1.5em} `lightbulb`\
+:fa[rocket]{font-size:1.25em width:1.5em} `rocket`\
+:fa[trophy]{font-size:1.25em width:1.5em} `trophy`\
+:fa[gift]{font-size:1.25em width:1.5em} `gift`\
+:fa[graduation-cap]{font-size:1.25em width:1.5em} `graduation-cap`\
+:fa[flask]{font-size:1.25em width:1.5em} `flask`
+:::
+::: card title:"Regular (outlined)"
+:fa[regular star]{font-size:1.25em width:1.5em} `regular star`\
+:fa[regular heart]{font-size:1.25em width:1.5em} `regular heart`\
+:fa[regular bell]{font-size:1.25em width:1.5em} `regular bell`\
+:fa[regular bookmark]{font-size:1.25em width:1.5em} `regular bookmark`\
+:fa[regular calendar]{font-size:1.25em width:1.5em} `regular calendar`\
+:fa[regular clock]{font-size:1.25em width:1.5em} `regular clock`\
+:fa[regular comment]{font-size:1.25em width:1.5em} `regular comment`\
+:fa[regular envelope]{font-size:1.25em width:1.5em} `regular envelope`\
+:fa[regular file]{font-size:1.25em width:1.5em} `regular file`\
+:fa[regular folder]{font-size:1.25em width:1.5em} `regular folder`\
+:fa[regular eye]{font-size:1.25em width:1.5em} `regular eye`\
+:fa[regular thumbs-up]{font-size:1.25em width:1.5em} `regular thumbs-up`\
+:fa[regular circle-check]{font-size:1.25em width:1.5em} `regular circle-check`\
+:fa[regular lightbulb]{font-size:1.25em width:1.5em} `regular lightbulb`\
+:fa[regular user]{font-size:1.25em width:1.5em} `regular user`\
+:fa[regular image]{font-size:1.25em width:1.5em} `regular image`
+:::
+::: card title:"Arrows and shapes"
+:fa[arrow-up]{font-size:1.25em width:1.5em} `arrow-up`\
+:fa[arrow-down]{font-size:1.25em width:1.5em} `arrow-down`\
+:fa[arrows-rotate]{font-size:1.25em width:1.5em} `arrows-rotate`\
+:fa[rotate-right]{font-size:1.25em width:1.5em} `rotate-right`\
+:fa[rotate-left]{font-size:1.25em width:1.5em} `rotate-left`\
+:fa[repeat]{font-size:1.25em width:1.5em} `repeat`\
+:fa[shuffle]{font-size:1.25em width:1.5em} `shuffle`\
+:fa[right-left]{font-size:1.25em width:1.5em} `right-left`\
+:fa[up-down-left-right]{font-size:1.25em width:1.5em} `up-down-left-right`\
+:fa[chevron-right]{font-size:1.25em width:1.5em} `chevron-right`\
+:fa[chevron-down]{font-size:1.25em width:1.5em} `chevron-down`\
+:fa[angles-right]{font-size:1.25em width:1.5em} `angles-right`\
+:fa[caret-right]{font-size:1.25em width:1.5em} `caret-right`\
+:fa[circle]{font-size:1.25em width:1.5em} `circle`\
+:fa[square]{font-size:1.25em width:1.5em} `square`\
+:fa[circle-play]{font-size:1.25em width:1.5em} `circle-play`\
+:fa[heart-pulse]{font-size:1.25em width:1.5em} `heart-pulse`
+:::
+::: card title:"Brands: code and cloud"
+:fa[brands github]{font-size:1.25em width:1.5em} `brands github`\
+:fa[brands gitlab]{font-size:1.25em width:1.5em} `brands gitlab`\
+:fa[brands git-alt]{font-size:1.25em width:1.5em} `brands git-alt`\
+:fa[brands docker]{font-size:1.25em width:1.5em} `brands docker`\
+:fa[brands linux]{font-size:1.25em width:1.5em} `brands linux`\
+:fa[brands apple]{font-size:1.25em width:1.5em} `brands apple`\
+:fa[brands windows]{font-size:1.25em width:1.5em} `brands windows`\
+:fa[brands android]{font-size:1.25em width:1.5em} `brands android`\
+:fa[brands golang]{font-size:1.25em width:1.5em} `brands golang`\
+:fa[brands js]{font-size:1.25em width:1.5em} `brands js`\
+:fa[brands python]{font-size:1.25em width:1.5em} `brands python`\
+:fa[brands php]{font-size:1.25em width:1.5em} `brands php`\
+:fa[brands node-js]{font-size:1.25em width:1.5em} `brands node-js`\
+:fa[brands rust]{font-size:1.25em width:1.5em} `brands rust`\
+:fa[brands java]{font-size:1.25em width:1.5em} `brands java`\
+:fa[brands npm]{font-size:1.25em width:1.5em} `brands npm`\
+:fa[brands markdown]{font-size:1.25em width:1.5em} `brands markdown`\
+:fa[brands aws]{font-size:1.25em width:1.5em} `brands aws`
+:::
+::: card title:"Brands: social and tools"
+:fa[brands google]{font-size:1.25em width:1.5em} `brands google`\
+:fa[brands slack]{font-size:1.25em width:1.5em} `brands slack`\
+:fa[brands discord]{font-size:1.25em width:1.5em} `brands discord`\
+:fa[brands x-twitter]{font-size:1.25em width:1.5em} `brands x-twitter`\
+:fa[brands linkedin]{font-size:1.25em width:1.5em} `brands linkedin`\
+:fa[brands youtube]{font-size:1.25em width:1.5em} `brands youtube`\
+:fa[brands facebook]{font-size:1.25em width:1.5em} `brands facebook`\
+:fa[brands instagram]{font-size:1.25em width:1.5em} `brands instagram`\
+:fa[brands mastodon]{font-size:1.25em width:1.5em} `brands mastodon`\
+:fa[brands wordpress]{font-size:1.25em width:1.5em} `brands wordpress`\
+:fa[brands figma]{font-size:1.25em width:1.5em} `brands figma`\
+:fa[brands dropbox]{font-size:1.25em width:1.5em} `brands dropbox`\
+:fa[brands trello]{font-size:1.25em width:1.5em} `brands trello`\
+:fa[brands stripe]{font-size:1.25em width:1.5em} `brands stripe`\
+:fa[brands paypal]{font-size:1.25em width:1.5em} `brands paypal`
+:::
+:::

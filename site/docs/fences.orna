@@ -1,0 +1,129 @@
+---
+title: Fenced blocks - Ornadoc
+seo:
+  description: Ornadoc fenced blocks - turn code fences into CSV and Excel tables, math formulas, OpenAPI docs and highlighted code.
+  url: https://ornadoc.com/docs/fences/
+---
+::: include file:/_nav.orna
+
+::: container
+::: include file:/docs/_docnav.orna
+
+# Fenced blocks
+
+Fenced blocks start with three backticks and a name, like Markdown code blocks. Ornadoc turns some names into tables, diagrams, formulas and API docs; every other name is highlighted as code. Options go after the name, the same way as for [blocks](/docs/blocks.orna), and CSS [properties](/docs/properties.orna) work too.
+
+::: toc depth:2 title:"All fenced blocks"
+
+## csv
+
+A table readers can sort (click a header) and search (type in the box). Numbers sort as numbers.
+
+| Option | Meaning |
+|--------|---------|
+| `title` | Title above the table |
+| `src` | Read the rows from a CSV file instead of the block |
+| `delimiter` | The separator: one character like `;`, or `tab` (default `,`) |
+| `search:false` | No search box |
+| `sort:false` | Headers are not clickable |
+
+The first row is the header. Quote cells that contain the separator: `"$95,000"`.
+
+````
+```csv title:"Prices" delimiter:;
+Product;Price
+Tea;4,50
+Coffee;3,20
+```
+````
+
+```csv title:"Prices" delimiter:;
+Product;Price
+Tea;4,50
+Coffee;3,20
+```
+
+## excel
+
+The same table, from cells copied out of Excel, LibreOffice or Google Sheets (they paste as tab-separated text), or from an `.xlsx` file.
+
+| Option | Meaning |
+|--------|---------|
+| `title`, `search:false`, `sort:false` | As for `csv` |
+| `src` | An `.xlsx` workbook next to the document |
+| `sheet` | Which sheet (default: the first) |
+
+````
+```excel src:sales.xlsx sheet:"2026" title:"Sales"
+```
+````
+
+Cells show their values; formulas show their last calculated result.
+
+## mermaid
+
+Diagrams from text, drawn by [Mermaid](https://mermaid.js.org), come from a plugin. See [Mermaid diagrams](/plugins/mermaid.orna) to install it and draw flowcharts, sequence, Gantt and other diagrams. Without it, a mermaid fence shows as a code block.
+
+## math
+
+A formula on its own line, written in LaTeX and drawn by MathJax, offline. For formulas inside a sentence see [inline math](/docs/inline.orna#math).
+
+````
+```math
+f(x) = \sum_{n=0}^{\infty} \frac{f^{(n)}(a)}{n!}(x-a)^n
+```
+````
+
+```math
+f(x) = \sum_{n=0}^{\infty} \frac{f^{(n)}(a)}{n!}(x-a)^n
+```
+
+## openapi
+
+API documentation from an OpenAPI 3 description in YAML: servers, endpoints grouped by tag, parameters, request bodies, responses and schemas.
+
+| Option | Meaning |
+|--------|---------|
+| `title` | Replaces the API's own title |
+
+````
+```openapi
+openapi: 3.0.3
+info: {title: Hello API, version: 1.0.0}
+paths:
+  /hello/{name}:
+    get:
+      summary: Say hello
+      parameters:
+        - {name: name, in: path, required: true, schema: {type: string}}
+      responses:
+        "200": {description: A greeting}
+```
+````
+
+```openapi
+openapi: 3.0.3
+info: {title: Hello API, version: 1.0.0}
+paths:
+  /hello/{name}:
+    get:
+      summary: Say hello
+      parameters:
+        - {name: name, in: path, required: true, schema: {type: string}}
+      responses:
+        "200": {description: A greeting}
+```
+
+## Code
+
+Any other name is a language to highlight: `go`, `js`, `ts`, `php`, `java`, `css`, `html`, `python`, `bash`, `sql`, `yaml`, `json`, `rust`, `c`, `kotlin`, `swift` and [hundreds more](https://github.com/alecthomas/chroma#supported-languages). Colors are written into the page, so PDFs keep them.
+
+```go
+func main() {
+	fmt.Println("Hello from Ornadoc")
+}
+```
+
+:::
+
+::: include file:/_footer.orna

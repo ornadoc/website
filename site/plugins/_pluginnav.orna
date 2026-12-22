@@ -1,0 +1,8 @@
+::: nav id:docbar
+- [:fa[plug] Plugins](/plugins/index.orna)
+- [Mermaid diagrams](/plugins/mermaid.orna)
+- [Font Awesome icons](/plugins/fontawesome.orna)
+- [Sitemap](/plugins/sitemap.orna)
+- [Google Analytics](/plugins/google-analytics.orna)
+- [Write your own](/dev/plugins.orna)
+:::

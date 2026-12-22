@@ -1,0 +1,125 @@
+---
+title: Get started - Ornadoc
+seo:
+  description: Install Ornadoc and build your first designed report, web page, PDF or slide deck from a Markdown file in a few minutes.
+  url: https://ornadoc.com/docs/getting-started/
+---
+::: include file:/_nav.orna
+
+::: container
+::: include file:/docs/_docnav.orna
+
+# Get started
+
+::: toc depth:2
+
+## Install
+
+Ornadoc is one program with no dependencies.
+
+::: tabs
+::: tab title:"Download"
+Get the file for your system from the [releases page](https://github.com/ornadoc/ornadoc/releases): Linux, macOS or Windows, for Intel/AMD (`amd64`) or ARM (`arm64`) processors. Unpack it and put `orna` (`orna.exe` on Windows) in a folder on your `PATH`.
+:::
+::: tab title:"Go"
+With Go 1.27 or newer:
+
+```bash
+go install github.com/ornadoc/ornadoc/cmd/orna@latest
+```
+:::
+:::
+
+If your terminal then says `command not found`, see [this fix](/docs/faq.orna#fixes-for-common-problems).
+
+Check that it works:
+
+```bash
+orna version
+```
+
+PDF export uses Chrome, Chromium or Edge, which you probably already have. Set `ORNA_CHROME` to its path if Ornadoc does not find it.
+
+## Your first document
+
+Save this as `hello.orna`:
+
+````
+---
+title: Hello
+theme:
+  name: auto
+---
+# Hello, Ornadoc
+
+Plain **Markdown** works as always.
+
+::: box success title:"It works"
+This is an Ornadoc box. :badge[New]
+:::
+````
+
+## Build it
+
+::: tabs
+::: tab title:"HTML"
+```bash
+orna build hello.orna            # writes hello.html
+```
+:::
+::: tab title:"PDF"
+```bash
+orna build hello.orna -o hello.pdf
+```
+:::
+::: tab title:"Website"
+```bash
+orna build docs/ -o public/    # every .orna page becomes .html
+```
+:::
+:::
+
+## Preview while you write
+
+```bash
+orna preview hello.orna          # http://127.0.0.1:4321, reloads on save
+orna preview docs/             # a whole site, with search
+```
+
+The preview only listens on your own machine. Prefer an editor? The [VS Code extension](/vscode.orna) shows the preview beside your text and underlines mistakes as you type.
+
+## Check before you ship
+
+```bash
+orna check hello.orna docs/
+```
+
+`check` renders everything and reports each problem with its line, for example `line 12: unknown property "colr"`. It exits with status 1 when anything fails, so it fits in CI.
+
+::: box info title:"Already have Markdown?"
+Rename `README.md` to `README.orna` - or don't: Ornadoc renders `.md` files too. Everything you add is optional.
+:::
+
+## Next steps
+
+::: grid 3
+::: card title:":fa[pen-nib] Learn the basics"
+Blocks, styles and variables in ten minutes.
+
+[Basics →](/docs/syntax.orna)
+:::
+::: card title:":fa[clipboard] Start from a template"
+Fourteen finished decks and reports to copy.
+
+[Templates →](/templates/index.orna)
+:::
+::: card title:":fa[robot] Let AI write it"
+Prompts and a cheat sheet for your assistant.
+
+[Write with AI →](/docs/ai.orna)
+:::
+:::
+
+:::
+
+::: include file:/_footer.orna

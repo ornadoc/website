@@ -1,0 +1,76 @@
+---
+title: Plugins - Ornadoc
+seo:
+  description: Ornadoc plugins - Mermaid diagrams, Font Awesome icons, sitemap.xml and Google Analytics for your documents and websites. Install one with a single command.
+  url: https://ornadoc.com/plugins/
+---
+::: include file:/_nav.orna
+
+::: container
+::: include file:/plugins/_pluginnav.orna
+
+# Plugins
+
+Plugins add blocks, icons, themes and build steps to `orna`, so you only carry what you use. Install one with a single command; it works in `orna build`, `orna check`, `orna preview` and the VS Code preview.
+
+::: grid 3
+::: card title:":fa[diagram-project] Mermaid diagrams"
+Flowcharts, sequence, Gantt, ER and mind map diagrams from ```` ```mermaid ```` fences. Offline and in PDFs.
+
+[How to use it →](/plugins/mermaid.orna) · [:fa[brands github] GitHub](https://github.com/ornadoc/plugin-mermaid)
+:::
+::: card title:":fa[brands font-awesome] Font Awesome icons"
+More than 2,000 free icons in your text: `:fa[rocket]`, in cards, headings and tables. Offline and in PDFs.
+
+[How to use it →](/plugins/fontawesome.orna) · [:fa[brands github] GitHub](https://github.com/ornadoc/plugin-fontawesome)
+:::
+::: card title:":fa[sitemap] Sitemap"
+Writes `sitemap.xml` for search engines when you build a website, and lists your pages with `::: sitemap`.
+
+[How to use it →](/plugins/sitemap.orna) · [:fa[brands github] GitHub](https://github.com/ornadoc/plugin-sitemap)
+:::
+::: card title:":fa[chart-line] Google Analytics"
+Adds Google Analytics to every page when you build a website, with an optional cookie consent banner.
+
+[How to use it →](/plugins/google-analytics.orna) · [:fa[brands github] GitHub](https://github.com/ornadoc/plugin-google-analytics)
+:::
+:::
+
+## Install, update, list and remove
+
+```bash
+orna plugin add https://github.com/ornadoc/plugin-mermaid   # a git repository
+orna plugin add ./my-plugin                                  # or a folder
+orna plugin update mermaid                                   # get it again from where it came from
+orna plugin update ./my-plugin-v2                            # or from a new folder or git repository
+orna plugin list                                             # name, version, blocks, themes and source
+orna plugin remove mermaid                                   # by its name
+```
+
+`orna plugin add` copies the plugin into your [plugins folder](#where-plugins-are-installed), such as `~/.config/orna/plugins/mermaid` on Linux, checks it and remembers where it came from. It never replaces an installed plugin: use `orna plugin update`.
+
+`orna plugin update <name>` copies the plugin again from the folder, or clones again the git repository, it was installed from, and prints the old and new version, such as `updated mermaid 1.0.0 -> 1.1.0`. Give a folder or git URL instead of the name to update from somewhere new; the plugin's `name` must stay the same. The new version is checked before it replaces the old one, so if it is broken, the old one stays installed. To update a folder in your current folder, write `./my-plugin`: a bare `my-plugin` means the installed plugin.
+
+## Where plugins are installed
+
+Each plugin is a folder inside `orna/plugins` in your user config folder:
+
+| System | Folder |
+|--------|--------|
+| Linux | `~/.config/orna/plugins` |
+| macOS | `~/Library/Application Support/orna/plugins` |
+| Windows | `%AppData%\orna\plugins` |
+
+Set `ORNA_PLUGINS=/path/to/folder` to use another one, for example a folder in your project, so CI builds use the same plugins.
+
+::: box warning title:"Install only plugins you trust"
+A plugin can run a program on your computer each time a document uses its block or you build a website, and its CSS and scripts run in every page that uses it. Read a plugin before you install it, as you would any program. Documents still cannot run anything that is not installed.
+:::
+
+## Write your own
+
+A plugin is a folder with a `plugin.yaml` file: blocks, inline elements and themes from a template, or from a program in any language. No Go needed. See [Write a plugin](/dev/plugins.orna).
+
+:::
+
+::: include file:/_footer.orna

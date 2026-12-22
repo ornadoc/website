@@ -1,0 +1,78 @@
+# Ornadoc website
+
+The source of [ornadoc.com](https://ornadoc.com), written entirely in Ornadoc: every page in `site/` is a `.orna` file, built into a static site with `orna build`.
+
+```sh
+./build.sh            # check every page, then build site/ into dist/
+orna preview site     # live preview with search, at http://127.0.0.1:4321
+```
+
+Pages have clean addresses (`/plugins/`, not `/plugins.html`): `clean-urls: true` in `site/.ornarc` writes each page as `<name>/index.html`. Serve `dist/` with any web server (`python3 -m http.server -d dist`); opened from disk, folder links show a file listing. All links are relative, so `dist/` works from any folder.
+
+## Requirements
+
+- `bash`
+- An `orna` binary, or Go 1.27+ and the Ornadoc source, so `build.sh` can build one
+- For the browser tests: Node 22+ and Chrome (`google-chrome`, or set `ORNA_CHROME`)
+
+## Build
+
+The build uses five other [ornadoc](https://github.com/ornadoc) repositories. Clone them next to this one and `./build.sh` finds them:
+
+```sh
+git clone https://github.com/ornadoc/ornadoc
+git clone https://github.com/ornadoc/plugin-sitemap
+git clone https://github.com/ornadoc/plugin-mermaid
+git clone https://github.com/ornadoc/plugin-fontawesome
+git clone https://github.com/ornadoc/plugin-google-analytics
+git clone https://github.com/ornadoc/website
+cd website && ./build.sh
+```
+
+`build.sh` builds `orna` from source, copies orna's examples into `site/examples/`, renders each template's PDF, installs the sitemap, mermaid, fontawesome and google-analytics plugins for this build only, runs `orna check site`, and writes `dist/`.
+
+| Variable | Default | Use |
+|----------|---------|-----|
+| `ORNA` | built from `ORNA_SRC` into `.bin/orna` | An installed `orna` binary |
+| `ORNA_SRC` | `../ornadoc` | The Ornadoc source folder (also the source of the examples) |
+| `ORNA_SITEMAP` | `../plugin-sitemap` | The sitemap plugin: a folder or a git URL |
+| `ORNA_MERMAID` | `../plugin-mermaid` | The mermaid plugin: a folder or a git URL |
+| `ORNA_FONTAWESOME` | `../plugin-fontawesome` | The fontawesome plugin: a folder or a git URL |
+| `ORNA_GA` | `../plugin-google-analytics` | The google-analytics plugin: a folder or a git URL |
+
+```sh
+ORNA=/path/to/orna ./build.sh
+ORNA_SITEMAP=https://github.com/ornadoc/plugin-sitemap ORNA_MERMAID=https://github.com/ornadoc/plugin-mermaid ./build.sh
+```
+
+## Test
+
+Run the tests after a build:
+
+```sh
+test/linkcheck.sh               # every link and #anchor points somewhere
+node --test test/*.test.mjs     # in a real Chrome: search, light/dark toggle, icons, phone layout,
+                                # contrast, tap-target and alt-text audit at 390, 768, 1280px
+```
+
+## How the site is organised
+
+| Path | What it is |
+|------|------------|
+| `site/index.orna` | The home page |
+| `site/docs/` | The documentation. `docs/index.orna` is the hub: guides, then the reference |
+| `site/plugins/` | The plugins list and one page per plugin (mermaid, fontawesome, sitemap) |
+| `site/dev/` | For developers: writing a plugin and the Go library. Docs link to it |
+| `site/templates/` | The templates gallery. Each template is one file that builds on its own with the `logo.svg` next to it |
+| `site/examples/` | Filled by `build.sh` from orna's `examples/` folder. Not kept in git |
+| `site/benchmarks.orna` | Timings from `benchmark/bench.sh` on `benchmark/sample.md.txt` (both served as downloads) |
+| `site/_nav.orna`, `site/_footer.orna` | Partials included on every page. Files starting with `_` are not published |
+
+Links between pages point to `.orna` files (`/docs/data.orna`). The build turns them into relative clean links (`../data/`).
+
+## Common changes
+
+- **New page:** give it a `seo: url:` in its front matter. The [sitemap plugin](../plugin-sitemap) lists only pages that have one in `dist/sitemap.xml`.
+- **New template:** add the `.orna` file to `site/templates/` and a card to `templates/index.orna`. `build.sh` makes its PDF and its `.orna.txt` download.
+- **New orna release:** run `site/benchmark/bench.sh` again and update `benchmarks.orna`.
+- **Chart data:** `docs/sales.csv` feeds the chart on the Data & charts page and is copied as is.

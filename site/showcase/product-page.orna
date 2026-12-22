@@ -1,0 +1,46 @@
+---
+title: Product page - Ornadoc examples
+seo:
+  description: A product landing page written in Markdown with Ornadoc - features, pricing plans, comparison and FAQ, as a web page and PDF.
+  url: https://ornadoc.com/showcase/product-page/
+---
+::: include file:/_nav.orna
+
+::: container
+
+[← All examples](/examples.orna)
+
+# :fa[bag-shopping] Product page
+
+A product landing page with features, results, plans, a comparison and an FAQ. Marketing pages, datasheets and launch pages: write them in text, publish them as a web page, and print them as a PDF leave-behind for a sales meeting.
+
+::: button new-tab href:/examples/product-page.orna
+Web version
+:::
+::: button new-tab secondary href:/examples/product-page.pdf
+PDF
+:::
+::: button new-tab secondary href:/examples/product-page.orna.txt
+Source as a file
+:::
+
+## What it shows
+
+- A hero section with a gradient and call-to-action buttons
+- Feature cards in a grid, customer results as charts, a quote from a customer
+- Three pricing plans with the popular one highlighted
+- A comparison table and FAQ answers that open on click (and print open)
+
+## Source
+
+This is the whole file, `product-page.orna`. Build it with:
+
+```
+orna build product-page.orna -o product-page.pdf
+```
+
+::: include file:/examples/_src-product-page.orna
+
+:::
+
+::: include file:/_footer.orna

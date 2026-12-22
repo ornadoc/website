@@ -1,0 +1,24 @@
+---
+title: Page numbers in PDFs
+card:
+  image: img/pdf.svg
+  icon: page_facing_up
+  description: Headers, footers and Page 3 of 10 in one line of front matter.
+seo:
+  url: https://ornadoc.com/showcase/blog/2026-03-17-pdf-headers/
+---
+::: include file:/_nav.orna
+
+::: container
+
+[← All posts](index.orna)
+
+::: figure src:img/pdf.svg alt:"Cover picture for Page numbers in PDFs"
+
+# Page numbers in PDFs
+
+*2026-03-17*
+
+This is a sample post for the blog example. Its card on the blog page comes from the front matter at the top of this file: the title, the description, the icon and the picture. Add a new file to this folder and it shows up on the blog page, newest first.
+
+:::

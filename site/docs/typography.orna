@@ -1,0 +1,394 @@
+---
+title: Typography - Ornadoc
+vars:
+  product: Ornadoc
+seo:
+  description: Ornadoc typography - headings, lists, links, quotes, inline elements and buttons, each shown as the Markdown you type and the result.
+  url: https://ornadoc.com/docs/typography/
+---
+::: include file:/_nav.orna
+
+::: container
+::: include file:/docs/_docnav.orna
+
+# Typography
+
+Everything you can write inside the text: plain Markdown, the extra inline elements, and buttons. On each row, the left side is what you type and the right side is what you get. For boxes, cards, charts and other blocks, see [Blocks](/docs/blocks.orna).
+
+::: toc depth:2 title:"On this page"
+
+## Headings
+
+One to six `#`. Headings get an id, so you can link to them. `#` and `##` work the same way; this page shows the smaller ones so they don't join the page's own outline.
+
+::: grid 2
+````markdown
+### Heading 3
+#### Heading 4
+##### Heading 5
+###### Heading 6
+````
+::: card
+### Heading 3
+#### Heading 4
+##### Heading 5
+###### Heading 6
+:::
+:::
+
+## Paragraphs and line breaks
+
+A blank line starts a new paragraph. End a line with a backslash for a line break inside one.
+
+::: grid 2
+````markdown
+First paragraph, written on
+two lines in the source.
+
+Second paragraph.\
+After a line break.
+````
+::: card
+First paragraph, written on
+two lines in the source.
+
+Second paragraph.\
+After a line break.
+:::
+:::
+
+## Emphasis
+
+::: grid 2
+````markdown
+**Bold**, *italic*, ***bold italic***,
+~~strikethrough~~ and `inline code`.
+````
+::: card
+**Bold**, *italic*, ***bold italic***,
+~~strikethrough~~ and `inline code`.
+:::
+:::
+
+## Smart typography
+
+Quotes, dashes and dots become their typographic versions; code stays as written.
+
+::: grid 2
+````markdown
+"Double" and 'single' quotes,
+en -- dash, em --- dash, and dots...
+
+It's 9:30. `"not in code"`
+````
+::: card
+"Double" and 'single' quotes,
+en -- dash, em --- dash, and dots...
+
+It's 9:30. `"not in code"`
+:::
+:::
+
+## Links
+
+Pages ending in `.orna` become `.html` in websites. `#name` links to a heading on the page.
+
+::: grid 2
+````markdown
+[A web page](https://example.com),
+[a page of this site](/docs/blocks.orna),
+[a heading](#lists), and a bare
+address: https://example.com
+
+[A reference link][ref]
+
+[ref]: https://example.com
+````
+::: card
+[A web page](https://example.com),
+[a page of this site](/docs/blocks.orna),
+[a heading](#lists), and a bare
+address: https://example.com
+
+[A reference link][ref]
+
+[ref]: https://example.com
+:::
+:::
+
+## Images
+
+`![alt text](path)`. The alt text is read aloud by screen readers. Use a [figure](/docs/blocks.orna#figure) for a caption or a size.
+
+::: grid 2
+````markdown
+![A bar chart](chart.svg)
+````
+::: card
+![A bar chart](chart.svg)
+:::
+:::
+
+## Lists
+
+::: grid 2
+````markdown
+- Bulleted item
+- Another one
+  - Nested, two spaces in
+
+1. Numbered item
+2. Another one
+
+- [x] Done task
+- [ ] Open task
+````
+::: card
+- Bulleted item
+- Another one
+  - Nested, two spaces in
+
+1. Numbered item
+2. Another one
+
+- [x] Done task
+- [ ] Open task
+:::
+:::
+
+## Quotes
+
+::: grid 2
+````markdown
+> Ornadoc turned our weekly report
+> into a ten-minute job.
+>
+> **Dana**, Head of Sales
+````
+::: card
+> Ornadoc turned our weekly report
+> into a ten-minute job.
+>
+> **Dana**, Head of Sales
+:::
+:::
+
+## Code
+
+A fence of three backticks; the word after it picks the highlighting: `go`, `js`, `python`, `sql`, `yaml`, `bash` and many more.
+
+::: grid 2
+````markdown
+```js
+const total = items
+  .reduce((a, b) => a + b, 0);
+```
+````
+::: card
+```js
+const total = items
+  .reduce((a, b) => a + b, 0);
+```
+:::
+:::
+
+## Tables
+
+Colons in the line under the header align a column: `:--` left, `:-:` center, `--:` right.
+
+::: grid 2
+````markdown
+| Plan | Seats | Price |
+|:-----|:-----:|------:|
+| Starter | 5 | $12 |
+| Business | 50 | $24 |
+````
+::: card
+| Plan | Seats | Price |
+|:-----|:-----:|------:|
+| Starter | 5 | $12 |
+| Business | 50 | $24 |
+:::
+:::
+
+## Horizontal rule
+
+Three dashes on their own line, with a blank line above. (In a slide deck they start a new slide.)
+
+::: grid 2
+````markdown
+Above the line.
+
+---
+
+Below the line.
+````
+::: card
+Above the line.
+
+---
+
+Below the line.
+:::
+:::
+
+## Footnotes
+
+The notes are listed at the end of the page.
+
+::: grid 2
+````markdown
+Revenue grew 31%.[^audit]
+
+[^audit]: Not yet audited.
+````
+::: card
+Revenue grew 31%.[^audit]
+
+[^audit]: Not yet audited.
+:::
+:::
+
+## Emoji
+
+GitHub names between colons, or emoji typed directly.
+
+::: grid 2
+````markdown
+:rocket: :tada: :white_check_mark: 👍
+````
+::: card
+:rocket: :tada: :white_check_mark: 👍
+:::
+:::
+
+## Escaping
+
+A backslash shows a character that would otherwise be syntax.
+
+::: grid 2
+````markdown
+\*not italic\*, \# not a heading,
+\$5 and \$10 never start math
+````
+::: card
+\*not italic\*, \# not a heading,
+\$5 and \$10 never start math
+:::
+:::
+
+## Badges
+
+`info` (default), `success`, `warning`, `danger` or `neutral`.
+
+::: grid 2
+````markdown
+:badge[New] :badge[Passed]{success}
+:badge[Beta]{warning} :badge[Down]{danger}
+:badge[v1.2]{neutral}
+````
+::: card
+:badge[New] :badge[Passed]{success}
+:badge[Beta]{warning} :badge[Down]{danger}
+:badge[v1.2]{neutral}
+:::
+:::
+
+## Highlight, keys and icons
+
+::: grid 2
+````markdown
+:mark[Read this first].
+
+Press :kbd[Ctrl] + :kbd[S] to save.
+
+:icon[rocket] Launch day
+````
+::: card
+:mark[Read this first].
+
+Press :kbd[Ctrl] + :kbd[S] to save.
+
+:icon[rocket] Launch day
+:::
+:::
+
+## Styled words
+
+`:span[...]` with any CSS [property](/docs/properties.orna).
+
+::: grid 2
+````markdown
+:span[Accent color]{color:var(--accent)},
+:span[big and bold]{font-size:1.3em font-weight:800},
+:span[on yellow]{background-color:#fef08a color:#422006 padding:"0 4px"}
+````
+::: card
+:span[Accent color]{color:var(--accent)},
+:span[big and bold]{font-size:1.3em font-weight:800},
+:span[on yellow]{background-color:#fef08a color:#422006 padding:"0 4px"}
+:::
+:::
+
+## Math
+
+Between dollar signs, or `$$...$$` for a larger formula. Prices such as $5 stay text.
+
+::: grid 2
+````markdown
+Growth is $g = \frac{R_2 - R_1}{R_1}$.
+
+$$\sum_{i=1}^{n} x_i$$
+````
+::: card
+Growth is $g = \frac{R_2 - R_1}{R_1}$.
+
+$$\sum_{i=1}^{n} x_i$$
+:::
+:::
+
+## Variables
+
+Front matter values: `{{name}}`. This page sets `product: Ornadoc` in its front matter.
+
+::: grid 2
+````markdown
+Welcome to **{{product}}**.
+````
+::: card
+Welcome to **{{product}}**.
+:::
+:::
+
+## Buttons
+
+Words after `button`, in any order: `small`, `medium` (default) or `big`, and `new-tab`. Buttons one after another share a line. See [button](/docs/blocks.orna#button).
+
+::: grid 2
+````markdown
+::: button small href:/examples.orna
+Small
+:::
+::: button href:/examples.orna
+Medium
+:::
+::: button big new-tab href:/examples.orna
+Big, new tab
+:::
+````
+::: card
+::: button small href:/examples.orna
+Small
+:::
+::: button href:/examples.orna
+Medium
+:::
+::: button big new-tab href:/examples.orna
+Big, new tab
+:::
+:::
+:::
+
+:::
+
+::: include file:/_footer.orna

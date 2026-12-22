@@ -1,0 +1,32 @@
+# Shared by every page of this website. A page can override any key in its own front matter.
+theme:
+  name: auto
+  max-width: none
+  # Brand colors, used by custom.css. White text on each of them has a contrast of 6:1 or more.
+  --brand: "#4338ca"
+  --brand-bar: "linear-gradient(120deg, #312e81, #5b21b6)"
+  --brand-hero: "linear-gradient(135deg, #4338ca, #7e22ce 60%, #be185d)"
+  --on-brand: "#ffffff"
+  # Buttons on a brand band: the quiet one is see-through white.
+  --on-brand-glass: "rgba(255, 255, 255, .16)"
+
+
+# Defaults for every page; a page's own seo: keys win.
+website:
+  name: Ornadoc
+  favicon: /favicon.svg
+  description: Ornadoc turns Markdown into designed reports, websites, PDFs and PowerPoint slides.
+  author: Ornadoc
+  lang: en
+  # Pages are served as /plugins/ instead of /plugins.html (needs a web server, not file://).
+  clean-urls: true
+  # Example documents are demos, not pages people should land on from search.
+  noindex: examples/
+
+# Google Analytics with a cookie banner, from the google-analytics plugin (../plugin-google-analytics).
+# G-XXXXXXXXXX is a placeholder: put the real measurement ID here, or set GA_ID in the deploy build.
+# plugins:
+#   google-analytics:
+#     id: G-XXXXXXXXXX
+#     consent: on
+#     consent-text: _cookies.orna

@@ -1,0 +1,25 @@
+---
+title: Blog - Ornadoc examples
+seo:
+  description: A sample blog in Ornadoc - one ::: pages line lists every post as a card with its picture, newest first, 6 to a page.
+  url: https://ornadoc.com/showcase/blog/
+---
+::: include file:/_nav.orna
+
+::: container
+
+[← All examples](/examples.orna)
+
+# :fa[newspaper] Blog
+
+A sample blog. This page has no list of posts: the cards below are made from the files in this folder each time the site is built. Each card takes the picture, icon, title and description from its post's front matter. Posts are named with their date, so `sort:desc` puts the newest first, and `per-page:6` adds the pager.
+
+````
+::: pages 3 per-page:6 sort:desc
+````
+
+::: pages 3 per-page:6 sort:desc
+
+:::
+
+::: include file:/_footer.orna

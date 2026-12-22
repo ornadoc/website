@@ -1,0 +1,47 @@
+---
+title: Slide deck - Ornadoc examples
+seo:
+  description: A five-slide 16:9 deck in Markdown with cards, a chart and a diagram - the smallest Ornadoc slide deck to start your own.
+  url: https://ornadoc.com/showcase/slides/
+---
+::: include file:/_nav.orna
+
+::: container
+
+[← All examples](/examples.orna)
+
+# :fa[film] Slide deck
+
+Five 16:9 slides with cards, a chart and a diagram. The smallest deck: a good start for your own. Use the arrow keys to move between slides.
+
+::: button new-tab href:/examples/slides.orna
+Present
+:::
+::: button new-tab secondary href:/examples/slides.pdf
+PDF
+:::
+::: button new-tab secondary href:/examples/slides.pptx
+PowerPoint
+:::
+::: button new-tab secondary href:/examples/slides.orna.txt
+Source as a file
+:::
+
+## What it shows
+
+- `layout: slides` with the ocean theme
+- Cards, a chart and a diagram on slides
+
+## Source
+
+This is the whole file, `slides.orna`. Build it with:
+
+```
+orna build slides.orna -o slides.pdf
+```
+
+::: include file:/examples/_src-slides.orna
+
+:::
+
+::: include file:/_footer.orna

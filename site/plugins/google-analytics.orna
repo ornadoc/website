@@ -1,0 +1,67 @@
+---
+title: Google Analytics plugin - Ornadoc
+seo:
+  description: Add Google Analytics (gtag.js) to every page of an Ornadoc website when you build it, with a few lines in .ornarc, and an optional cookie consent banner.
+  url: https://ornadoc.com/plugins/google-analytics/
+---
+::: include file:/_nav.orna
+
+::: container
+::: include file:/plugins/_pluginnav.orna
+
+# :fa[chart-line] Google Analytics
+
+Adds the Google Analytics tag (gtag.js) to every page of a [website](/docs/sites.orna) in builds and previews, with an optional cookie consent banner.
+
+## Install
+
+```bash
+orna plugin add https://github.com/ornadoc/plugin-google-analytics
+orna build site/ -o dist/     # every page in dist/ now has the tag
+```
+
+It needs `bash`, `find`, `awk`, `sed` and `grep`. On Windows, run `orna` from Git Bash or WSL. [Source and issues on GitHub](https://github.com/ornadoc/plugin-google-analytics).
+
+## Set your measurement ID
+
+Find it in Google Analytics under Admin > Data streams, and set it once in the site's `.ornarc`:
+
+```yaml
+plugins:
+  google-analytics:
+    id: G-XXXXXXXXXX
+```
+
+Or set it for one build with `GA_ID=G-XXXXXXXXXX orna build site/ -o dist/`. Without an ID the pages are left as they are, so you can track only your deploy builds.
+
+The tag goes in the `<head>` of every page of the website, in `orna build <folder>` and in `orna preview <folder>`. Single documents and their PDFs are not changed. With `consent: on`, Google Analytics loads only after the visitor clicks **Accept**.
+
+## Cookie consent
+
+Turn on a cookie banner, and the tag loads only after the visitor clicks **Accept**. The choice is kept in the browser, so the banner shows once:
+
+```yaml
+plugins:
+  google-analytics:
+    id: G-XXXXXXXXXX
+    consent: on                 # default: off
+    consent-text: _cookies.orna # or plain text in quotes
+```
+
+| Setting | Environment (wins over `.ornarc`) | Meaning |
+|---------|-------------|---------|
+| `id` | `GA_ID` | The measurement ID, like `G-XXXXXXXXXX` |
+| `consent` | `GA_CONSENT` | `on` shows the banner and waits for **Accept**; `off` (the default) loads the tag on every visit |
+| `consent-text` | `GA_CONSENT_TEXT` | The banner's text, or a `.orna` or `.md` file of the site (path from the `.ornarc`'s folder). Default: *This site uses cookies from Google Analytics to count visits.* |
+
+A text file is rendered like a page, so it can have bold text and links. Its path is from the folder of the `.ornarc` (`/` starts at the site folder), and it must be in the site. Start its name with `_` so it is not built as a page. Its links work like a page's: relative to the file, like `privacy.orna`, or from the site root, like `/privacy.orna`. On every page they are written relative to that page, so they work in subfolders and when the site is served from a subfolder:
+
+```markdown
+We use cookies from Google Analytics to see which pages are read. [Privacy policy](/privacy.orna)
+```
+
+The banner uses the site's theme colors and is not printed.
+
+:::
+
+::: include file:/_footer.orna

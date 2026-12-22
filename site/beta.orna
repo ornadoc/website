@@ -1,0 +1,158 @@
+---
+title: Beta testers - Ornadoc
+seo:
+  description: Ornadoc is in public beta. Try it on your real documents, report what breaks on GitHub, and send security issues privately.
+  url: https://ornadoc.com/beta/
+---
+::: include file:/_nav.orna
+
+::: container
+
+::: section id:beta-hero
+:badge[Public beta]{warning}
+
+# Help us break Ornadoc before 1.0
+
+Ornadoc works, and we use it every day, but it has only met our own documents so far. Try it on yours. Every bug you find now is one nobody hits after 1.0.
+
+::: button big href:https://github.com/ornadoc/ornadoc/issues/new
+Report a bug
+:::
+::: button big secondary href:https://github.com/ornadoc/ornadoc/security/advisories/new
+Report a security issue
+:::
+Takes five minutes · A GitHub account is all you need · Every report is read
+:::
+
+## How to help
+
+::: steps
+1. **Install it.** One command, or see [Get started](/docs/getting-started.orna) for other ways:
+
+   ```bash
+   go install github.com/ornadoc/ornadoc/cmd/orna@latest
+   ```
+
+2. **Use it on something real.** A report you owe your manager, a slide deck for next week, your project's docs. Real documents find the bugs that examples miss.
+3. **Tell us what happened.** Something broke, looked wrong or confused you? [Open an issue](https://github.com/ornadoc/ornadoc/issues/new). Even "I expected X and got Y" helps.
+:::
+
+## What to try
+
+Wherever you start, these are the parts we most want tested:
+
+::: grid 3
+::: card title:":fa[print] PDFs and print"
+Page breaks, covers, headers and page numbers, long tables across pages. Does it print the way it looks on screen?
+:::
+::: card title:":fa[film] Slides and PowerPoint"
+Export a deck to `.pptx` and open it in PowerPoint, Google Slides or Keynote. What moved, what's missing?
+:::
+::: card title:":fa[globe] Websites"
+`orna build` a folder of pages. Check the navigation, search, links and how it looks on your phone.
+:::
+::: card title:":fa[chart-column] Your own data"
+Charts and tables from your real CSV and Excel files, with odd dates, empty cells and huge numbers.
+:::
+::: card title:":fa[robot] Written by AI"
+Ask your AI assistant to write an `.orna` file with [these instructions](/docs/ai.orna). Where does it get stuck?
+:::
+::: card title:":fa[file-pen] Your existing Markdown"
+Run `orna build README.md` on Markdown you already have. Anything that renders differently than on GitHub is worth a report.
+:::
+::: card title:":fa[code] VS Code"
+The [VS Code extension](/vscode.orna): live preview, errors as you type and suggestions. Is anything flagged that shouldn't be?
+:::
+::: card title:":fa[diagram-project] Mermaid diagrams"
+Install the [mermaid plugin](/plugins/mermaid.orna), then draw flowcharts, sequence and Gantt diagrams. Check them in the browser, the PDF and dark mode.
+:::
+::: card title:":fa[sitemap] Sitemap, icons and your own plugins"
+Build a site with the [sitemap plugin](/plugins/sitemap.orna), add icons with the [Font Awesome plugin](/plugins/fontawesome.orna), or [write a plugin of your own](/dev/plugins.orna). Was the plugin API missing anything?
+:::
+:::
+
+## Report a bug
+
+::: grid 2
+::: card title:"A good report has"
+- What you ran, and the output of `orna version`
+- The smallest `.orna` file that shows the problem
+- What you expected, and what you got instead
+- Your system: Linux, macOS or Windows
+- A screenshot, if it's about how something looks
+:::
+::: card title:"Where it goes"
+| It's about | Report it in |
+|------------|--------------|
+| `orna`, blocks, PDFs, slides | [ornadoc](https://github.com/ornadoc/ornadoc/issues/new) |
+| The VS Code extension | [vscode-ornadoc](https://github.com/ornadoc/vscode-ornadoc/issues/new) |
+| The sitemap plugin | [sitemap](https://github.com/ornadoc/plugin-sitemap/issues/new) |
+| The mermaid plugin | [mermaid](https://github.com/ornadoc/plugin-mermaid/issues/new) |
+| The Font Awesome plugin | [fontawesome](https://github.com/ornadoc/plugin-fontawesome/issues/new) |
+| This website or the docs | [website](https://github.com/ornadoc/website/issues/new) |
+
+Not sure? Use **ornadoc**. We'll move it.
+:::
+:::
+
+Ideas and "this was hard to understand" count too. If the docs made you guess, that's a bug in the docs.
+
+## Found a security issue?
+
+::: box danger title:"Please don't open a public issue"
+Report it privately through [GitHub's private vulnerability reporting](https://github.com/ornadoc/ornadoc/security/advisories/new). Only the maintainers see it until a fix is released.
+:::
+
+Ornadoc is built to render documents you didn't write, so we take any break of that promise seriously. For example:
+
+::: grid 2
+::: card title:":fa[lock-open] Counts as a vulnerability"
+- HTML, CSS or JavaScript injected into the page from a document
+- A document that reads files outside its own folder
+- Requests to private networks during PDF export
+- A document that hangs a build or uses up all memory
+:::
+::: card title:":fa[file-pen] Include in your report"
+- The Ornadoc version (`orna version`)
+- A minimal document that shows the problem
+- What you expected to happen
+
+We'll reply as soon as we can, and credit you in the release notes unless you'd rather we didn't. Full policy: [SECURITY.md](https://github.com/ornadoc/ornadoc/blob/main/SECURITY.md).
+:::
+:::
+
+::: button href:https://github.com/ornadoc/ornadoc/security/advisories/new
+Report a vulnerability privately
+:::
+
+## What "beta" means
+
+::: details title:"Will things change before 1.0?"
+Yes, a little. Block names, options and the plugin API may still change between 0.x releases. Each change is listed in the release notes, with what to rename. After 1.0, `.orna` files you write keep working.
+:::
+::: details title:"Can I use it for real work now?"
+Yes. Ornadoc builds the documents and this website today. Pin a version for anything that has to build the same way next month, and keep your `.orna` files under version control.
+:::
+::: details title:"Do my documents leave my computer when I test?"
+No. Ornadoc runs on your machine and needs no internet. Nothing is sent anywhere unless you attach it to a GitHub issue yourself, so check a file for private data before you share it.
+:::
+::: details title:"Will I be credited?"
+Yes. Bug reporters and security researchers are thanked in the release notes, unless you ask us not to name you.
+:::
+
+::: section id:thanks
+### Thank you for testing
+
+Every issue makes 1.0 better for everyone who comes after you.
+
+::: button href:https://github.com/ornadoc/ornadoc/issues/new
+Open an issue
+:::
+::: button secondary href:/docs/getting-started.orna
+Get started
+:::
+:::
+
+:::
+
+::: include file:/_footer.orna

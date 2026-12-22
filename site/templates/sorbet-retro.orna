@@ -1,0 +1,36 @@
+---
+title: Sorbet - team retrospective template
+layout: slides
+theme:
+  name: light
+  background: "linear-gradient(160deg, #fdf2f8, #ecfeff 50%, #fefce8)"
+  color: "#3f3f46"
+  accent: "#db2777"
+  font-family: "'Trebuchet MS', 'Segoe UI', sans-serif"
+vars:
+  sprint: Sprint 42
+---
+::: center
+# 🍧 {{sprint}} retro
+
+### What went well, what didn't, what we try next
+:::
+
+---
+
+## The board
+
+::: grid 3
+::: card title:"🌞 Went well" background-color:"#dcfce7" border-color:"#86efac" border-radius:18px
+- Release on time
+- Zero hotfixes
+:::
+::: card title:"🌧️ Was hard" background-color:"#fee2e2" border-color:"#fca5a5" border-radius:18px
+- Flaky tests
+- Too many meetings
+:::
+::: card title:"🌱 We try" background-color:"#e0f2fe" border-color:"#7dd3fc" border-radius:18px
+- Quarantine flaky tests
+- No-meeting Thursdays
+:::
+:::

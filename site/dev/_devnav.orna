@@ -1,0 +1,5 @@
+::: nav id:docbar
+- [:fa[screwdriver-wrench] Developers](/dev/index.orna)
+- [Write a plugin](/dev/plugins.orna)
+- [Go library](/dev/extending.orna)
+:::

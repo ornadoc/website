@@ -1,0 +1,83 @@
+# Builds ornadoc.com and publishes it to GitHub Pages when a version tag (v1.2.3)
+# is pushed, or by hand from the Actions tab (pick a tag there, not main). The docs and examples come from the latest
+# Ornadoc release (main if there is none yet); the plugins from their main branch.
+# Optional repository variable GA_ID: the Google Analytics measurement ID.
+name: Pages
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          path: website
+          persist-credentials: false
+
+      - name: Find the latest Ornadoc release
+        id: orna
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag=$(gh api repos/ornadoc/ornadoc/releases/latest --jq .tag_name 2>/dev/null) || tag=""
+          [[ "$tag" =~ ^v[0-9] ]] || tag=main
+          echo "ref=$tag" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/checkout@v5
+        with:
+          repository: ornadoc/ornadoc
+          ref: ${{ steps.orna.outputs.ref }}
+          path: ornadoc
+          persist-credentials: false
+
+      - uses: actions/setup-go@v6
+        with:
+          go-version-file: ornadoc/go.mod
+          cache: false
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+
+      - name: Build
+        env:
+          GA_ID: ${{ vars.GA_ID }}
+          ORNA_SITEMAP: https://github.com/ornadoc/plugin-sitemap
+          ORNA_MERMAID: https://github.com/ornadoc/plugin-mermaid
+          ORNA_FONTAWESOME: https://github.com/ornadoc/plugin-fontawesome
+          ORNA_GA: https://github.com/ornadoc/plugin-google-analytics
+        run: website/build.sh
+
+      - name: Test
+        working-directory: website
+        run: |
+          test/linkcheck.sh
+          node --test test/*.test.mjs
+
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: website/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

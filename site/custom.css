@@ -1,0 +1,71 @@
+/* Ornadoc website styles. Colors come from the theme: the page colors (--accent,
+   --text, --surface-2...) switch with light/dark mode, the brand colors (--brand-*)
+   are set in .ornarc. Pages carry no inline styles: blocks are picked by their id. */
+
+/* Full-width bands: they cancel the page padding (48px top, 32px sides). */
+#topbar, #hero, #ai, #download, #footer { margin-left: -32px; margin-right: -32px; border-radius: 0; }
+
+/* Header (_nav.orna): a brand bar that stays on screen. */
+#topbar { position: sticky; top: 0; z-index: 20; margin-top: -48px; margin-bottom: 0; padding: 10px 32px;
+  background: var(--brand-bar); color: var(--on-brand); box-shadow: 0 4px 16px rgba(15, 23, 42, .18); }
+#topbar .orna-nav { background: transparent; padding: 0; margin: 0; }
+html { scroll-padding-top: 80px; }
+
+/* Brand bands: white text, a white main button and see-through quiet buttons. */
+#hero, #download, #beta-hero { background: var(--brand-hero); color: var(--on-brand); text-align: center; }
+#download { background: var(--brand-bar); }
+#hero { padding: 96px 32px; margin-top: 0; margin-bottom: 56px; }
+#hero .orna-container { max-width: 860px; }
+#download { padding: 72px 32px; margin-top: 56px; margin-bottom: -64px; }
+#beta-hero { padding: 56px 40px; margin: 1.5em 0; border-radius: 22px; }
+:is(#hero, #download, #beta-hero) a:not(.orna-button) { color: inherit; display: inline-block; padding: 3px 0; } /* a 24px tap target */
+:is(#hero, #download, #beta-hero) a.orna-button { background: var(--on-brand); color: var(--brand); }
+:is(#hero, #download, #beta-hero) a.orna-button-secondary { background: var(--on-brand-glass); color: var(--on-brand); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .35); }
+/* Cards on a brand band are back to the page colors. */
+#download .orna-card { color: var(--text); text-align: center; }
+#download .orna-card a:not(.orna-button) { color: var(--accent); }
+#download .orna-card a.orna-button { background: var(--accent); color: var(--on-accent); }
+/* Tabs on a brand band: white labels, the open one underlined. */
+#download .orna-tabbar { border-color: rgba(255, 255, 255, .3); }
+#download .orna-tabbar button { color: rgba(255, 255, 255, .8); }
+#download .orna-tabbar button[aria-selected=true] { color: var(--on-brand); border-color: var(--on-brand); }
+
+/* Quiet bands and panels in the page colors. */
+#ai { background: var(--surface-2); padding: 64px 32px; margin-top: 56px; margin-bottom: 56px; }
+#thanks { background: var(--surface-2); padding: 32px 28px; margin: 1.5em 0; border-radius: 18px; text-align: center; }
+#you-write, #page-docs-index .orna-card { background: var(--surface-2); }
+
+/* Long text stays readable on wide screens; tables, code, grids and bands use the whole container. */
+.orna-container > p, .orna-container > ul, .orna-container > ol, .orna-container > blockquote { max-width: 860px; }
+:is(#hero, #download, #beta-hero, #thanks) .orna-container > p { margin-inline: auto; }
+
+/* The docs bar (id:docbar in the _*nav.orna partials): compact on phones, so it does not push the page down. */
+@media (max-width: 600px) {
+  #docbar { font-size: .85em; }
+  #docbar a { padding: 5px 7px; }
+}
+
+/* Footer (_footer.orna): a quiet band of link columns, each link a comfortable tap target. */
+#footer { margin-top: 64px; margin-bottom: -48px; padding: 48px 32px; background: var(--surface-2); border-top: 1px solid var(--border); }
+#footer .orna-grid { font-size: .9em; color: var(--muted); }
+#footer code { color: var(--text); } /* muted text on a code background is under 4.5:1 in dark mode */
+#footer .orna-grid > .orna-section { padding: 0; margin: 0; }
+#footer .orna-grid > .orna-section a { display: inline-block; padding: 4px 0; color: var(--muted); }
+#footer .orna-grid > .orna-section a:hover { color: var(--text); }
+
+/* Template previews: each in the colors and font of its template. */
+[id^="tpl-"] { text-align: center; padding: 26px 10px; border-radius: 10px; margin: 0; }
+#tpl-aurora-pitch { background: linear-gradient(135deg, #1e1b4b, #4c1d95 55%, #831843); color: #ffffff; font-family: Inter, system-ui, sans-serif; }
+#tpl-boardroom-qbr { background: #f8fafc; color: #1d4ed8; font-family: Georgia, serif; }
+#tpl-ember-launch { background: #0c0a09; color: #f97316; font-family: Impact, Arial Black, sans-serif; }
+#tpl-blueprint-roadmap { background: #0c2340; color: #38bdf8; font-family: system-ui, sans-serif; }
+#tpl-terminal-talk { background: #0b1220; color: #22c55e; font-family: ui-monospace, monospace; }
+#tpl-chalk-lecture { background: #f4ecd8; color: #9a3412; font-family: Georgia, serif; }
+#tpl-lagoon-keynote { background: linear-gradient(135deg, #ecfeff, #cffafe); color: #0e7490; font-family: system-ui, sans-serif; }
+#tpl-sorbet-retro { background: linear-gradient(160deg, #fdf2f8, #ecfeff 50%, #fefce8); color: #db2777; font-family: Trebuchet MS, sans-serif; }
+#tpl-paper-minimal { background: #ffffff; color: #e11d48; font-family: Helvetica Neue, Arial, sans-serif; }
+#tpl-report-annual { background: linear-gradient(135deg, #1e1b4b, #7c3aed); color: #ffffff; font-family: Inter, system-ui, sans-serif; }
+#tpl-report-invoice { background: #ffffff; color: #111827; font-family: Helvetica Neue, Arial, sans-serif; }
+#tpl-report-status { background: #f0fdfa; color: #0f766e; font-family: Segoe UI, system-ui, sans-serif; }
+#tpl-report-resume { background: #fffbeb; color: #b45309; font-family: Georgia, serif; }
+#tpl-report-whitepaper { background: #0f172a; color: #60a5fa; font-family: Georgia, serif; }

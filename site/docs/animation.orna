@@ -1,0 +1,288 @@
+---
+title: Animation - Ornadoc
+seo:
+  description: Animate any Ornadoc block - fade, zoom or slide it in, draw a line chart point by point, set the duration, delay and repeat. PDFs show the final state.
+  url: https://ornadoc.com/docs/animation/
+---
+::: include file:/_nav.orna
+
+::: container
+::: include file:/docs/_docnav.orna
+
+# Animation
+
+Add `animate:` to any block, fenced block or `:span[...]` to make it appear with an effect. On a chart, it reveals the data in order: a line chart draws point by point, bars grow one after another. Animations are [properties](/docs/properties.orna), so they work on every block, with no script.
+
+````
+::: chart line animate:draw animate-duration:4s animate-repeat:infinite title:"Monthly active users (k)"
+labels: Jan, Feb, Mar, Apr, May, Jun, Jul, Aug
+Users: 12, 18, 25, 31, 44, 52, 61, 75
+:::
+````
+
+::: chart line animate:draw animate-duration:4s animate-repeat:infinite title:"Monthly active users (k)"
+labels: Jan, Feb, Mar, Apr, May, Jun, Jul, Aug
+Users: 12, 18, 25, 31, 44, 52, 61, 75
+:::
+
+See it in a deck: the [animated slides example](/showcase/animations.orna).
+
+## Properties
+
+| Property | Values | Default |
+|----------|--------|---------|
+| `animate` | an [effect](#effects), such as `fade` `pop` `wipe-right` `bounce` `pulse` - 30 in all - or `draw` `none` | - |
+| `animate-duration` | A time: `2s`, `.6s`, `500ms` | `.8s` |
+| `animate-delay` | A time to wait before it starts | `0s` |
+| `animate-repeat` | `infinite` (or `true`), a count like `3`, or `false` | plays once |
+
+`animate-duration`, `animate-delay` and `animate-repeat` only change something on a block that has `animate:`, or inside one: a block inside an animated block uses the same timing unless it sets its own.
+
+## Effects
+
+Every demo on this page plays forever with `animate-repeat:infinite`, so you can compare them. Without it, an effect plays once.
+
+### Entrances
+
+An entrance brings a block in. On a chart, it also reveals the data.
+
+#### Fade and grow
+
+| Effect | What it does |
+|--------|--------------|
+| `fade` | Fades in |
+| `zoom` | Grows from 85% while it fades in |
+| `pop` | Grows from half its size, a little too far, then settles |
+| `blur` | Comes into focus from a blur |
+| `drop` | Shrinks onto the page from 160%, like it was dropped |
+| `expand` | Grows sideways from its middle |
+| `unfold` | Unrolls downward from its top edge |
+
+::: grid 3
+::: box animate:fade animate-duration:2s animate-repeat:infinite
+`fade`
+:::
+::: box animate:zoom animate-duration:2s animate-repeat:infinite
+`zoom`
+:::
+::: box animate:pop animate-duration:2s animate-repeat:infinite
+`pop`
+:::
+::: box animate:blur animate-duration:2s animate-repeat:infinite
+`blur`
+:::
+::: box animate:drop animate-duration:2s animate-repeat:infinite
+`drop`
+:::
+::: box animate:expand animate-duration:2s animate-repeat:infinite
+`expand`
+:::
+::: box animate:unfold animate-duration:2s animate-repeat:infinite
+`unfold`
+:::
+:::
+
+#### Slide and wipe
+
+| Effect | What it does |
+|--------|--------------|
+| `slide-up` | Moves in from below |
+| `slide-down` | Moves in from above |
+| `slide-left` | Moves in from the right |
+| `slide-right` | Moves in from the left |
+| `wipe-right` | Is uncovered from left to right |
+| `wipe-left` | Is uncovered from right to left |
+| `wipe-up` | Is uncovered from the bottom up |
+| `wipe-down` | Is uncovered from the top down |
+
+::: grid 3
+::: box animate:slide-up animate-duration:2s animate-repeat:infinite
+`slide-up`
+:::
+::: box animate:slide-down animate-duration:2s animate-repeat:infinite
+`slide-down`
+:::
+::: box animate:slide-left animate-duration:2s animate-repeat:infinite
+`slide-left`
+:::
+::: box animate:slide-right animate-duration:2s animate-repeat:infinite
+`slide-right`
+:::
+::: box animate:wipe-right animate-duration:2s animate-repeat:infinite
+`wipe-right`
+:::
+::: box animate:wipe-left animate-duration:2s animate-repeat:infinite
+`wipe-left`
+:::
+::: box animate:wipe-up animate-duration:2s animate-repeat:infinite
+`wipe-up`
+:::
+::: box animate:wipe-down animate-duration:2s animate-repeat:infinite
+`wipe-down`
+:::
+:::
+
+#### Turn and bounce
+
+| Effect | What it does |
+|--------|--------------|
+| `flip` | Turns forward into place, like a card flipped up |
+| `rotate` | Turns into place from a slight tilt |
+| `roll` | Rolls in from the left |
+| `swing` | Swings in from its top edge like a sign, then settles |
+| `skew` | Slides in from the right, leaning, then straightens |
+| `bounce` | Drops in from above and bounces twice |
+
+::: grid 3
+::: box animate:flip animate-duration:2s animate-repeat:infinite
+`flip`
+:::
+::: box animate:rotate animate-duration:2s animate-repeat:infinite
+`rotate`
+:::
+::: box animate:roll animate-duration:2s animate-repeat:infinite
+`roll`
+:::
+::: box animate:swing animate-duration:2s animate-repeat:infinite
+`swing`
+:::
+::: box animate:skew animate-duration:2s animate-repeat:infinite
+`skew`
+:::
+::: box animate:bounce animate-duration:2s animate-repeat:infinite
+`bounce`
+:::
+:::
+
+### Attention
+
+These move a block that is already shown, to draw the eye to it. Use them with `animate-repeat` to keep them going. On a chart, they move the whole chart and show all its data.
+
+| Effect | What it does |
+|--------|--------------|
+| `pulse` | Grows a little and back |
+| `heartbeat` | Beats twice, then rests |
+| `float` | Rises a little and sinks back |
+| `flash` | Blinks twice |
+| `shake` | Shakes from side to side |
+| `wobble` | Rocks from side to side, less each time |
+| `tada` | Shrinks, then shakes bigger, like a reveal |
+| `jello` | Wobbles like jelly |
+| `spin` | Turns a full circle, at an even speed |
+
+````
+::: button animate:pulse animate-duration:1.2s animate-repeat:infinite href:/docs/getting-started.orna
+Get started
+:::
+````
+
+::: grid 3
+::: box animate:pulse animate-duration:1.5s animate-repeat:infinite
+`pulse`
+:::
+::: box animate:heartbeat animate-duration:1.5s animate-repeat:infinite
+`heartbeat`
+:::
+::: box animate:float animate-duration:1.5s animate-repeat:infinite
+`float`
+:::
+::: box animate:flash animate-duration:1.5s animate-repeat:infinite
+`flash`
+:::
+::: box animate:shake animate-duration:1.5s animate-repeat:infinite
+`shake`
+:::
+::: box animate:wobble animate-duration:1.5s animate-repeat:infinite
+`wobble`
+:::
+::: box animate:tada animate-duration:1.5s animate-repeat:infinite
+`tada`
+:::
+::: box animate:jello animate-duration:1.5s animate-repeat:infinite
+`jello`
+:::
+::: box animate:spin animate-duration:1.5s animate-repeat:infinite
+`spin`
+:::
+:::
+
+::: button animate:pulse animate-duration:1.2s animate-repeat:infinite href:/docs/getting-started.orna
+Get started
+:::
+
+### Other values
+
+| Value | What it does |
+|-------|--------------|
+| `draw` | No effect on the block itself; on a chart, reveals the data |
+| `none` | Turns off an animation |
+
+## Charts
+
+On a `::: chart`, any entrance also reveals the data in order, and `animate-duration` is the time for the whole chart, not for each point. Use `draw` to animate only the data.
+
+| Chart | What appears in order |
+|-------|----------------------|
+| `line`, `area` | The line draws from left to right and each point pops in; the area fills in at the end |
+| `bar` | Each group of bars grows from the axis |
+| `pie`, `donut` | One slice after another |
+| `scatter` | The first point of every series, then the second, and so on |
+
+The axes, labels, legend, `lines:` and `stats:` are shown from the start. The last item appears a moment before the end, so a repeating chart shows the full data before it starts again.
+
+````
+::: chart bar animate:draw animate-duration:3s animate-repeat:infinite title:"Revenue vs costs"
+labels: Q1, Q2, Q3, Q4
+Revenue: 820, 940, 1100, 1200
+Costs: 610, 650, 700, 720
+:::
+````
+
+::: chart bar animate:draw animate-duration:3s animate-repeat:infinite title:"Revenue vs costs"
+labels: Q1, Q2, Q3, Q4
+Revenue: 820, 940, 1100, 1200
+Costs: 610, 650, 700, 720
+:::
+
+## One after another
+
+Give blocks a growing `animate-delay` to bring them in one by one:
+
+````
+::: grid 3
+::: card title:"Write" animate:slide-up
+Plain Markdown.
+:::
+::: card title:"Animate" animate:slide-up animate-delay:.4s
+One property per block.
+:::
+::: card title:"Export" animate:slide-up animate-delay:.8s
+PDFs show the final state.
+:::
+:::
+````
+
+::: grid 3
+::: card title:"Write" animate:slide-up animate-duration:2s animate-repeat:infinite
+Plain Markdown.
+:::
+::: card title:"Animate" animate:slide-up animate-duration:2s animate-delay:.4s animate-repeat:infinite
+One property per block.
+:::
+::: card title:"Export" animate:slide-up animate-duration:2s animate-delay:.8s animate-repeat:infinite
+PDFs show the final state.
+:::
+:::
+
+To animate plain Markdown, such as a heading or a list, put it in a [`::: container`](/docs/blocks.orna#container) or a [`::: center`](/docs/blocks.orna#center) block. Inline, `:span[new]{animate:fade}` fades in one word.
+
+## In slides, PDFs and PowerPoint
+
+- **Slides** - each slide plays its animations when you open it, and again when you come back to it.
+- **PDF** - animations are skipped, so every page shows the final state: whole charts, visible blocks.
+- **PowerPoint** - the `.pptx` export has no animations; each slide shows its content.
+- **Reduced motion** - readers who turned on "reduce motion" in their system settings see the final state, without animation.
+
+:::
+
+::: include file:/_footer.orna

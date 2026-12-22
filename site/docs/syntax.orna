@@ -1,0 +1,117 @@
+---
+title: Basics - Ornadoc
+seo:
+  description: Ornadoc basics in ten minutes - the blocks, options and settings you add on top of plain Markdown to make designed documents.
+  url: https://ornadoc.com/docs/syntax/
+---
+::: include file:/_nav.orna
+
+::: container
+::: include file:/docs/_docnav.orna
+
+# Basics
+
+The ten-minute tour. Every block, property and setting is listed in the [reference](/docs/index.orna#reference).
+
+::: toc depth:2
+
+## Blocks
+
+A block starts with `:::` and its name, and ends with `:::`. Blocks nest.
+
+````
+::: card title:"Hello" background-color:#eef2ff
+Any **Markdown** here, including other blocks.
+:::
+````
+
+| Block | What it does |
+|-------|--------------|
+| `box` | Callout: `note`, `info`, `tip`, `success`, `warning`, `danger` |
+| `card` | A card, optional `title` |
+| `grid 3` | Puts each child block in a column |
+| `section` | A full-width band with its own background |
+| `nav` | A site menu from a list of links |
+| `center` | Centers its content |
+| `container` | A centered column with a max width that grows with the screen |
+| `button href:...` | A link button |
+| `figure src:... caption:...` | An image with a caption |
+| `details title:...` | A collapsible part (`open` to start open) |
+| `tabs` / `tab title:...` | Tabs; all shown when printed |
+| `steps` | A numbered list drawn as steps |
+| `timeline` | A bullet list drawn as a timeline |
+| `chart` | Charts with optional target and average lines, see [Data & charts](/docs/data.orna) |
+| `toc` | A table of contents of the page |
+| `cover` | A full first page for PDFs |
+| `include file:...` | Inserts another file |
+| `search` | A site search box |
+| `theme-toggle` | A light/dark mode button |
+| `pagebreak` | A page break in PDFs, a new slide in decks |
+
+Each block, with all its options and an example, is in the [Blocks reference](/docs/blocks.orna).
+
+## Attributes are CSS
+
+Style any block with CSS properties, written `name:value`. Quote values with spaces.
+
+````
+::: box background-color:#fef3c7 color:#78350f border-radius:16px padding:"20px 24px"
+Styled like CSS, without writing CSS.
+:::
+````
+
+::: box background-color:#fef3c7 color:#78350f border-radius:16px padding:"20px 24px"
+Styled like CSS, without writing CSS.
+:::
+
+Unknown properties and unsafe values are errors, so typos never pass silently and documents cannot run scripts or load tracking images.
+
+## Inline elements
+
+Inline elements look like `:name[text]{options}`:
+
+| You write | You get |
+|-----------|---------|
+| `:badge[New]` `:badge[Beta]{warning}` | :badge[New] :badge[Beta]{warning} |
+| `:kbd[Ctrl+S]` | :kbd[Ctrl+S] |
+| `:mark[important]` | :mark[important] |
+| `:span[accent text]{color:var(--accent)}` | :span[accent text]{color:var(--accent)} |
+| `:icon[rocket]` | :icon[rocket] |
+
+## Variables
+
+Values under `vars:` in the front matter can be used anywhere with `{{name}}`:
+
+````
+---
+vars:
+  product: Ornadoc
+---
+Welcome to {{product}}.
+````
+
+## Page settings
+
+The front matter sets up the whole page:
+
+```yaml
+title: Quarterly report
+theme:
+  name: dark             # light, dark, auto, sepia, ocean
+  background: "#0b1120"
+  max-width: 900px
+  accent: "#f472b6"
+  --brand: "#db2777"     # your own variable, use it as var(--brand)
+```
+
+::: details title:"Everything else is Markdown"
+Headings, lists, links, images, tables, footnotes, task lists, emoji like :tada:, and code blocks with highlighting for Go, JavaScript, TypeScript, PHP, Java, CSS, HTML, Python, Bash and more.
+:::
+
+## Next
+
+[Data & charts →](/docs/data.orna) - charts and sortable tables from your numbers.
+
+:::
+
+::: include file:/_footer.orna

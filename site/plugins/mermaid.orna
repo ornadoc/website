@@ -1,0 +1,68 @@
+---
+title: Mermaid diagrams plugin - Ornadoc
+seo:
+  description: Draw flowcharts, sequence, class, state, ER, Gantt, pie and mind map diagrams in Ornadoc with the mermaid plugin. Works offline and in PDFs.
+  url: https://ornadoc.com/plugins/mermaid/
+---
+::: include file:/_nav.orna
+
+::: container
+::: include file:/plugins/_pluginnav.orna
+
+# :fa[diagram-project] Mermaid diagrams
+
+Diagrams from text, drawn by [Mermaid](https://mermaid.js.org): flowcharts, sequence, class, state, entity-relationship, Gantt, pie, journey, mind maps and more. They follow the page's dark or light theme, scale to the page width, are not split across PDF pages and fit inside slides.
+
+## Install
+
+```bash
+orna plugin add https://github.com/ornadoc/plugin-mermaid
+```
+
+Without the plugin, a mermaid fence shows as a code block. [Source and issues on GitHub](https://github.com/ornadoc/plugin-mermaid).
+
+## Use
+
+Write any [Mermaid diagram](https://mermaid.js.org/intro/) in a ```` ```mermaid ```` fence.
+
+| Option | Meaning |
+|--------|---------|
+| `title` | Title above the diagram |
+
+````
+```mermaid title:"Build"
+sequenceDiagram
+  Editor->>orna: build doc.orna
+  orna-->>Editor: doc.html
+```
+````
+
+```mermaid title:"Build"
+sequenceDiagram
+  Editor->>orna: build doc.orna
+  orna-->>Editor: doc.html
+```
+
+````
+```mermaid
+flowchart LR
+  Draft --> Review --> Publish
+  Review -- changes --> Draft
+```
+````
+
+```mermaid
+flowchart LR
+  Draft --> Review --> Publish
+  Review -- changes --> Draft
+```
+
+## Good to know
+
+- **Offline:** Mermaid 11 is bundled, so no network is needed to build or view a page.
+- **Only where used:** its 3.5 MB library is added only to pages that draw a diagram. In a website and in `orna preview` it is a separate file the browser caches.
+- **Safe:** diagrams run in Mermaid's strict mode, so diagram text cannot add HTML, scripts or click handlers.
+
+:::
+
+::: include file:/_footer.orna

@@ -1,0 +1,217 @@
+---
+title: Write a plugin - Ornadoc
+seo:
+  description: Write an Ornadoc plugin - add your own ::: blocks, inline elements, fences, themes and build steps to the orna CLI with a plugin.yaml file, no Go needed.
+  url: https://ornadoc.com/dev/plugins/
+---
+::: include file:/_nav.orna
+
+::: container
+::: include file:/dev/_devnav.orna
+
+# Write a plugin
+
+A plugin adds your own `:::` blocks, inline elements and color themes to the `orna` command line, or runs a program after a website is built, without rebuilding it and without Go. A plugin is a folder with a `plugin.yaml` file in it.
+
+::: toc depth:2 title:"On this page"
+
+To install, update and remove plugins, and for the plugins we publish, see [Plugins](/plugins/index.orna).
+
+## Create a plugin
+
+Make a folder with a `plugin.yaml`:
+
+```yaml
+name: acme              # lowercase letters, digits and -; also the folder name once installed
+version: 1.0.0
+description: Acme brand blocks and theme
+
+themes:
+  acme:
+    page-bg: "#fdfbf7"
+    text: "#1f2933"
+    accent: "#be185d"
+
+blocks:
+  note:
+    options: [title]
+    css: .note{border-left:4px solid var(--accent);padding:.2em 1em}
+    template: |
+      **${title}**
+
+      ${body}
+```
+
+Install it with `orna plugin add ./acme`, then use it:
+
+````markdown
+---
+theme:
+  name: acme
+---
+::: note title:"Heads up" background-color:#fff1f2
+Prices change on **1 March**.
+:::
+````
+
+## Themes
+
+Each theme is a name and its color variables, the same ones the built-in themes set: `page-bg`, `text`, `muted`, `accent`, `on-accent`, `surface`, `surface-2`, `border` and `code-bg`. Variables you leave out keep their default. Select it with `name: acme` under `theme:` in the front matter or in a [`.ornarc`](/docs/page-settings.orna#shared-settings-ornarc). The [theme-toggle](/docs/blocks.orna#theme-toggle) button switches a plugin theme to the built-in `dark` colors.
+
+## Blocks
+
+| Key | Meaning |
+|-----|---------|
+| `template` | Ornadoc source the block turns into. Use either `template` or `run` |
+| `run` | A command that writes the Ornadoc source, see [Blocks made by a program](#blocks-made-by-a-program) |
+| `options` | The block's own attributes, such as `title`. Any other attribute must be a [property](/docs/properties.orna), such as `background-color:#fff1f2`, and styles the block |
+| `css` | Styles added to every page that uses the block. The block is a `<div class="name">` |
+| `void` | `true` for a one-line block, with no body and no closing `:::` |
+
+In a template:
+
+| Write | You get |
+|-------|---------|
+| `${body}` | The text between the opening and closing `:::` |
+| `${title}` | The value of the `title:` option (any name from `options`) |
+| `${1}`, `${2}` | The first and second plain words after the block name: `::: note warning` gives `${1}` = `warning` |
+| `{{name}}` | A [variable](/docs/page-settings.orna) from the front matter, as anywhere else |
+
+A template can use any Ornadoc: Markdown, other blocks, charts and includes.
+
+## Fences and scripts
+
+`fences:` adds ```` ```name ```` code fences, with the same keys as blocks, plus `js`: script files of the plugin, added to every page that uses the fence. A fence with only `js`, and no `template` or `run`, keeps its source as text in a `<pre>` for the script to read. This is how the [mermaid plugin](https://github.com/ornadoc/plugin-mermaid) draws diagrams:
+
+```yaml
+name: mermaid
+fences:
+  mermaid:
+    options: [title]
+    css: .mermaid{text-align:center}
+    js: [mermaid.min.js, init.js]   # init.js draws every ".mermaid pre"
+```
+
+The fence becomes `<div class="mermaid"><pre>…</pre></div>`, with the `title` option above the `<pre>`. Blocks can have `js` too. Scripts are inlined in a page; in a website and in `orna preview` they are separate files under `_orna/` that the browser caches.
+
+The [Mermaid diagrams plugin](/plugins/mermaid.orna) is a fence with only `js`: see [its source](https://github.com/ornadoc/plugin-mermaid).
+
+## Inline elements
+
+`inlines:` adds inline elements, written `:name[label]` in the middle of text, with the same keys as fences. A template or program gives Ornadoc source for one line, such as `**${body}**`. An inline with only `js` becomes an empty `<span class="name" data-label="label">` for the script to fill, so the label never shows in search results or the table of contents. CSS properties in braces, `:name[label]{color:red}`, go on the span. Inline elements also work in the `title:` of cards and boxes.
+
+```yaml
+name: fontawesome
+inlines:
+  fa:
+    js: [init.js, fontawesome.min.js]   # init.js turns "brands github" into a Font Awesome icon
+```
+
+The [Font Awesome icons plugin](/plugins/fontawesome.orna) is an inline with only `js`: see [its source](https://github.com/ornadoc/plugin-fontawesome).
+
+## Blocks made by a program
+
+When a template is not enough, `run` names a program, in any language. Ornadoc starts it once for each block, from the plugin's folder, and writes the block as JSON to its standard input:
+
+```json
+{
+  "name": "quote",
+  "args": ["big"],
+  "attrs": {"author": "Ada"},
+  "body": "Text inside the block\n",
+  "dir": "/home/me/site/docs",
+  "root": "/home/me/site"
+}
+```
+
+`dir` is the document's folder and `root` the website's top folder (for a single document, its folder too). Both are empty for standard input without `-base`. The program prints Ornadoc source on its standard output, which becomes the block. A path that starts with `./` is in the plugin's folder.
+
+Shell scripts that do not want to read JSON get the same values in environment variables: `ORNA_DIR`, `ORNA_ROOT`, and one `ORNA_OPT_NAME` for each option (`author:Ada` gives `ORNA_OPT_AUTHOR=Ada`, `max-depth:2` gives `ORNA_OPT_MAX_DEPTH=2`).
+
+```yaml
+name: quotes
+blocks:
+  quote:
+    options: [author]
+    run: [python3, ./quote.py]
+```
+
+```python
+# quote.py
+import json, sys
+
+block = json.load(sys.stdin)
+print("> " + block["body"].strip().replace("\n", "\n> "))
+print(">")
+print("> - *" + block["attrs"].get("author", "Anonymous") + "*")
+```
+
+If the program fails, the error and what it printed to standard error are shown, and `orna check` fails. A program that runs longer than 10 seconds is stopped.
+
+## After a website build
+
+`after-build` names a program that runs once after `orna build <folder>` has written a whole website, for example to add a `sitemap.xml`, a feed or a search index for another tool. It does not run for single documents or in `orna preview`.
+
+```yaml
+name: sitemap
+after-build: [bash, ./sitemap-xml.sh]
+```
+
+It starts in the plugin's folder and gets these environment variables:
+
+| Variable | Value |
+|----------|-------|
+| `ORNA_SITE` | The website's source folder, such as `/home/me/site` |
+| `ORNA_OUT` | The folder the website was built into, such as `/home/me/site/dist` |
+| `ORNA_CONFIG` | The site's `.ornarc`, if it has one |
+| `ORNA_OPT_<KEY>` | The plugin's own settings from the `.ornarc`, such as `ORNA_OPT_CONSENT_TEXT` for `consent-text` |
+
+Users give a plugin its settings in the site's `.ornarc`, in a group with the plugin's name under `plugins:`:
+
+```yaml
+plugins:
+  google-analytics:
+    id: G-XXXXXXXXXX
+    consent-text: _cookies.orna
+```
+
+What it prints is shown with the build's output. If it fails, `orna build` fails. A program that runs longer than 2 minutes is stopped.
+
+The [sitemap plugin](/plugins/sitemap.orna), written in bash, uses `after-build` to write `sitemap.xml`, and `run` for its `::: sitemap` block: see [its source](https://github.com/ornadoc/plugin-sitemap).
+
+## In every page's head
+
+`head` names a program whose output goes into the `<head>` of every page of a website, in `orna build <folder>` and `orna preview <folder>`, for tags such as analytics. Single documents and PDFs do not get it.
+
+```yaml
+name: google-analytics
+head: [bash, ./ga.sh]
+```
+
+It starts in the plugin's folder, once per build or preview, with the site's folder in `ORNA_ROOT`, its `.ornarc` in `ORNA_CONFIG`, the plugin's settings in `ORNA_OPT_<KEY>` and the `orna` program in `ORNA`. What it prints is HTML, added as it is, and its links from the site root, such as `href="/privacy.orna"`, become each page's own link. If it fails, the page fails with what it wrote to stderr. A running preview keeps its first output: restart it after changing the settings.
+
+The [Google Analytics plugin](/plugins/google-analytics.orna) uses `head` for its tag and cookie banner: see [its source](https://github.com/ornadoc/plugin-google-analytics).
+
+## Rules
+
+- A plugin cannot replace a built-in block, fence, inline element or theme, or one from another plugin. `orna plugin add` and every build report the clash.
+- A plugin's output is Ornadoc source, rendered like the rest of the document, so HTML in it is not run and property values are checked. Only its `css`, `js` and `head` output go into the page as they are.
+- Plugins run in the order of their names, and so do their `after-build` programs.
+- A plugin with an error stops `orna build`, `check` and `preview` with a message naming it. `orna plugin remove` still works.
+- The VS Code extension does not suggest plugin blocks while you type yet.
+
+::: box warning title:"Install only plugins you trust"
+A plugin with `run` executes a program on your computer each time a document uses its block, and one with `after-build` each time you build a website, and its CSS and scripts run in every page that uses it. Read a plugin before you install it, as you would any program. Documents still cannot run anything that is not installed.
+:::
+
+## Plugins or Go?
+
+Plugins work with the `orna` you downloaded. If you use Ornadoc as a Go library, you can also [register blocks, properties, fences and inline elements in Go](/dev/extending.orna). Library users can load installed plugins with `plugins.Load(dir)` from `github.com/ornadoc/ornadoc/plugins`.
+
+## Next
+
+[Go library →](/dev/extending.orna) - use Ornadoc as a Go library.
+
+:::
+
+::: include file:/_footer.orna

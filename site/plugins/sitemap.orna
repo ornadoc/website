@@ -1,0 +1,59 @@
+---
+title: Sitemap plugin - Ornadoc
+seo:
+  description: Write sitemap.xml for search engines when you build an Ornadoc website, and list your pages with a ::: sitemap block.
+  url: https://ornadoc.com/plugins/sitemap/
+---
+::: include file:/_nav.orna
+
+::: container
+::: include file:/plugins/_pluginnav.orna
+
+# :fa[sitemap] Sitemap
+
+Writes `sitemap.xml` for search engines into every [website](/docs/sites.orna) you build, and adds a `::: sitemap` block that lists your pages as links.
+
+## Install
+
+```bash
+orna plugin add https://github.com/ornadoc/plugin-sitemap
+orna build site/ -o dist/     # also writes dist/sitemap.xml
+```
+
+It needs `bash`, `find`, `awk`, `sed` and `sort`. On Windows, run `orna` from Git Bash or WSL. [Source and issues on GitHub](https://github.com/ornadoc/plugin-sitemap).
+
+## sitemap.xml
+
+After `orna build <folder>`, every built page is listed in `sitemap.xml` in the output folder. A page's address is its [`seo: url:`](/docs/page-settings.orna#search-and-link-previews), or the site's address plus the page's path. Set the site's address once in `.ornarc`:
+
+```yaml
+website:
+  url: https://example.com
+```
+
+Pages with `robots: noindex` in their `seo:` settings are left out, and so are pages with no address at all. Then add the sitemap to your `robots.txt`:
+
+```text
+Sitemap: https://example.com/sitemap.xml
+```
+
+## ::: sitemap
+
+Lists the pages of the site as links, such as for a site map page or a docs index:
+
+```markdown
+::: sitemap
+::: sitemap folder:docs
+::: sitemap strip:" - Acme"
+```
+
+| Option | Meaning |
+|--------|---------|
+| `folder` | Only the pages in this folder of the site, such as `docs` |
+| `strip` | Text to remove from the end of every title, such as a ` - Site name` suffix |
+
+A link's text is the page's `title`, else its first `#` heading, else its file name. Partials (`_nav.orna`) and hidden files are left out, and each folder's `index` page comes first.
+
+:::
+
+::: include file:/_footer.orna

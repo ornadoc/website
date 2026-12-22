@@ -1,0 +1,97 @@
+---
+title: Extending - Ornadoc
+seo:
+  description: Use Ornadoc as a Go library and add your own blocks, properties, fenced languages, inline elements and themes.
+  url: https://ornadoc.com/dev/extending/
+---
+::: include file:/_nav.orna
+
+::: container
+::: include file:/dev/_devnav.orna
+
+# Extending Ornadoc
+
+Ornadoc is a Go library. Every block, property, fenced language, inline element and theme registers itself in one small file, and yours work the same way.
+
+::: box tip
+Only need new blocks or themes for the `orna` command line? A [plugin](/dev/plugins.orna) does it with one YAML file, no Go needed.
+:::
+
+::: toc depth:2
+
+## Use it as a library
+
+```go
+import "github.com/ornadoc/ornadoc"
+
+page, err := ornadoc.Render([]byte("# Hello\n\n::: box tip\nHi\n:::\n"))
+```
+
+`ornadoc.RenderFile(path)` also resolves includes, images and data files next to the document.
+
+## A new block
+
+```go
+func init() {
+	ornadoc.Register("quote", ornadoc.Directive{
+		Options: []string{"author"},
+		CSS:     `.quote{font-size:1.3em;border-left:4px solid var(--accent);padding-left:1em}`,
+		Render: func(ctx *ornadoc.Context, b *ornadoc.Block) (string, error) {
+			style, err := b.Style() // CSS properties, already validated
+			if err != nil {
+				return "", err
+			}
+			inner, err := ctx.Inner(b) // the Markdown inside the block
+			if err != nil {
+				return "", err
+			}
+			return `<blockquote class="quote"` + style + `>` + inner +
+				`<footer>` + html.EscapeString(b.Attrs["author"]) + `</footer></blockquote>`, nil
+		},
+	})
+}
+```
+
+Now `::: quote author:Ada` works everywhere, and `orna check` knows about it. The CSS is only added to pages that use the block.
+
+## A new property
+
+```go
+ornadoc.RegisterProperty("shadow", func(v string) (string, error) {
+	if v != "soft" && v != "strong" {
+		return "", fmt.Errorf("shadow must be soft or strong")
+	}
+	return "box-shadow:0 8px 24px rgba(0,0,0,.15)", nil
+})
+```
+
+## A new fenced language
+
+```go
+ornadoc.RegisterFence("todo", ornadoc.Directive{
+	Render: func(ctx *ornadoc.Context, b *ornadoc.Block) (string, error) {
+		// b.Body is the text between the fences
+		return ctx.Markdown("- [ ] " + strings.ReplaceAll(strings.TrimSpace(b.Body), "\n", "\n- [ ] "))
+	},
+})
+```
+
+## A new theme
+
+```go
+ornadoc.RegisterTheme("forest", ornadoc.Theme{
+	Vars: map[string]string{"page-bg": "#f3f7f2", "text": "#1f2d1c", "accent": "#2f855a"},
+	// The dark mode the theme-toggle button switches to.
+	Opposite: map[string]string{"page-bg": "#0f1a12", "text": "#dcebd9", "accent": "#68d391"},
+})
+```
+
+Without `Opposite`, the button uses the built-in `dark` colors (or `light`, for a theme with `Dark: true`).
+
+::: box warning title:"Keep documents safe"
+Escape text you put into HTML, and check values with `ornadoc.CSSValue` before they go into styles. Ornadoc's built-in blocks never let a document run scripts.
+:::
+
+:::
+
+::: include file:/_footer.orna

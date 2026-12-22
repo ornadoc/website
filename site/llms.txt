@@ -1,0 +1,31 @@
+# Ornadoc
+
+> Ornadoc turns Markdown into designed reports, websites, PDFs and PowerPoint slides. A .orna file is Markdown plus ":::" blocks. One program, `orna`: `orna build file.orna [-o out.pdf|out.pptx]`, `orna check file.orna` (reports errors with line numbers, exit 1 on failure), `orna preview file.orna`.
+
+## Guides
+
+- [Get started](https://ornadoc.com/docs/getting-started/): install, first document, build, preview, check
+- [Write with AI](https://ornadoc.com/docs/ai/): prompts and a syntax cheat sheet for assistants
+- [Basics](https://ornadoc.com/docs/syntax/): blocks, CSS attributes, inline elements, variables, page settings
+- [Data & charts](https://ornadoc.com/docs/data/): charts, sortable tables from CSV and Excel, diagrams, math
+- [Reports & slides](https://ornadoc.com/docs/reports/): themes, PDF pages, covers, headers, slide decks, PowerPoint
+- [Websites](https://ornadoc.com/docs/sites/): a folder of .orna files as a site with navigation and search
+- [Plugins](https://ornadoc.com/plugins/): Mermaid diagrams, Font Awesome icons, sitemap.xml, Google Analytics
+- [Write a plugin](https://ornadoc.com/dev/plugins/): add blocks, inline elements and themes without Go
+- [Go library](https://ornadoc.com/dev/extending/): use Ornadoc from Go and register your own blocks
+
+## Reference
+
+- [Blocks](https://ornadoc.com/docs/blocks/): every ::: block and its options
+- [Fenced blocks](https://ornadoc.com/docs/fences/): csv, excel, math, openapi, mermaid
+- [Inline elements](https://ornadoc.com/docs/inline/): badge, kbd, mark, span, icon
+- [Properties](https://ornadoc.com/docs/properties/): CSS properties blocks accept
+- [Animation](https://ornadoc.com/docs/animation/): animate blocks and draw charts point by point
+- [Page settings](https://ornadoc.com/docs/page-settings/): every front matter key
+- [Command line](https://ornadoc.com/docs/cli/): build, check, preview, config, plugin
+- [FAQ & troubleshooting](https://ornadoc.com/docs/faq/)
+
+## Examples
+
+- [Examples](https://ornadoc.com/examples/): reports, proposals, decks and sites, each with its .orna source
+- [Templates](https://ornadoc.com/templates/): 14 decks and PDF reports to start from

@@ -1,0 +1,68 @@
+---
+title: Properties - Ornadoc
+seo:
+  description: Style any Ornadoc block with CSS properties written as options - colors, spacing, borders, shadows and fonts, right in Markdown.
+  url: https://ornadoc.com/docs/properties/
+---
+::: include file:/_nav.orna
+
+::: container
+::: include file:/docs/_docnav.orna
+
+# Properties
+
+Blocks, fenced blocks and `:span[...]` take CSS properties as options, written like CSS: `name:value`. You can add a space after the colon and end with `;`, so text copied from a stylesheet works. Quote values with spaces.
+
+````
+::: card background-color:#eff6ff color: #1e3a8a; border-radius:14px box-shadow:"0 6px 20px rgba(0,0,0,.08)"
+A styled card.
+:::
+````
+
+::: card background-color:#eff6ff color: #1e3a8a; border-radius:14px box-shadow:"0 6px 20px rgba(0,0,0,.08)"
+A styled card.
+:::
+
+## All properties
+
+| Group | Properties |
+|-------|------------|
+| Background | `background` `background-color` `background-image` `background-size` `background-position` `background-repeat` |
+| Color | `color` `opacity` |
+| Border | `border` `border-color` `border-width` `border-style` `border-radius` `border-top` `border-right` `border-bottom` `border-left` `box-shadow` |
+| Spacing | `padding` `margin` `gap` |
+| Size | `width` `max-width` `min-width` `height` `min-height` |
+| Text | `text-align` `font-family` `font-size` `font-weight` `font-style` `line-height` `letter-spacing` `text-transform` `text-decoration` |
+| Animation | `animate` `animate-duration` `animate-delay` `animate-repeat` - see [Animation](/docs/animation.orna) |
+
+A property that is not in this list is an error, so a typo like `colr:red` is reported with its line instead of being ignored. Need another one? [Add it](/dev/extending.orna#a-new-property) in a few lines of Go.
+
+## Values
+
+Values are the same as in CSS:
+
+| Kind | Examples |
+|------|----------|
+| Colors | `#4f46e5` `#fff` `white` `rgb(79,70,229)` `rgba(0,0,0,.5)` `hsl(240 80% 60%)` |
+| Gradients | `"linear-gradient(135deg, #4f46e5, #db2777)"` `"radial-gradient(circle, #fff, #e0e7ff)"` |
+| Sizes | `12px` `1.5em` `2rem` `60%` `"10px 20px"` |
+| Fonts | `"Georgia, serif"` `"Inter, system-ui, sans-serif"` |
+| Variables | `var(--accent)` `var(--brand)` - see [page settings](/docs/page-settings.orna#theme-colors-and-fonts) |
+
+## Background images
+
+`background-image` takes a path or a web address, with or without `url(...)`:
+
+````
+::: section background-image:hero.jpg background-size:cover color:white
+# Over the photo
+:::
+````
+
+## What is not allowed
+
+To keep documents safe to open, a value cannot contain `;`, `{`, `}`, `<`, `>`, quotes inside the value, `\`, `url(...)` (except in `background-image`) or `expression(...)`. Image paths cannot use `javascript:`, `data:` or other schemes; only files and `http(s)` addresses are allowed. The error says which value was refused, for example `unsafe CSS value "red;}"`.
+
+:::
+
+::: include file:/_footer.orna

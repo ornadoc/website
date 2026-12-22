@@ -1,0 +1,64 @@
+---
+title: Font Awesome icons plugin - Ornadoc
+seo:
+  description: Put more than 2,000 free Font Awesome icons in Ornadoc documents with :fa[name] - in text, headings, tables and card titles. Works offline and in PDFs.
+  url: https://ornadoc.com/plugins/fontawesome/
+---
+::: include file:/_nav.orna
+
+::: container
+::: include file:/plugins/_pluginnav.orna
+
+# :fa[brands font-awesome] Font Awesome icons
+
+More than 2,000 free [Font Awesome](https://fontawesome.com/search?ic=free) icons in your text, written `:fa[name]`. This website uses it for the icons in its cards.
+
+## Install
+
+```bash
+orna plugin add https://github.com/ornadoc/plugin-fontawesome
+```
+
+Without the plugin, `:fa[rocket]` stays as text. [Source and issues on GitHub](https://github.com/ornadoc/plugin-fontawesome).
+
+## Use
+
+Write the icon's name from [fontawesome.com](https://fontawesome.com/search?ic=free), without `fa-`. Solid is the default; put `regular` or `brands` first for the other styles. CSS [properties](/docs/properties.orna) in braces change the color and size:
+
+| You write | You get |
+|-----------|---------|
+| `:fa[rocket] Launch` | :fa[rocket] Launch |
+| `:fa[regular heart] Loved` | :fa[regular heart] Loved |
+| `:fa[brands github] Source` | :fa[brands github] Source |
+| `:fa[circle-check]{color:#16a34a} Passed` | :fa[circle-check]{color:#16a34a} Passed |
+| `:fa[triangle-exclamation]{color:#d97706 font-size:1.5em}` | :fa[triangle-exclamation]{color:#d97706 font-size:1.5em} |
+
+Icons work anywhere text does: paragraphs, headings, lists, tables, and the `title:` of cards and boxes:
+
+````markdown
+::: card title:":fa[chart-line] Revenue"
+Up 12% this quarter.
+:::
+````
+
+::: card title:":fa[chart-line] Revenue"
+Up 12% this quarter.
+:::
+
+## Good to know
+
+- **Offline:** Font Awesome Free 7 is bundled, so no network is needed to build or view a page, and icons show in PDFs.
+- **Only where used:** its 1.6 MB library is added only to pages that show an icon. In a website and in `orna preview` it is a separate file the browser caches.
+- **Mistakes show:** an unknown name shows as a question mark icon, and a label that is not `[style] name` stays as text.
+- **Accessible:** icons are hidden from screen readers, so keep a word next to each one.
+- **Emoji need no plugin:** `:rocket:` gives :rocket:, see [inline elements](/docs/inline.orna).
+
+## Icons you can use
+
+The most used icons, with the name to write. Every free icon works, see [the full list](https://fontawesome.com/search?ic=free).
+
+::: include file:/plugins/_fa-gallery.orna
+
+:::
+
+::: include file:/_footer.orna

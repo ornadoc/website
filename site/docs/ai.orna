@@ -1,0 +1,109 @@
+---
+title: Write with AI - Ornadoc
+seo:
+  description: Let Claude, ChatGPT, Copilot or a coding agent write designed Ornadoc reports, PDFs and slide decks - a prompt, a cheat sheet to paste, and a check-and-fix loop.
+  url: https://ornadoc.com/docs/ai/
+---
+::: include file:/_nav.orna
+
+::: container
+::: include file:/docs/_docnav.orna
+
+# Write with AI
+
+AI assistants already write good Markdown. Ornadoc turns that Markdown into a designed report, PDF or slide deck, so the answer you get is ready to send, not a draft you still have to format.
+
+::: toc depth:2 title:"On this page"
+
+## The short version
+
+::: steps
+1. **Give your assistant an example.** Download any `.orna` file from the [examples](/examples.orna) or [templates](/templates/index.orna), or paste the [cheat sheet](#cheat-sheet) below.
+2. **Ask for your document**, with your data. Say "as an Ornadoc file".
+3. **Check it:** `orna check report.orna`. If there are errors, paste them back. Coding agents run the check and fix the file themselves.
+4. **Build it:** `orna build report.orna -o report.pdf`.
+:::
+
+## Prompts that work
+
+For a chat assistant (Claude, ChatGPT, Gemini, Copilot):
+
+```
+Here is an example Ornadoc file and my sales data as CSV.
+Write the Q3 sales review as an Ornadoc file in the same style:
+a short summary in a tip box, a bar chart of revenue by month,
+and a sortable table of the top 10 deals.
+```
+
+For a coding agent that can run commands (Claude Code, Copilot agent, Cursor):
+
+```
+Write docs/q3-review.orna as an Ornadoc report from data/sales.csv.
+Use `::: chart bar src:sales.csv` for the chart.
+Run `orna check docs/q3-review.orna` and fix every error until it passes,
+then run `orna build docs/q3-review.orna -o q3-review.pdf`.
+```
+
+::: box tip title:"Why the check matters"
+`orna check` reports each mistake with its line, for example `line 12: unknown property "colr"`. That is all an agent needs to fix its own work, so what you get always builds.
+:::
+
+## Cheat sheet
+
+Paste this into your assistant's instructions, a project file such as `CLAUDE.md` or `AGENTS.md`, or the chat itself. A longer version for tools that read it on their own is at [/llms.txt](/llms.txt).
+
+````
+Ornadoc (.orna) = Markdown plus blocks. Build: orna build file.orna [-o file.pdf|file.pptx]. Check: orna check file.orna.
+
+Front matter:
+---
+title: Report title
+theme:
+  name: light        # light, dark, auto, sepia, ocean
+  accent: "#4f46e5"
+vars:
+  client: Acme       # use as {{client}}
+---
+
+Blocks start with ":::" plus a name and end with ":::". They nest.
+::: box tip title:"Title"      types: note info tip success warning danger
+::: card title:"Title"
+::: grid 3                     each child block becomes a column
+::: section background-color:#eef2ff padding:"24px"
+::: button href:/page.html
+::: figure src:img.png caption:"Text"
+::: details title:"Question"
+::: tabs  /  ::: tab title:"Name"
+::: steps                      (a numbered list inside)
+::: timeline                   (a bullet list inside)
+::: toc
+::: cover                      full first page in PDFs
+::: pagebreak
+
+Charts:
+::: chart bar title:"Revenue"  types: bar line area pie donut scatter
+labels: Q1, Q2, Q3, Q4
+2025: 12, 19, 24, 31
+:::
+::: chart line src:sales.csv title:"Sales"
+:::
+
+Tables readers can sort: a ```csv fence (or ```csv src:data.csv, ```excel src:book.xlsx).
+Inline: :badge[New]{success}  :kbd[Ctrl+S]  :mark[text]  :span[text]{color:#db2777}  :icon[rocket]
+Any block takes CSS properties as name:value; quote values with spaces.
+Animation: animate:fade|zoom|pop|blur|drop|expand|unfold|slide-up|slide-down|slide-left|slide-right|wipe-right|wipe-left|wipe-up|wipe-down|flip|rotate|roll|swing|skew|bounce|pulse|heartbeat|float|flash|shake|wobble|tada|jello|spin|draw  animate-duration:2s  animate-delay:.5s  animate-repeat:infinite|3
+(on a chart, animate:draw reveals the data point by point; PDFs show the final state)
+Slides: add "layout: slides" to the front matter and separate slides with "---".
+````
+
+## Make every report look the same
+
+Put your colors, logo and variables in a [shared settings file](/docs/page-settings.orna#shared-settings-ornarc) (`.ornarc`). Every document in the folder uses it, so whatever your assistant writes comes out in your brand. For your own blocks, such as a branded header, add a [plugin](/dev/plugins.orna).
+
+## Next
+
+[Data & charts →](/docs/data.orna) - charts and tables from CSV and Excel, the part assistants use most.
+
+:::
+
+::: include file:/_footer.orna

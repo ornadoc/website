@@ -1,0 +1,45 @@
+---
+title: Aurora - pitch deck template
+layout: slides
+theme:
+  name: dark
+  background: "linear-gradient(135deg, #1e1b4b, #4c1d95 55%, #831843)"
+  accent: "#f0abfc"
+  font-family: "Inter, system-ui, sans-serif"
+vars:
+  company: Your Company
+  round: Seed round 2027
+---
+::: center
+![Ornadoc](logo-white.svg)
+
+# {{company}}
+
+### One sentence that says why you exist
+
+{{round}}
+:::
+
+---
+
+## The problem → our answer
+
+::: grid 2
+::: card title:"😩 Today" background-color:"rgba(255,255,255,.08)" border-color:"rgba(255,255,255,.2)"
+Teams lose **9 hours a week** stitching reports together by hand.
+:::
+::: card title:"✨ With us" background-color:"rgba(240,171,252,.15)" border-color:"#f0abfc"
+One source of truth, updated live. Reports write themselves.
+:::
+:::
+
+---
+
+## Traction
+
+::: chart area title:"Monthly recurring revenue (k$)" colors:"#f0abfc"
+labels: Jan, Feb, Mar, Apr, May, Jun
+MRR: 18, 26, 41, 58, 83, 120
+:::
+
+**Raising $3M** :badge[6.6x in 6 months]{success}

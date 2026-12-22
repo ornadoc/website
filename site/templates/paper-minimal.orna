@@ -1,0 +1,17 @@
+---
+title: Paper - minimal template
+layout: slides
+theme:
+  name: light
+  background-color: "#ffffff"
+  color: "#111111"
+  accent: "#e11d48"
+  font-family: "'Helvetica Neue', Arial, sans-serif"
+---
+::: center
+:span[One idea per slide.]{font-size:3.2em font-weight:800 letter-spacing:-2px}
+
+:span[Big type, lots of white, one red word.]{font-size:1.4em color:#e11d48}
+
+![Ornadoc](logo.svg)
+:::

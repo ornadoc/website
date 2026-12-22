@@ -1,0 +1,46 @@
+---
+title: Sales proposal - Ornadoc examples
+seo:
+  description: A 5-page sales proposal template in Markdown - change the client, price and dates in the front matter and send a new PDF.
+  url: https://ornadoc.com/showcase/proposal/
+---
+::: include file:/_nav.orna
+
+::: container
+
+[← All examples](/examples.orna)
+
+# :fa[file-pen] Sales proposal
+
+A 5-page proposal for a client, ready to send as a PDF. Sales teams send the same proposal again and again with a different client, price and dates. Here they are front matter values, so a new proposal means changing a few lines at the top.
+
+::: button new-tab href:/examples/proposal.orna
+Web version
+:::
+::: button new-tab secondary href:/examples/proposal.pdf
+PDF
+:::
+::: button new-tab secondary href:/examples/proposal.orna.txt
+Source as a file
+:::
+
+## What it shows
+
+- Client name, seats, term and dates as variables: `{{client}}` in the text, `{{ .client }}` in block options
+- A condition: the multi-year discount box shows only when `discount: true`
+- A cover page, contents, plan steps, a timeline and a pricing table with aligned columns
+- A chart of cost vs savings, signature boxes, and a header and footer on every PDF page
+
+## Source
+
+This is the whole file, `proposal.orna`. Build it with:
+
+```
+orna build proposal.orna -o proposal.pdf
+```
+
+::: include file:/examples/_src-proposal.orna
+
+:::
+
+::: include file:/_footer.orna

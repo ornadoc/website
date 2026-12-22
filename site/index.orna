@@ -1,0 +1,266 @@
+---
+title: Ornadoc - Markdown that turns into designed documents
+seo:
+  description: Ornadoc turns Markdown into designed reports, websites, PDFs and PowerPoint slides - written by you or your AI assistant.
+  url: https://ornadoc.com/
+---
+::: include file:/_nav.orna
+
+::: section id:hero
+::: container
+# Write in Markdown. Ship a designed document.
+
+Ornadoc adds layout, charts, live tables, diagrams and slides to the Markdown you already know. One text file becomes a website, a web page, a print-ready PDF or a PowerPoint deck. Written by you, or by your AI assistant.
+
+::: button big href:#download
+Download
+:::
+::: button big secondary href:/docs/getting-started.orna
+Get started
+:::
+::: button big secondary href:/examples.orna
+See examples
+:::
+:badge[Public beta]{warning} [Help us test it →](/beta.orna) · Free and open source · One program for Linux, macOS and Windows · Works with any AI assistant
+:::
+:::
+
+::: container
+## What will you make?
+
+One `.orna` text file, four outputs. Pick yours:
+
+::: grid 2
+::: card title:":fa[print] Reports and PDFs"
+Proposals, monthly reviews, invoices, white papers. Covers, page numbers, charts from your CSV files, all print-ready.
+
+[See a sales review →](/showcase/sales-review.orna) · [A client proposal →](/showcase/proposal.orna)
+:::
+::: card title:":fa[film] Slide decks"
+Write slides like a document. Present them in the browser, export a PDF, or an editable PowerPoint that Google Slides and Keynote open.
+
+[See a pitch deck →](/showcase/pitch.orna)
+:::
+::: card title:":fa[globe] Websites and docs"
+A folder of pages becomes a site with a menu, search and dark mode. Docs, blogs, product pages - this website is one.
+
+[See a blog →](/showcase/blog/index.orna) · [A product page →](/showcase/product-page.orna)
+:::
+::: card title:":fa[robot] AI-written documents"
+Ask Claude, ChatGPT or Copilot for a report and get a finished, on-brand document instead of a wall of text.
+
+[How it works →](/docs/ai.orna)
+:::
+:::
+
+::: center
+[See all examples →](/examples.orna)
+:::
+
+## Looks like this
+
+::: grid 2
+::: card id:you-write title:"You write"
+````
+::: box tip title:"Ship it"
+Revenue grew :badge[+42%]{success} this quarter.
+:::
+
+::: chart bar title:"Revenue"
+labels: Q1, Q2, Q3, Q4
+2025: 12, 19, 24, 31
+:::
+````
+:::
+::: card title:"You get"
+::: box tip title:"Ship it"
+Revenue grew :badge[+42%]{success} this quarter.
+:::
+
+::: chart bar title:"Revenue"
+labels: Q1, Q2, Q3, Q4
+2025: 12, 19, 24, 31
+:::
+:::
+:::
+
+## Start from a template
+
+14 slide decks and PDF reports in very different styles. Each is one short file: change the names and the colors, and it is yours.
+
+::: grid 3
+::: card
+::: section id:tpl-aurora-pitch
+**Aurora**
+:::
+An investor pitch deck with a traction chart.
+
+::: button new-tab href:/templates/aurora-pitch.orna
+Preview
+:::
+:::
+::: card
+::: section id:tpl-boardroom-qbr
+**Boardroom**
+:::
+A quarterly business review with KPI cards.
+
+::: button new-tab href:/templates/boardroom-qbr.orna
+Preview
+:::
+:::
+::: card
+::: section id:tpl-report-annual
+**Annual report**
+:::
+A print-ready PDF report with a cover and charts.
+
+::: button new-tab href:/templates/report-annual.orna
+Preview
+:::
+:::
+:::
+
+::: center
+::: button href:/templates/index.orna
+Browse all 14 templates
+:::
+:::
+
+:::
+
+::: section id:ai
+::: container
+## :fa[robot] Let your AI write the report - and make it look designed
+
+AI assistants already write Markdown well. Give them Ornadoc and the same answer comes back as a finished report or slide deck, with charts, tables and a cover page, instead of a wall of text you still have to format.
+
+::: grid 3
+::: card title:":fa[pen-nib] Plain text in, design out"
+Ornadoc is a small set of `:::` blocks on top of Markdown. Claude, ChatGPT or Copilot pick it up from one example file.
+:::
+::: card title:":fa[circle-check] Mistakes caught, not shipped"
+`orna check` reports every wrong block, option or chart value with its line number. Coding agents read the errors and fix the file themselves.
+:::
+::: card title:":fa[bullseye] Consistent every time"
+Themes, colors and layout come from Ornadoc, not from the model. Every report your AI writes looks like it came from the same team.
+:::
+:::
+
+**Try it:** give your assistant one of the example files below and ask:
+
+```
+Write the Q3 sales review as an Ornadoc file, like this example.
+Use the numbers in sales.csv for a bar chart and a sortable table.
+Then run `orna check` and fix any errors.
+```
+
+::: button href:/docs/ai.orna
+Read the AI guide
+:::
+::: button secondary href:/examples.orna
+Pick an example file
+:::
+:::
+:::
+
+::: container
+## Everything Markdown does, plus the parts you always wanted
+
+::: grid 3
+::: card title:":fa[cubes] Layout blocks"
+Boxes, cards, grids, tabs, steps, timelines and full-width sections with their own backgrounds - all with `:::`.
+:::
+::: card title:":fa[chart-column] Charts from data"
+Bar, line, area, pie, donut and scatter charts from a few numbers or a CSV file. No JavaScript to write.
+:::
+::: card title:":fa[table] Live tables"
+Paste CSV or Excel cells, or point at an `.xlsx` file, and get a table readers can sort and search.
+:::
+::: card title:":fa[print] Print-ready PDFs"
+Covers, page numbers, headers, footers, tables of contents, page sizes and margins. Five built-in themes, or your own colors.
+:::
+::: card title:":fa[film] Slides"
+Write a deck in the same syntax. Present it in the browser, or export an editable PowerPoint file that Google Slides and Keynote open too.
+:::
+::: card title:":fa[puzzle-piece] Extensible"
+Add your own blocks and brand themes with a plugin: a folder with a `plugin.yaml` file, no Go and no rebuilding. Diagrams come as a plugin too.
+:::
+:::
+
+## How it works
+
+::: steps
+1. **Write** a `.orna` file in any editor - or in VS Code with [the Ornadoc extension](/vscode.orna) for a live preview.
+2. **Check** it: `orna check report.orna` finds unknown blocks, typos in properties and unsafe values, with line numbers. Run it in CI too.
+3. **Build** it: `orna build report.orna`, and pick the output with `-o`.
+:::
+
+## Questions
+
+::: details title:"Do I need to know how to code?"
+No. If you can write an email, you can write Markdown, and Ornadoc is Markdown plus a few `:::` blocks. You run one command to build. Or let your AI assistant write the file for you.
+:::
+::: details title:"Is it free?"
+Yes. Ornadoc is open source under the MIT license, for personal and commercial use. No account, no sign-up.
+:::
+::: details title:"Do my documents leave my computer?"
+No. Ornadoc runs on your machine, with no account and no internet needed. The pages it builds load nothing from the internet unless your document links to it.
+:::
+::: details title:"I already have Markdown files. Do they work?"
+Yes. Ornadoc builds `.md` files as they are. Add blocks only where you want them.
+:::
+
+[All questions and fixes for common problems →](/docs/faq.orna)
+:::
+
+::: section id:download
+::: container
+## Download orna
+
+One program, no dependencies. It builds a document in a fraction of a second.
+
+::: tabs
+::: tab title:"Download"
+One file, the latest version. Unpack it and put `orna` on your `PATH` ([step by step](/docs/getting-started.orna#install)).
+
+::: grid 3
+::: card title:":fa[brands windows] Windows"
+::: button href:https://github.com/ornadoc/ornadoc/releases/latest/download/orna_windows_amd64.zip
+Download for Windows
+:::
+Intel/AMD (x64). [ARM version](https://github.com/ornadoc/ornadoc/releases/latest/download/orna_windows_arm64.zip)
+:::
+::: card title:":fa[brands apple] macOS"
+::: button href:https://github.com/ornadoc/ornadoc/releases/latest/download/orna_darwin_arm64.tar.gz
+Download for Mac
+:::
+Apple Silicon (M1 and later). [Intel Mac version](https://github.com/ornadoc/ornadoc/releases/latest/download/orna_darwin_amd64.tar.gz)
+:::
+::: card title:":fa[brands linux] Linux"
+::: button href:https://github.com/ornadoc/ornadoc/releases/latest/download/orna_linux_amd64.tar.gz
+Download for Linux
+:::
+Intel/AMD (x64). [ARM version](https://github.com/ornadoc/ornadoc/releases/latest/download/orna_linux_arm64.tar.gz)
+:::
+:::
+
+[All versions and checksums](https://github.com/ornadoc/ornadoc/releases) · macOS blocks it the first time? [Here is the fix](/docs/faq.orna#macos-blocked).
+:::
+::: tab title:"Go"
+```bash
+go install github.com/ornadoc/ornadoc/cmd/orna@latest
+```
+:::
+:::
+
+::: button big href:/docs/getting-started.orna
+Get started
+:::
+::: button big secondary href:/docs/index.orna
+Read the docs
+:::
+:::
+:::
+
+::: include file:/_footer.orna

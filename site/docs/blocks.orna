@@ -1,0 +1,465 @@
+---
+title: Blocks - Ornadoc
+seo:
+  description: Ornadoc blocks reference - boxes, cards, grids, tabs, charts, KPIs, timelines and more. Every block, its options and a live example.
+  url: https://ornadoc.com/docs/blocks/
+---
+::: include file:/_nav.orna
+
+::: container
+::: include file:/docs/_docnav.orna
+
+# Blocks
+
+A block starts with `:::`, its name, optional words and `name:value` options, and ends with a line that is just `:::`. Blocks nest. Every block also accepts the CSS [properties](/docs/properties.orna), like `background-color:#eef` or `padding:20px`.
+
+````
+::: name word option:value "option:with spaces" css-property:value
+Markdown content, including other blocks.
+:::
+````
+
+Options can be written `key:value` or `key=value`, with or without a space after the colon and a trailing `;`. Quote a value that has spaces: `title:"Hello world"`. Some blocks have no content and no closing `:::` - they are marked :badge[no closing]{neutral} below.
+
+::: toc depth:2 title:"All blocks"
+
+## box
+
+A callout. The first word is the type: `note` (default), `info`, `tip`, `success`, `warning` or `danger`. Alias: `alert`.
+
+| Option | Meaning |
+|--------|---------|
+| `title` | Bold first line |
+
+````
+::: box warning title:"Heads up"
+The API changes on **May 1**.
+:::
+````
+
+::: box warning title:"Heads up"
+The API changes on **May 1**.
+:::
+
+::: grid 3
+::: box note
+note
+:::
+::: box info
+info
+:::
+::: box tip
+tip
+:::
+::: box success
+success
+:::
+::: box danger
+danger
+:::
+:::
+
+## card
+
+A rounded panel with a border. Put cards in a `grid` to make a row of them.
+
+| Option | Meaning |
+|--------|---------|
+| `title` | Bold first line |
+
+````
+::: card title:"Revenue" background-color:#eef2ff color:#1e1b4b
+**$1.2M** this quarter.
+:::
+````
+
+::: card title:"Revenue" background-color:#eef2ff color:#1e1b4b
+**$1.2M** this quarter.
+:::
+
+## grid
+
+Puts each block inside it in its own column. The first word is the number of columns (1-12); without it, columns fit the width (at least 200px each). On phones, grids become one column. Alias: `columns`.
+
+````
+::: grid 3
+::: card
+One
+:::
+::: card
+Two
+:::
+::: card
+Three
+:::
+:::
+````
+
+::: grid 3
+::: card
+One
+:::
+::: card
+Two
+:::
+::: card
+Three
+:::
+:::
+
+Use `gap:8px` to change the space between columns.
+
+## section
+
+A band of the page with its own background, wider than the text. Use it for hero areas and highlighted parts.
+
+| Option | Meaning |
+|--------|---------|
+| `title` | Bold first line |
+
+````
+::: section background:"linear-gradient(135deg, #0ea5e9, #6366f1)" color:white border-radius:16px
+### Big news
+Sections take any background: colors, gradients or `background-image:hero.jpg`.
+:::
+````
+
+::: section background:"linear-gradient(135deg, #0ea5e9, #6366f1)" color:white border-radius:16px
+### Big news
+Sections take any background: colors, gradients or `background-image:hero.jpg`.
+:::
+
+## nav
+
+A site menu from a bullet list of links. It wraps on small screens, its links are easy to tap, and the link to the current page - or to the section index it belongs to - is highlighted. Put it in a partial like `_nav.orna` and include it on every page; this website does.
+
+````
+::: nav background:"linear-gradient(120deg, #312e81, #6d28d9)" color:white
+- **[Ornadoc](/)**
+- [Docs](/docs/index.orna)
+- [Examples](/examples.orna)
+:::
+````
+
+::: nav background:"linear-gradient(120deg, #312e81, #6d28d9)" color:white
+- **[Ornadoc](/)**
+- [Docs](/docs/index.orna)
+- [Examples](/examples.orna)
+:::
+
+The first link is shown bold, as the site name. Without colors, the bar uses the theme's surface color.
+
+Add `sticky` to keep the menu on screen while the reader scrolls: `::: nav sticky`. Without it, the menu scrolls away with the page.
+
+## center
+
+Centers its content.
+
+````
+::: center
+**Centered** text and images.
+:::
+````
+
+::: center
+**Centered** text and images.
+:::
+
+## container
+
+A centered column with a maximum width that grows with the screen, like Bootstrap's `.container`: full width on phones, then 540, 720, 960, 1140 and 1320px from 576, 768, 992, 1200 and 1400px wide screens. Use it on a full-width page (`theme: max-width: none`) to keep text readable while bands and menus stretch edge to edge.
+
+| Option | Meaning |
+|--------|---------|
+| `title` | Bold first line |
+| `max-width` | One fixed maximum instead of the steps, e.g. `max-width:800px` |
+
+````
+::: container max-width:600px background-color:"rgba(127,127,127,.12)" padding:16px border-radius:12px
+This text stays in a 600px column, centered on the page.
+:::
+````
+
+::: container max-width:600px background-color:"rgba(127,127,127,.12)" padding:16px border-radius:12px
+This text stays in a 600px column, centered on the page.
+:::
+
+## button
+
+A link styled as a button. The text inside is the label (default: "Open"). Links to `.orna` pages become `.html` in [websites](/docs/sites.orna).
+
+| Option | Meaning |
+|--------|---------|
+| `href` | Where it goes: a web address, `mailto:`, a page or `#heading` |
+| `new-tab` | Open the link in a new tab: `::: button new-tab href:report.pdf` |
+| `secondary` | The quieter style, for the second choice next to a main button. Its colors come from the theme, so it reads well in light and dark mode |
+| `small`, `medium`, `big` | Size (default `medium`): `::: button big href:/signup` |
+
+Words go after `button`, in any order. Buttons one after another sit side by side on one line.
+
+::: button small href:#button
+Small
+:::
+::: button href:#button
+Medium
+:::
+::: button big href:#button
+Big
+:::
+
+````
+::: button href:https://github.com/ornadoc/ornadoc
+View on GitHub
+:::
+::: button secondary href:/docs/getting-started.orna
+Get started
+:::
+````
+
+::: button href:https://github.com/ornadoc/ornadoc
+View on GitHub
+:::
+::: button secondary href:/docs/getting-started.orna
+Get started
+:::
+
+## figure
+
+An image with a caption. :badge[no closing]{neutral}
+
+| Option | Meaning |
+|--------|---------|
+| `src` | The image: a file next to the document or a web address. Required |
+| `caption` | Text under the image |
+| `alt` | Text for screen readers (default: the caption) |
+| `align` | `center` (default), `left` or `right`. Left and right let text flow around it |
+
+Set the size with `width:60%` or `max-width:400px`.
+
+````
+::: figure src:chart.svg caption:"Growth since 2022" width:60%
+````
+
+::: figure src:chart.svg caption:"Growth since 2022" width:60%
+
+## chart
+
+Charts drawn as SVG - sharp in PDFs, no JavaScript. See [Data & charts](/docs/data.orna) for every chart type.
+
+| Option | Meaning |
+|--------|---------|
+| first word | `bar` (default), `line`, `area`, `pie`, `donut` or `scatter` |
+| second word | `stacked`, for bar and area charts |
+| `title` | Title above the chart |
+| `src` | Read the data from a CSV file |
+| `colors` | Your colors, comma separated: `colors:"#0ea5e9,#f97316"` |
+| `lines` | Marker lines at set values: `lines:"Target: 5000, Floor: 2000"` (not on pie and donut) |
+| `stats` | Computed lines: `stats:"average, median"` - also `min`, `max` (not on pie and donut). See [targets and averages](/docs/data.orna#targets-averages-and-medians) |
+| `line-color` | Color of the `lines:` marker lines: `line-color:#ef4444` |
+| `label-color` | Text color of the marker and stat line labels |
+| `label-position` | Where those labels sit: `left`, `center` or `right` (default) |
+
+````
+::: chart bar title:"Signups" colors:"#0ea5e9,#f97316"
+labels: Jan, Feb, Mar
+Web: 120, 150, 170
+Mobile: 80, 95, 130
+:::
+````
+
+::: chart bar title:"Signups" colors:"#0ea5e9,#f97316"
+labels: Jan, Feb, Mar
+Web: 120, 150, 170
+Mobile: 80, 95, 130
+:::
+
+## details
+
+A part readers can open and close. Printed open.
+
+| Option | Meaning |
+|--------|---------|
+| `title` | The clickable line (default: "Details") |
+| `open` (word) | Start open |
+
+````
+::: details title:"How is this calculated?"
+Revenue is counted when the invoice is paid.
+:::
+````
+
+::: details title:"How is this calculated?"
+Revenue is counted when the invoice is paid.
+:::
+
+## tabs and tab
+
+Tabs, one `tab` block per tab. When printed, all tabs are shown one after another, with their titles.
+
+| Option | Meaning |
+|--------|---------|
+| `title` (on `tab`) | The tab's label |
+
+````
+::: tabs
+::: tab title:"macOS"
+`brew install chrome`
+:::
+::: tab title:"Linux"
+`apt install chromium`
+:::
+:::
+````
+
+::: tabs
+::: tab title:"macOS"
+`brew install chrome`
+:::
+::: tab title:"Linux"
+`apt install chromium`
+:::
+:::
+
+## steps
+
+Draws the numbered list inside it as steps.
+
+````
+::: steps
+1. **Install** - one command.
+2. **Write** - any editor.
+3. **Ship** - HTML, PDF or a website.
+:::
+````
+
+::: steps
+1. **Install** - one command.
+2. **Write** - any editor.
+3. **Ship** - HTML, PDF or a website.
+:::
+
+## timeline
+
+Draws the bullet list inside it as a timeline.
+
+````
+::: timeline
+- **2024** - First release.
+- **2026** - Version 1.0.
+:::
+````
+
+::: timeline
+- **2024** - First release.
+- **2026** - Version 1.0.
+:::
+
+## toc
+
+A table of contents of the page's headings, with links. :badge[no closing]{neutral}
+
+| Option | Meaning |
+|--------|---------|
+| `depth` | Deepest heading level to list, 2-6 (default 3). Level 1 is the page title and is not listed |
+| `title` | Heading of the list (default "Contents"; `title:""` for none) |
+
+````
+::: toc depth:2
+````
+
+## cover
+
+A full first page for PDF reports: it fills the page edge to edge and has no header or footer. On screen it fills the window, like a title screen.
+
+````
+::: cover background:"linear-gradient(135deg, #1e3a8a, #7c3aed)" color:white
+# Annual report 2026
+Acme Corp
+:::
+````
+
+## include
+
+Inserts another Ornadoc file. Paths are relative to the page; a path starting with `/` starts at the [site root](/docs/sites.orna). The included file's front matter is ignored. Includes can include other files, up to 16 levels, and loops are reported. Name files you only include with a leading `_` so they are not published as pages. :badge[no closing]{neutral}
+
+| Option | Meaning |
+|--------|---------|
+| `file` | The file to insert. Required |
+
+````
+::: include file:_blockpart.orna
+````
+
+::: include file:_blockpart.orna
+
+## pages
+
+A linked card for every page in the same folder, made each time the page is built. Add a file to the folder and it gets a card - there is no list to keep up to date. Use it for a blog, a list of guides or a gallery of reports. Pages that start with `_`, hidden files and the `index` page are left out. :badge[no closing]{neutral}
+
+| Option | Meaning |
+|--------|---------|
+| a number | Columns, like [`grid`](#grid): `::: pages 3`. Without one, cards fill the width |
+| `per-page` | Cards on each page, with a pager under them: `per-page:10`. In print, and without JavaScript, every card shows |
+| `sort` | `asc` (default) or `desc`: the order of the file names. Start names with a date, like `2026-12-20-launch.orna`, and `sort:desc` shows the newest first |
+
+````
+::: pages 3 per-page:10 sort:desc
+````
+
+Each card comes from the front matter of its page: the `title` (else the page's first `# heading`, else the file name) and the [`card:` group](/docs/page-settings.orna#card-in-a-list-of-pages):
+
+| Key under `card:` | Shown as |
+|-------------------|----------|
+| `image` | A picture across the top of the card, e.g. `img/launch.jpg` (relative to the folder) |
+| `icon` | An emoji above the title: a name like `rocket`, or the emoji itself |
+| `description` | The text under the title. Without it, `seo: description` |
+
+````
+---
+title: We launched
+card:
+  image: img/launch.jpg
+  icon: rocket
+  description: Three months of work, one big day.
+---
+````
+
+See it on a [sample blog](/showcase/blog/index.orna) with 12 posts.
+
+## search
+
+A search box over every page of a [website](/docs/sites.orna). The index is made when the site is built, so it works without a server. :badge[no closing]{neutral}
+
+| Option | Meaning |
+|--------|---------|
+| `placeholder` | Text in the empty box (default "Search...") |
+
+````
+::: search placeholder:"Search the docs..."
+````
+
+## theme-toggle
+
+A light/dark mode button. It works with every theme: `sepia`, `ocean` and `light` switch to their own dark colors, and `dark` switches to light. The reader's choice is remembered across pages and visits. Until they click it, the page shows the theme's own mode, or with the `auto` theme the reader's system setting. Inside a `::: nav` it sits at the right end of the bar. :badge[no closing]{neutral}
+
+````
+::: nav
+- [Home](/)
+- [Docs](/docs/index.orna)
+::: theme-toggle
+:::
+````
+
+To style dark mode yourself, see [custom CSS](/docs/page-settings.orna#dark-mode).
+
+## pagebreak
+
+Starts a new page in PDFs, and a new slide in a [slide deck](/docs/reports.orna#slides) (HTML, PDF and PowerPoint). In a report it does nothing on screen. :badge[no closing]{neutral}
+
+````
+::: pagebreak
+````
+
+:::
+
+::: include file:/_footer.orna

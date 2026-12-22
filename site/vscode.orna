@@ -1,0 +1,57 @@
+---
+title: VS Code extension - Ornadoc
+seo:
+  description: Ornadoc for VS Code - live preview, errors as you type, suggestions and snippets for .orna files.
+  url: https://ornadoc.com/vscode/
+---
+::: include file:/_nav.orna
+
+::: container
+
+# Ornadoc for VS Code
+
+Write `.orna` files with a live preview beside your text, errors underlined as you type and suggestions for every block and option.
+
+## Install
+
+::: steps
+1. Install the Ornadoc CLI, which the extension runs: see [Get started](/docs/getting-started.orna#install)
+2. Search for **Ornadoc** in the Extensions view and install it, or run `code --install-extension ornadoc.ornadoc`. The `.vsix` of each version is on the [releases page](https://github.com/ornadoc/vscode-ornadoc/releases).
+3. Open any `.orna` file, then press :kbd[Ctrl+K] :kbd[V] for the preview.
+:::
+
+## Features
+
+::: grid 2
+::: card title:":fa[eye] Live preview"
+:kbd[Ctrl+K] :kbd[V] opens the preview beside your text. It updates as you type - charts, diagrams, math and tables included.
+:::
+::: card title:":fa[circle-exclamation] Errors as you type"
+Typos like `::: bx` or `colr:red` are underlined on their line, with the reason.
+:::
+::: card title:":fa[lightbulb] Suggestions"
+Type `::: ` for every block, a space after a block name for its options and CSS properties, `:` for inline elements and `{{` for your variables - with values like themes, page sizes and `var(--brand)`. `.ornarc` files get suggestions too.
+:::
+::: card title:":fa[highlighter] Highlighting"
+Blocks, attributes, inline elements, variables, math and front matter, on top of Markdown highlighting.
+:::
+::: card title:":fa[file-export] Export"
+**Ornadoc: Export to PDF** and **Export to HTML** in the command palette.
+:::
+:::
+
+## Snippets
+
+Type a block name and press :kbd[Tab]: `box`, `card`, `grid`, `section`, `chart`, `figure`, `tabs`, `steps`, `timeline`, `csv`, `excel`, `mermaid`, `math`, `openapi`, `cover`, `toc`, `report`, `front` and more.
+
+## Settings
+
+| Setting | Default | |
+|---------|---------|--|
+| `orna.path` | `orna` | Where the orna binary is. User settings only, so a repository cannot pick the program that runs |
+| `orna.validate` | `true` | Show errors as you type |
+| `orna.delay` | `300` | Milliseconds to wait after typing |
+
+:::
+
+::: include file:/_footer.orna

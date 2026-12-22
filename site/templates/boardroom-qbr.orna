@@ -1,0 +1,49 @@
+---
+title: Boardroom - quarterly review template
+layout: slides
+theme:
+  name: light
+  background-color: "#f8fafc"
+  color: "#0f172a"
+  accent: "#1d4ed8"
+  font-family: "Georgia, serif"
+vars:
+  quarter: Q3 2027
+---
+![Ornadoc](logo.svg)
+
+# Quarterly business review
+
+### {{quarter}} · Leadership meeting
+
+---
+
+## Results at a glance
+
+::: grid 3
+::: card title:"Revenue" border-top:"4px solid #1d4ed8"
+**$4.2M** :badge[+18%]{success}
+:::
+::: card title:"New customers" border-top:"4px solid #0891b2"
+**312** :badge[+9%]{success}
+:::
+::: card title:"Churn" border-top:"4px solid #dc2626"
+**2.1%** :badge[+0.4 pt]{danger}
+:::
+:::
+
+::: chart bar title:"Revenue by region (k$)" colors:"#1d4ed8,#93c5fd"
+labels: North, South, East, West
+Q2: 820, 640, 910, 1210
+Q3: 960, 700, 1080, 1460
+:::
+
+---
+
+## Priorities for next quarter
+
+::: steps
+1. **Win back churned accounts** - owner: Sales, by October 31.
+2. **Ship self-serve billing** - owner: Product, by November 15.
+3. **Open the Berlin office** - owner: Operations, by December 1.
+:::

@@ -1,0 +1,40 @@
+# Quarterly Report
+
+A simple Markdown document used to compare **build** and **preview** times.
+It has *emphasis*, `inline code` and a [link](https://example.com).
+
+## Highlights
+
+- Revenue grew 12% quarter over quarter
+- Two new regions launched
+- Support tickets down 8%
+
+1. Plan
+2. Build
+3. Ship
+
+## Numbers
+
+| Region | Q1 | Q2 | Change |
+|--------|---:|---:|-------:|
+| North  | 120 | 134 | +11.7% |
+| South  |  98 | 110 | +12.2% |
+| East   | 143 | 151 |  +5.6% |
+| West   |  87 | 102 | +17.2% |
+
+## Code
+
+```go
+func main() {
+    fmt.Println("hello")
+}
+```
+
+> Quote: keep it simple.
+
+## Notes
+
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor
+incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis
+nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+

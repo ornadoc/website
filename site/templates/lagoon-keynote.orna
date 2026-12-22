@@ -1,0 +1,29 @@
+---
+title: Lagoon - conference keynote template
+layout: slides
+theme:
+  name: ocean
+  accent: "#06b6d4"
+vars:
+  event: DevSummit 2027
+  city: Lisbon
+---
+::: center
+![Ornadoc](logo.svg)
+
+# {{event}}
+
+### {{city}} · 3 days · 40 talks · 1 200 builders
+:::
+
+---
+
+## Today's agenda
+
+::: timeline
+- **09:00** - Doors open and coffee
+- **10:00** - Opening keynote: *The next ten years*
+- **12:30** - Lunch on the terrace
+- **14:00** - Workshops in rooms A, B and C
+- **18:00** - Sunset party by the river
+:::

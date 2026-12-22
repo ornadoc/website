@@ -1,0 +1,52 @@
+---
+title: Monthly sales review - Ornadoc examples
+seo:
+  description: A monthly sales review built from CRM CSV exports with Ornadoc - charts and tables read the files, rebuilt every month.
+  url: https://ornadoc.com/showcase/sales-review/
+---
+::: include file:/_nav.orna
+
+::: container
+
+[← All examples](/examples.orna)
+
+# :fa[chart-column] Monthly sales review
+
+The sales numbers of the month for the leadership meeting, from CSV files. Export the numbers from your CRM as CSV, keep the commentary in the document, and rebuild the review every month. Charts and tables read the files, so nobody copies numbers by hand.
+
+::: button new-tab href:/examples/sales-review.orna
+Web version
+:::
+::: button new-tab secondary href:/examples/sales-review.pdf
+PDF
+:::
+::: button new-tab secondary href:/examples/deals.csv
+deals.csv
+:::
+::: button new-tab secondary href:/examples/revenue.csv
+revenue.csv
+:::
+::: button new-tab secondary href:/examples/sales-review.orna.txt
+Source as a file
+:::
+
+## What it shows
+
+- KPI cards with badges, and a box that says ahead or behind target from a `status:` value
+- A stacked area chart from `revenue.csv` and a sortable deals table from `deals.csv`
+- Pipeline by stage, why deals were lost, target vs actual
+- Tabs per region (printed one after another), next steps and a landscape PDF
+
+## Source
+
+This is the whole file, `sales-review.orna`. Build it with:
+
+```
+orna build sales-review.orna -o sales-review.pdf
+```
+
+::: include file:/examples/_src-sales-review.orna
+
+:::
+
+::: include file:/_footer.orna

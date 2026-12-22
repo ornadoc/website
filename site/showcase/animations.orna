@@ -1,0 +1,52 @@
+---
+title: Animated slides - Ornadoc examples
+seo:
+  description: A nine-slide 16:9 deck where line charts draw point by point, bars grow and cards slide in - each one a single animate property in Markdown.
+  url: https://ornadoc.com/showcase/animations/
+---
+::: include file:/_nav.orna
+
+::: container
+
+[← All examples](/examples.orna)
+
+# :fa[wand-magic-sparkles] Animated slides
+
+Nine 16:9 slides where a line chart draws point by point, bars grow on repeat and cards slide in one after another. Each slide replays its animations when you open it. Use the arrow keys to move between slides.
+
+::: button new-tab href:/examples/animations.orna
+Present
+:::
+::: button new-tab secondary href:/examples/animations.pdf
+PDF
+:::
+::: button new-tab secondary href:/examples/animations.pptx
+PowerPoint
+:::
+::: button new-tab secondary href:/examples/animations.orna.txt
+Source as a file
+:::
+
+## What it shows
+
+- `animate:draw` on line, bar, donut and scatter charts, with `animate-duration` as the time for the whole chart
+- `animate-repeat:infinite` to play a chart again and again
+- `animate-delay` to bring cards in one after another
+- All 30 effects, from `fade` and `pop` to `wipe-right`, `swing` and `spin`, each one looping
+- The PDF and PowerPoint files show each slide in its final state
+
+See [Animation](/docs/animation.orna) for every option.
+
+## Source
+
+This is the whole file, `animations.orna`. Build it with:
+
+```
+orna build animations.orna -o animations.pdf
+```
+
+::: include file:/examples/_src-animations.orna
+
+:::
+
+::: include file:/_footer.orna

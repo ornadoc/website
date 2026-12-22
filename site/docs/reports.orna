@@ -1,0 +1,147 @@
+---
+title: Reports & slides - Ornadoc
+seo:
+  description: Write designed reports and slide decks in Markdown with Ornadoc - themes, PDF reports, slides, and export to PowerPoint and Google Slides.
+  url: https://ornadoc.com/docs/reports/
+---
+::: include file:/_nav.orna
+
+::: container
+::: include file:/docs/_docnav.orna
+
+# Reports & slides
+
+::: toc depth:2
+
+## Themes
+
+Set `theme:` in the front matter:
+
+::: grid 5
+::: card title:light background-color:#ffffff color:#0f172a
+Default
+:::
+::: card title:dark background-color:#0b1120 color:#e2e8f0
+Night
+:::
+::: card title:auto background:"linear-gradient(135deg, #ffffff, #94a3b8)" color:#0f172a
+Follows the system
+:::
+::: card title:sepia background-color:#f6efe2 color:#3b2f22 font-family:Georgia,serif
+Book-like
+:::
+::: card title:ocean background-color:#eff8fb color:#0f2a3d
+Calm blue
+:::
+:::
+
+Change any color with your own values: `accent: "#db2777"`, `background: "#fafafa"`, or variables such as `--brand: "#db2777"` used as `var(--brand)`.
+
+## PDF reports
+
+Everything about the printed page goes under `pdf:` in the front matter:
+
+```yaml
+title: Annual report 2026
+pdf:
+  size: A4                  # A4, A5, letter, legal, "A4 landscape", 210mm 297mm
+  margin: 18mm 20mm
+  header-left: "{title}"
+  header-right: Confidential
+  footer: Page {page} of {pages}
+```
+
+Then add a cover, a table of contents and page breaks where you want them:
+
+````
+::: cover background:"linear-gradient(135deg, #1e3a8a, #7c3aed)" color:white
+# Annual report 2026
+Acme Corp
+:::
+
+::: toc depth:3
+
+## Summary
+...
+
+::: pagebreak
+````
+
+The cover fills the first page edge to edge without header or footer. Collapsed `details` print open, `tabs` print one after another, and charts, diagrams and math print sharp.
+
+```bash
+orna build report.orna -o report.pdf
+```
+
+## Slides
+
+Add `layout: slides`, and separate slides with `---` on its own line:
+
+````
+---
+title: Launch
+layout: slides
+theme:
+  name: ocean
+---
+# Ornadoc 1.0
+Write documents, get designs.
+
+---
+
+## Why
+
+::: grid 3
+::: card title:Simple
+Plain Markdown works.
+:::
+::: card title:Rich
+Charts, diagrams, APIs.
+:::
+::: card title:Portable
+HTML and PDF.
+:::
+:::
+````
+
+Prefer an explicit marker? `::: pagebreak` on its own line also starts a new slide, the same as in reports, so one file can hold a whole presentation with every break where you put it:
+
+````
+---
+layout: slides
+---
+# Ornadoc 1.0
+
+::: pagebreak
+
+## Why
+Plain Markdown, designed output.
+````
+
+Open the HTML and present with the arrow keys, Page Up/Down or a click; `#3` in the address jumps to slide 3. Export with `-o deck.pdf` for one 16:9 slide per page.
+
+To bring blocks in with an effect or draw a chart point by point, add `animate:` - each slide replays its animations when you open it, and the PDF shows the final state. See [Animation](/docs/animation.orna) and the [animated slides example](/showcase/animations.orna).
+
+## PowerPoint and Google Slides
+
+`orna build deck.orna -o deck.pptx` exports the deck as a PowerPoint file you can edit. Google Slides (File > Import slides, or open the file from Drive) and Keynote open it too.
+
+| In Ornadoc | In PowerPoint |
+|----------|---------------|
+| First `#` or `##` heading | The slide title (a `#` heading makes a centered title slide) |
+| Paragraphs, lists, quotes, code | Editable text, with bold, italic, code and links kept |
+| Tables, ```` ```csv ````, `::: chart` | Editable tables (a chart becomes its data table) |
+| Local `.png`, `.jpg`, `.gif` images | Pictures |
+| `theme:` - `name`, `background-color`, `color`, `accent`, `background-image` | Slide colors and background |
+| Cards, boxes, grids | Their text, one after another |
+| Mermaid, math | Their source, as code text |
+
+It doesn't need Chrome. The look of cards, charts and diagrams is not kept: export to PDF for an exact copy. Excel and OpenAPI blocks, includes, SVG and remote images are left out, tables show their first 15 rows and 8 columns, and text that doesn't fit is made smaller.
+
+## Next
+
+[Websites →](/docs/sites.orna) - publish a folder of pages with navigation and search.
+
+:::
+
+::: include file:/_footer.orna

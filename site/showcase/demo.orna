@@ -1,0 +1,45 @@
+---
+title: Quarterly report - Ornadoc examples
+seo:
+  description: A 10-page quarterly report written in Markdown with Ornadoc - charts, KPIs, tables and diagrams, with its PDF and full source.
+  url: https://ornadoc.com/showcase/demo/
+---
+::: include file:/_nav.orna
+
+::: container
+
+[← All examples](/examples.orna)
+
+# :fa[chart-line] Quarterly report
+
+A 10-page report that shows every feature of Ornadoc. The tour of everything: if you want to see how a block looks, it is in here.
+
+::: button new-tab href:/examples/demo.orna
+Web version
+:::
+::: button new-tab secondary href:/examples/demo.pdf
+PDF
+:::
+::: button new-tab secondary href:/examples/demo.orna.txt
+Source as a file
+:::
+
+## What it shows
+
+- A cover, table of contents, header and footer with page numbers
+- Cards, every chart type, tabs, steps, timeline, formulas and sortable tables
+- A diagram, highlighted code and API docs from an OpenAPI spec
+
+## Source
+
+This is the whole file, `demo.orna`. Build it with:
+
+```
+orna build demo.orna -o demo.pdf
+```
+
+::: include file:/examples/_src-demo.orna
+
+:::
+
+::: include file:/_footer.orna

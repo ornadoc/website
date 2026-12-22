@@ -1,0 +1,79 @@
+---
+title: Inline elements - Ornadoc
+seo:
+  description: Ornadoc inline elements - badges, keyboard keys, highlights, styled spans, icons, variables and math, written inside a sentence.
+  url: https://ornadoc.com/docs/inline/
+---
+::: include file:/_nav.orna
+
+::: container
+::: include file:/docs/_docnav.orna
+
+# Inline elements
+
+Inline elements go inside a sentence. They look like `:name[text]{options}`; the `{options}` part is optional. Text that does not match a known element stays as it is, so `Note:[x]` or `12:30[pm]` are safe.
+
+::: toc depth:2 title:"On this page"
+
+## badge
+
+A small label. Option: `info` (default), `success`, `warning`, `danger` or `neutral`.
+
+| You write | You get |
+|-----------|---------|
+| `:badge[New]` | :badge[New] |
+| `:badge[Passed]{success}` | :badge[Passed]{success} |
+| `:badge[Beta]{warning}` | :badge[Beta]{warning} |
+| `:badge[Down]{danger}` | :badge[Down]{danger} |
+| `:badge[v1.2]{neutral}` | :badge[v1.2]{neutral} |
+
+## kbd
+
+A keyboard key: `:kbd[Ctrl]` + `:kbd[S]` gives :kbd[Ctrl] + :kbd[S].
+
+## mark
+
+Highlighted text: `:mark[read this first]` gives :mark[read this first].
+
+## span
+
+Words with your own style, using any CSS [properties](/docs/properties.orna):
+
+| You write | You get |
+|-----------|---------|
+| `:span[accent color]{color:var(--accent)}` | :span[accent color]{color:var(--accent)} |
+| `:span[big and bold]{font-size:1.3em font-weight:800}` | :span[big and bold]{font-size:1.3em font-weight:800} |
+| `:span[on yellow]{background-color:#fef08a color:#422006 padding:"0 4px"}` | :span[on yellow]{background-color:#fef08a color:#422006 padding:"0 4px"} |
+
+## icon
+
+An icon by name: `:icon[rocket]` gives :icon[rocket], `:icon[white_check_mark]` gives :icon[white_check_mark]. Names are the [GitHub emoji names](https://github.com/ikatyang/emoji-cheat-sheet). You can also write emoji directly, `:tada:` gives :tada:.
+
+## Variables
+
+Keys under `vars:` in the [front matter](/docs/page-settings.orna#variables) are variables. Write `{{name}}` to insert one, in the text and in PDF headers and footers. `{{title}}` is the title. Unknown names stay as they are.
+
+````
+---
+vars:
+  product: Ornadoc
+  version: 1.0
+---
+Welcome to {{product}} {{version}}.
+````
+
+## Math
+
+Inline formulas between dollar signs: `$E = mc^2$` gives $E = mc^2$. Use `$$...$$` for a larger formula, or a [math block](/docs/fences.orna#math) for one on its own line.
+
+Math needs text right after the opening `$`, and no digit right after the closing `$`, so prices are safe: $5 and $10 stays text. To write a dollar sign that would start math, use `\$`.
+
+## Markdown
+
+Everything from Markdown and GitHub Markdown works inline: **bold**, *italic*, ~~strikethrough~~, `code`, [links](https://example.com), automatic links like https://example.com, footnotes[^1], and "smart quotes" -- with dashes.
+
+[^1]: Footnotes go at the bottom of the page. Define them in the same block where you use them.
+
+:::
+
+::: include file:/_footer.orna

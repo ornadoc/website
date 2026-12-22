@@ -1,0 +1,33 @@
+---
+title: Developers - Ornadoc
+seo:
+  description: Extend Ornadoc - write a plugin with your own blocks, icons and themes in YAML, or use Ornadoc as a Go library.
+  url: https://ornadoc.com/dev/
+---
+::: include file:/_nav.orna
+
+::: container
+::: include file:/dev/_devnav.orna
+
+# Developers
+
+Make Ornadoc do more: add your own blocks, inline elements, themes and build steps, or build it into your own Go program.
+
+::: grid 2
+::: card title:":fa[plug] Write a plugin"
+A folder with a `plugin.yaml`: blocks and inline elements from a template or a program in any language, themes, scripts and steps after a website build. Works with the `orna` you downloaded, no Go needed.
+
+[Write a plugin →](/dev/plugins.orna)
+:::
+::: card title:":fa[brands golang] Go library"
+Use Ornadoc as a Go library, and register your own blocks, properties, fenced languages, inline elements and themes in Go.
+
+[Go library →](/dev/extending.orna)
+:::
+:::
+
+Looking for ready-made plugins? See [Plugins](/plugins/index.orna).
+
+:::
+
+::: include file:/_footer.orna

@@ -1,0 +1,64 @@
+---
+title: Safety & limits - Ornadoc
+seo:
+  description: How Ornadoc keeps documents safe to open and build - files you did not write, safe PDFs, and the known limits of the tool.
+  url: https://ornadoc.com/docs/limits/
+---
+::: include file:/_nav.orna
+
+::: container
+::: include file:/docs/_docnav.orna
+
+# Safety & limits
+
+## Opening documents you did not write
+
+Ornadoc is built so that a document cannot attack the person who reads it, or the computer that builds it:
+
+::: grid 2
+::: card title:"No scripts from documents"
+Raw HTML in a document is shown as text, not run. Links and images cannot use `javascript:`, `data:` or other schemes. Only Ornadoc's own blocks add scripts.
+:::
+::: card title:"No CSS tricks"
+Property values are checked: no `;`, braces, `url(...)` or `expression(...)`, so a value cannot add styles, load tracking images or break the page. Custom variable names in the front matter may only use letters, digits, `-` and `_`.
+:::
+::: card title:"Files stay in their folder"
+`include` and `src:` read only from the document's folder (or the site root), also through symlinks. `../../etc/passwd` is refused, and so are hidden files and folders such as `.env` and `.git`. A website build never publishes symlinks or hidden files. PDF export loads images only from the document's folder too, so an absolute path or `../` in a document someone sent you cannot copy your own pictures into the PDF.
+:::
+::: card title:"Bombs are defused"
+Excel files are size-checked before unzipping, YAML aliases are limited, and a table may have at most a million cells. Includes stop at 16 levels and 1,000 per page, and loops are reported.
+:::
+::: card title:"Offline by default"
+Diagrams and math are drawn by libraries inside Ornadoc. Pages do not load anything from the internet unless the document links to it.
+:::
+::: card title:"Local preview"
+`orna preview` only answers requests made to your own machine, checks the `Host` header against DNS rebinding, and never serves hidden files or files a symlink points to outside the folder.
+:::
+:::
+
+The mermaid plugin runs Mermaid in strict mode, and math cannot load extensions or make links.
+
+[Plugins](/plugins/index.orna) are different: you install them, and a plugin can run a program on your computer when a document uses its block. Install only plugins you trust. A document can only use plugins that are already installed.
+
+## Safe PDFs
+
+A PDF made by Ornadoc is printed by Chrome from Ornadoc's own HTML, so it has no scripts, no actions that run when it opens, no forms and no attached files. Its links are only web (`https://`), mail (`mailto:`) or links inside the document: links to other local pages are removed, because they would carry your computer's folder names into the file.
+
+The text and pictures in a PDF are whatever its author wrote. Ornadoc cannot tell a real invoice from a fake one, so judge a PDF by who sent it, as with any document.
+
+Images from the web (`https://...`) are downloaded while the PDF is made. If you convert documents from strangers on a server, run Ornadoc where it cannot reach your private network. The VS Code extension only runs the `orna` program named in your user settings, never one picked by a repository's `.vscode/settings.json`.
+
+## Known limits
+
+- Footnotes and reference links must be defined in the same block where they are used.
+- Pie, donut and stacked charts accept only positive numbers.
+- Icons are emoji; inline element labels are plain text (no Markdown inside `:badge[...]`).
+- The table of contents in PDFs has no page numbers.
+- In PDFs a gradient page background fills only the area inside the margins. Use `margin: 0` for edge to edge, or a background image.
+- In an included file, relative paths (images, CSV) are read from the folder of the page that includes it.
+- Excel dates show as numbers, and number formats are ignored.
+- Pages with a diagram are about 3.5 MB and pages with math about 2 MB, because the libraries are inside the page to work offline. In a website they are shared files the browser caches.
+
+:::
+
+::: include file:/_footer.orna

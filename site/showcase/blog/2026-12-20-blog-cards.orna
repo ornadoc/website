@@ -1,0 +1,24 @@
+---
+title: A blog without an index
+card:
+  image: img/charts.svg
+  icon: sparkles
+  description: This page lists every post with one line: ::: pages.
+seo:
+  url: https://ornadoc.com/showcase/blog/2026-12-20-blog-cards/
+---
+::: include file:/_nav.orna
+
+::: container
+
+[← All posts](index.orna)
+
+::: figure src:img/charts.svg alt:"Cover picture for A blog without an index"
+
+# A blog without an index
+
+*2026-12-20*
+
+This is a sample post for the blog example. Its card on the blog page comes from the front matter at the top of this file: the title, the description, the icon and the picture. Add a new file to this folder and it shows up on the blog page, newest first.
+
+:::

@@ -1,0 +1,103 @@
+---
+title: Command line - Ornadoc
+seo:
+  description: Ornadoc command line reference - build, check, preview and convert Markdown to HTML, PDF and PowerPoint with the orna CLI.
+  url: https://ornadoc.com/docs/cli/
+---
+::: include file:/_nav.orna
+
+::: container
+::: include file:/docs/_docnav.orna
+
+# Command line
+
+```
+orna build   <doc.orna | doc.md | - | folder>  [-o out] [-base dir] [-root dir]
+orna check   [-root dir] <doc | folder>...
+orna preview <doc | folder> [-addr 127.0.0.1:4321] [-root dir]
+orna config  [-o .ornarc]
+orna plugin  list | add <folder | git-url> | update <name | folder | git-url> | remove <name>
+orna version
+```
+
+`orna version` prints the version, for example `orna v0.1.0`.
+
+`orna config` prints a [shared settings file](/docs/page-settings.orna#full-example) with every setting and its default value. `orna config -o .ornarc` writes it to a new file to edit; it never overwrites one.
+
+::: toc depth:2 title:"On this page"
+
+## orna build
+
+Renders a document to HTML or PDF, or a folder to a website.
+
+| You run | You get |
+|---------|---------|
+| `orna build doc.orna` | `doc.html` next to it |
+| `orna build doc.orna -o out/report.html` | HTML at that path |
+| `orna build doc.orna -o report.pdf` | A PDF (needs Chrome or Chromium) |
+| `orna build deck.orna -o deck.pptx` | An editable [PowerPoint file](/docs/reports.orna#powerpoint-and-google-slides) of a slide deck. Google Slides opens it too |
+| `orna build README.md` | Plain Markdown works too |
+| `cat doc.orna \| orna build -` | HTML on standard output |
+| `orna build site/ -o public/` | A [website](/docs/sites.orna) (default output folder: `dist`) |
+| `orna build doc.orna -config brand.ornarc` | Use [shared settings](/docs/page-settings.orna#shared-settings-ornarc) from that file. Works with `check` and `preview` too |
+
+| Flag | Meaning |
+|------|---------|
+| `-o` | Output file (`.html`, `.htm`, `.pdf`, or `.pptx` for a slide deck) or, for a folder, the output folder |
+| `-base dir` | With `-` (standard input): the folder that includes, images and `src:` files are read from. Without it, a document from standard input cannot read files |
+| `-root dir` | Where paths starting with `/` begin, such as `::: include file:/_nav.orna`. Default: the document's folder. Use it to build one page of a site on its own |
+
+The output is one self-contained HTML file: styles and scripts are inside it, and only the blocks a page uses add their CSS and JavaScript. Images stay as files next to it.
+
+## orna check
+
+Renders every document and folder given, without writing anything, and reports each one:
+
+```
+$ orna check report.orna site/
+ok   report.orna
+FAIL site/docs/api.orna: line 14: unknown property "colr"
+```
+
+It exits with status 1 if anything fails, so you can run it in CI or a git hook. It finds unknown blocks and options, misspelled properties, unsafe values, broken chart data, invalid OpenAPI, missing files and include loops. It does not check Mermaid diagram syntax; Mermaid shows those errors in the page.
+
+## orna preview
+
+Serves a live preview and reloads the browser when a file in the document's folder changes - the document, an included file, an image or a CSV file.
+
+```bash
+orna preview doc.orna               # http://127.0.0.1:4321
+orna preview site/                # a whole site, with search
+orna preview doc.orna -addr 127.0.0.1:8080
+```
+
+If the document has an error, the page shows it, and reloads once you fix it. The preview only accepts requests made to your own machine and never serves hidden files such as `.env`.
+
+## orna plugin
+
+Installs, updates, lists and removes [plugins](/plugins/index.orna), which add blocks and themes:
+
+```bash
+orna plugin add ./my-plugin
+orna plugin add https://github.com/acme/orna-brand.git
+orna plugin update my-plugin       # again from where it was installed from
+orna plugin list
+orna plugin remove my-plugin
+```
+
+Plugins are copied into `~/.config/orna/plugins` on Linux, `~/Library/Application Support/orna/plugins` on macOS and `%AppData%\orna\plugins` on Windows, one folder per plugin. Set `ORNA_PLUGINS` to use another folder. `orna plugin add` prints where it installed the plugin.
+
+## Exit codes and environment
+
+| | |
+|--|--|
+| `0` | Success |
+| `1` | A document failed, or `check` found a problem |
+| `2` | Wrong usage |
+| `ORNA_PLUGINS` | The folder [plugins](/plugins/index.orna) are installed in and loaded from. Default: `orna/plugins` in your user config folder |
+| `ORNA_CONFIG` | Path to a [shared settings file](/docs/page-settings.orna#shared-settings-ornarc) for every command. Without it, Ornadoc uses the nearest `.ornarc` above each document |
+| `ORNA_CHROME` | Path to the browser for PDF export. Without it, Ornadoc looks for Google Chrome, Chromium and Microsoft Edge on `PATH` and in their usual install folders on macOS and Windows. Only PDF export needs a browser: see [CI and Docker](/docs/faq.orna#ci) |
+
+:::
+
+::: include file:/_footer.orna

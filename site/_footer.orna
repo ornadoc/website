@@ -1,0 +1,50 @@
+::: section id:footer
+::: container
+::: grid 4
+::: section
+**Product**
+
+[Examples](/examples.orna)  
+[Templates](/templates/index.orna)  
+[Live editor](https://editor.ornadoc.com) :badge[soon]{neutral}  
+[VS Code extension](/vscode.orna)  
+[Benchmarks](/benchmarks.orna)
+:::
+::: section
+**Guides**
+
+[Get started](/docs/getting-started.orna)  
+[Write with AI](/docs/ai.orna)  
+[Basics](/docs/syntax.orna)  
+[Data & charts](/docs/data.orna)  
+[Reports & slides](/docs/reports.orna)  
+[Websites](/docs/sites.orna)  
+[Plugins](/plugins/index.orna)  
+[Developers](/dev/index.orna)
+:::
+::: section
+**Reference**
+
+[Blocks](/docs/blocks.orna)  
+[Fenced blocks](/docs/fences.orna)  
+[Typography](/docs/typography.orna)  
+[Inline](/docs/inline.orna)  
+[Properties](/docs/properties.orna)  
+[Page settings](/docs/page-settings.orna)  
+[Command line](/docs/cli.orna)  
+[Safety & limits](/docs/limits.orna)
+:::
+::: section
+**Project**
+
+[:fa[brands github] Ornadoc on GitHub](https://github.com/ornadoc/ornadoc)  
+[FAQ & troubleshooting](/docs/faq.orna)  
+[Beta testers](/beta.orna)  
+[Report an issue](https://github.com/ornadoc/ornadoc/issues)  
+[Report a security issue](https://github.com/ornadoc/ornadoc/security/advisories/new)
+
+This website is written entirely in Ornadoc - every page is a `.orna` file, built with `orna build site`.
+:::
+:::
+:::
+:::

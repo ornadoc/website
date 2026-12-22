@@ -1,0 +1,37 @@
+---
+title: Resume
+theme:
+  max-width: 960px
+  name: light
+  accent: "#b45309"
+  font-family: "Georgia, 'Times New Roman', serif"
+pdf:
+  size: A4
+  margin: 14mm 18mm
+vars:
+  name: Alex Morgan
+  role: Senior Product Designer
+---
+::: section background-color:"#fffbeb" border-left:"6px solid #b45309" padding:"18px 24px"
+# {{name}}
+
+### {{role}}
+
+:span[alex@example.com]{} · +1 555 0100 · Lisbon, Portugal
+:::
+
+## Experience
+
+::: timeline
+- **2024 - now · Lead designer, Northwind** - Built the design system used by 12 product teams. Cut time to ship a new screen by 40%.
+- **2020 - 2024 · Product designer, Contoso** - Redesigned onboarding: sign-up to first value went from 3 days to 20 minutes.
+- **2017 - 2020 · UX designer, Fabrikam** - Research, prototypes and usability tests for the mobile banking app.
+:::
+
+## Skills
+
+:badge[Design systems] :badge[User research] :badge[Prototyping] :badge[Figma] :badge[HTML & CSS] :badge[Workshops]
+
+## Education
+
+**MA Interaction Design** - University of Lisbon, 2017

@@ -1,0 +1,196 @@
+---
+title: Data & charts - Ornadoc
+seo:
+  description: Turn CSV files into charts, sortable tables, diagrams and math in Markdown with Ornadoc - bar, line, area, pie, donut and scatter charts.
+  url: https://ornadoc.com/docs/data/
+---
+::: include file:/_nav.orna
+
+::: container
+::: include file:/docs/_docnav.orna
+
+# Data & charts
+
+::: toc depth:2
+
+## Charts
+
+Write the labels, then one line per series:
+
+````
+::: chart bar title:"Signups"
+labels: Jan, Feb, Mar, Apr
+Web: 120, 150, 170, 160
+Mobile: 80, 95, 130, 160
+:::
+````
+
+::: grid 2
+::: chart bar title:"bar"
+labels: Jan, Feb, Mar, Apr
+Web: 120, 150, 170, 160
+Mobile: 80, 95, 130, 160
+:::
+::: chart bar stacked title:"bar stacked"
+labels: Jan, Feb, Mar, Apr
+Web: 120, 150, 170, 160
+Mobile: 80, 95, 130, 160
+:::
+::: chart line title:"line"
+labels: Jan, Feb, Mar, Apr
+Profit: 12, -4, 9, 21
+:::
+::: chart area stacked title:"area stacked"
+labels: Jan, Feb, Mar, Apr
+Web: 120, 150, 170, 160
+Mobile: 80, 95, 130, 160
+:::
+::: chart donut title:"donut"
+labels: Go, PHP, TypeScript
+Share: 45, 30, 25
+:::
+::: chart scatter title:"scatter"
+Team A: 1 2, 2 3.5, 3 3, 4 5
+Team B: 1 4, 2 2, 3 1.5, 4 2.5
+:::
+:::
+
+Types: `bar`, `line`, `area`, `pie`, `donut`, `scatter`. Add `stacked` to bar and area charts. Negative numbers work in bar, line and area charts.
+
+### Targets, averages and medians
+
+`lines:` draws a marker line at a value you set, like a target. `stats:` draws lines the chart computes from its data: `average`, `median`, `min` and `max`. They work on bar, line, area and scatter charts, and the axis grows so a target above every bar still shows.
+
+```
+::: chart bar title:"Monthly income" lines:"Target: 5000" stats:average
+labels: Jan, Feb, Mar, Apr, May, Jun
+Income: 3200, 4100, 5600, 4800, 6100, 5300
+:::
+```
+
+::: chart bar title:"Monthly income" lines:"Target: 5000" stats:average
+labels: Jan, Feb, Mar, Apr, May, Jun
+Income: 3200, 4100, 5600, 4800, 6100, 5300
+:::
+
+- Several marker lines: `lines:"Target: 5000, Break-even: 3000"`.
+- With several series, each stat line is drawn per series, in its color: "Web average 14", "App average 10.75". Stacked charts use the totals of each label.
+- Marker lines are dashed in the text color, stat lines dotted in the series color.
+- Style them with `line-color` (the marker lines), `label-color` (all line labels) and `label-position:left`, `center` or `right` (the default):
+
+```
+::: chart bar lines:"Target: 5000" line-color:#ef4444 label-color:#b91c1c label-position:left
+labels: Jan, Feb, Mar
+Income: 3200, 5600, 4800
+:::
+```
+
+::: chart bar lines:"Target: 5000" line-color:#ef4444 label-color:#b91c1c label-position:left
+labels: Jan, Feb, Mar
+Income: 3200, 5600, 4800
+:::
+
+### Animated charts
+
+Add `animate:draw` to reveal the data in order: a line draws point by point, bars grow one after another. `animate-duration` is the time for the whole chart, and `animate-repeat:infinite` plays it again and again. PDFs show the whole chart. See [Animation](/docs/animation.orna).
+
+````
+::: chart line animate:draw animate-duration:3s title:"Sales"
+labels: Jan, Feb, Mar, Apr
+Sales: 120, 190, 240, 310
+:::
+````
+
+### Charts from a CSV file
+
+The first column becomes the labels, every other column a series:
+
+```
+::: chart line src:sales.csv title:"Sales"
+:::
+```
+
+::: chart line src:sales.csv title:"Sales"
+:::
+
+## Tables you can sort and search
+
+Paste CSV, or cells copied from Excel or Google Sheets, or point at a file:
+
+````
+```csv title:"Team"
+Name,Role,Since
+Ana,Engineer,2021
+Bogdan,Designer,2019
+Chen,Product,2023
+```
+````
+
+```csv title:"Team"
+Name,Role,Since
+Ana,Engineer,2021
+Bogdan,Designer,2019
+Chen,Product,2023
+```
+
+Click a header to sort, type to filter. Also: ```` ```csv src:data.csv ````, ```` ```excel src:book.xlsx sheet:Sales ````, and `delimiter:;` for European CSV files.
+
+## Diagrams
+
+Flowcharts, sequence diagrams, Gantt charts and everything else [Mermaid](https://mermaid.js.org) draws come from a plugin: see [Mermaid diagrams](/plugins/mermaid.orna).
+
+## Math
+
+Inline with `$...$`, display with `$$...$$` or a `math` block:
+
+````
+The area is $\pi r^2$.
+
+```math
+\int_0^1 x^2\,dx = \frac{1}{3}
+```
+````
+
+The area is $\pi r^2$.
+
+```math
+\int_0^1 x^2\,dx = \frac{1}{3}
+```
+
+A lone dollar sign stays a dollar sign: prices like $5 and $10 are safe.
+
+## API reference
+
+Paste an OpenAPI 3 spec in YAML and get readable API docs:
+
+```openapi
+openapi: 3.0.3
+info:
+  title: Notes API
+  version: 1.0.0
+paths:
+  /notes:
+    get:
+      summary: List notes
+      responses:
+        "200": {description: The notes}
+    post:
+      summary: Create a note
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                text: {type: string}
+      responses:
+        "201": {description: Created}
+```
+
+## Next
+
+[Reports & slides →](/docs/reports.orna) - turn it into a PDF or a slide deck.
+
+:::
+
+::: include file:/_footer.orna

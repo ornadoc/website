@@ -1,0 +1,24 @@
+---
+title: A website from a folder
+card:
+  image: img/site.svg
+  icon: globe_with_meridians
+  description: Every .orna file becomes a page, with links that just work.
+seo:
+  url: https://ornadoc.com/showcase/blog/2026-08-28-websites/
+---
+::: include file:/_nav.orna
+
+::: container
+
+[← All posts](index.orna)
+
+::: figure src:img/site.svg alt:"Cover picture for A website from a folder"
+
+# A website from a folder
+
+*2026-08-28*
+
+This is a sample post for the blog example. Its card on the blog page comes from the front matter at the top of this file: the title, the description, the icon and the picture. Add a new file to this folder and it shows up on the blog page, newest first.
+
+:::

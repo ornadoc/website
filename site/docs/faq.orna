@@ -1,0 +1,85 @@
+---
+title: FAQ & troubleshooting - Ornadoc
+seo:
+  description: Answers to common Ornadoc questions and fixes for common problems - installing, PDF export, macOS and Windows, Markdown files, privacy and how Ornadoc compares.
+  url: https://ornadoc.com/docs/faq/
+---
+::: include file:/_nav.orna
+
+::: container
+::: include file:/docs/_docnav.orna
+
+# FAQ & troubleshooting
+
+::: toc depth:2 title:"On this page"
+
+## Questions
+
+::: details title:"Do I need to know how to code?"
+No. Ornadoc is Markdown, the plain-text format with `#` for headings and `**` for bold, plus a few `:::` blocks. You type one command to build. Or let [your AI assistant](/docs/ai.orna) write the file.
+:::
+::: details title:"Is it free? Can I use it at work?"
+Yes. Ornadoc is open source under the MIT license, for personal and commercial use, with no account or sign-up.
+:::
+::: details title:"Do my documents leave my computer?"
+No. Ornadoc runs on your machine and needs no internet. The pages it builds load nothing from the internet unless your document links to it. See [Safety & limits](/docs/limits.orna).
+:::
+::: details title:"Do my existing Markdown files work?"
+Yes. `orna build README.md` works as it is. Rename a file to `.orna` when you start adding blocks, or keep `.md`: both are built.
+:::
+::: details title:"Which editor should I use?"
+Any text editor. [VS Code with the Ornadoc extension](/vscode.orna) adds a live preview and underlines mistakes as you type. Without it, `orna preview file.orna` shows a preview in your browser that reloads on save.
+:::
+::: details title:"Can I share a document with someone who does not have Ornadoc?"
+Yes. Everything Ornadoc builds stands on its own: a single HTML file, a PDF, a PowerPoint file, or a folder of web pages you can put on any web host.
+:::
+::: details id:ci title:"Does it work in CI or Docker, with no browser installed?"
+Yes, except PDF. HTML pages, whole websites, PowerPoint decks and `orna check` need no browser: diagrams and math run later, in the reader's browser. Only `-o file.pdf` needs Chrome, Chromium or Edge, because the browser prints the page.
+
+- **GitHub Actions:** the Ubuntu runners already have Google Chrome, so PDF export works as it is.
+- **Docker or a slim image:** install a browser first, for example `apt-get install -y chromium`, or set `ORNA_CHROME` to its path.
+:::
+::: details title:"How is it different from Pandoc, Quarto, Marp or Slidev?"
+Pandoc converts between many formats and leaves the design to you. Quarto is built around running R and Python code in documents. Marp and Slidev make slides only. Ornadoc does designed documents: layout, charts and tables written in Markdown, and the same file becomes a web page, a website, a PDF or a PowerPoint deck, from one program with nothing else to install.
+:::
+
+## Fixes for common problems
+
+::: details title:"\"orna: command not found\""
+The folder with `orna` is not on your `PATH`, the list of folders your terminal looks in.
+
+- **macOS and Linux:** move it with `sudo mv orna /usr/local/bin/`, then open a new terminal.
+- **Windows:** put `orna.exe` in a folder such as `C:\Tools`, search Start for "environment variables", edit `Path` and add that folder, then open a new terminal.
+- **Installed with `go install`:** add Go's bin folder, usually `$HOME/go/bin`, to your `PATH`.
+:::
+::: details id:macos-blocked title:"macOS says \"orna cannot be opened\""
+macOS blocks programs downloaded from the internet that are not from the App Store. Allow it once with `xattr -d com.apple.quarantine orna`, or open System Settings > Privacy & Security and click "Open Anyway".
+:::
+::: details title:"PDF export fails or says it cannot find Chrome"
+PDF export uses Chrome, Chromium or Edge. Install one, or point Ornadoc at it with `ORNA_CHROME`, for example `export ORNA_CHROME=/usr/bin/chromium`. HTML and PowerPoint output do not need a browser.
+
+In Docker, or anywhere you run as root, Chrome refuses to start without its `--no-sandbox` option and the export fails with "chrome print failed". Point `ORNA_CHROME` at a small script that adds it:
+
+```sh
+printf '#!/bin/sh\nexec chromium --no-sandbox "$@"\n' > /usr/local/bin/chrome-nosandbox
+chmod +x /usr/local/bin/chrome-nosandbox
+export ORNA_CHROME=/usr/local/bin/chrome-nosandbox
+```
+:::
+::: details title:"A diagram shows as a code block"
+Mermaid diagrams come from a plugin: `orna plugin add https://github.com/ornadoc/plugin-mermaid`. See [the mermaid plugin](/plugins/mermaid.orna).
+:::
+::: details title:"\"unknown property\" or \"unknown block\""
+Usually a typo: `orna check` names the line, for example `line 12: unknown property "colr"`. See the lists of [blocks](/docs/blocks.orna) and [properties](/docs/properties.orna). A block from a plugin works only once the plugin is installed: run `orna plugin list`.
+:::
+::: details title:"An include or a / link does not work when I build one page"
+Paths starting with `/` start at the site's folder. When you build one page of a site on its own, tell Ornadoc where that is: `orna build site/docs/page.orna -root site`.
+:::
+
+## Still stuck?
+
+[Open an issue on GitHub](https://github.com/ornadoc/ornadoc/issues) with the command you ran and the message you got.
+
+:::
+
+::: include file:/_footer.orna

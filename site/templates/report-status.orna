@@ -1,0 +1,45 @@
+---
+title: Weekly status report
+theme:
+  max-width: 960px
+  name: light
+  accent: "#0f766e"
+  font-family: "'Segoe UI', system-ui, sans-serif"
+pdf:
+  size: A4
+  margin: 14mm 16mm
+  footer-left: "{{project}} · week {{week}}"
+  footer-right: "{{owner}}"
+vars:
+  project: Project Phoenix
+  week: 42
+  owner: Your Name
+---
+![Ornadoc](logo.svg)
+
+# {{project}} - week {{week}}
+
+:badge[On track]{success} :badge[Budget 72% used]{warning} · Owner: **{{owner}}**
+
+## Summary
+
+The API is feature-complete and in testing. The mobile beta slips one week because of the app store review.
+
+| Workstream | Status | Next milestone | Due |
+|------------|--------|----------------|-----|
+| API | :badge[Green]{success} | Load test | Oct 24 |
+| Web app | :badge[Green]{success} | Design freeze | Oct 28 |
+| Mobile | :badge[Amber]{warning} | Beta release | Nov 4 |
+| Data migration | :badge[Red]{danger} | Dry run | Oct 30 |
+
+## Risks and decisions needed
+
+::: box warning title:"Data migration"
+The dry run needs 2 more days of database access. **Decision:** approve a weekend window.
+:::
+
+## Next week
+
+- [x] Finish API load test
+- [ ] Freeze web designs
+- [ ] Submit the mobile app for review

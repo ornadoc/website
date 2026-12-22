@@ -1,0 +1,65 @@
+#!/usr/bin/env bash
+# Builds the Ornadoc website from site/ into dist/ with the orna CLI.
+#   ORNA=/path/to/orna    use this binary (default: build it from $ORNA_SRC)
+#   ORNA_SRC=/path/to/repo the Ornadoc source, also the source of the examples (default ../ornadoc)
+#   ORNA_MERMAID=folder|git-url the mermaid plugin, for the diagrams (default ../plugin-mermaid)
+#   ORNA_SITEMAP=folder|git-url the sitemap plugin, for sitemap.xml (default ../plugin-sitemap)
+#   ORNA_FONTAWESOME=folder|git-url the fontawesome plugin, for the icons (default ../plugin-fontawesome)
+#   ORNA_GA=folder|git-url the google-analytics plugin, for analytics and the cookie banner (default ../plugin-google-analytics)
+set -euo pipefail
+cd "$(dirname "$0")"
+
+src="${ORNA_SRC:-../ornadoc}"
+orna="${ORNA:-}"
+if [[ -z "$orna" ]]; then
+  [[ -d "$src" ]] || { echo "set ORNA=/path/to/orna or ORNA_SRC=/path/to/orna-repo" >&2; exit 1; }
+  orna="$PWD/.bin/orna"
+  (cd "$src" && go build -o "$orna" ./cmd/orna)
+fi
+
+# The Examples pages show orna's own examples: pages, their files, PDFs and sources.
+examples=(demo slides animations proposal product-page sales-review pitch)
+rm -rf site/examples
+if [[ -d "$src/examples" ]]; then
+  mkdir -p site/examples
+  for f in _disclaimer.orna regions.csv chart.svg deals.csv revenue.csv slides.pptx pitch.pptx animations.pptx; do
+    cp "$src/examples/$f" site/examples/
+  done
+  for e in "${examples[@]}"; do
+    cp "$src/examples/$e.orna" "$src/examples/$e.pdf" site/examples/
+    cp "$src/examples/$e.orna" "site/examples/$e.orna.txt"
+    # The source, shown on the example's showcase page.
+    { echo '`````markdown'; cat "$src/examples/$e.orna"; echo '`````'; } > "site/examples/_src-$e.orna"
+  done
+else
+  echo "warning: no examples at $src/examples, the Examples pages will be broken" >&2
+fi
+
+# The Templates page offers each template's PDF and its source as a download.
+for t in site/templates/*.orna; do
+  [[ "$(basename "$t")" == index.orna ]] && continue
+  "$orna" build "$t" -o "${t%.orna}.pdf" >/dev/null
+  cp "$t" "$t.txt"
+done
+
+# The Page settings page shows the full .ornarc, as `orna config` prints it.
+{ echo '```yaml'; "$orna" config; echo '```'; } > site/docs/_default-ornarc.orna
+
+# sitemap.xml for search engines comes from the sitemap plugin (../plugin-sitemap),
+# installed for this build only. It lists each page at its seo: url:, so the
+# sample documents in examples/, which have none, are left out.
+export ORNA_PLUGINS="$PWD/.bin/plugins"
+rm -rf "$ORNA_PLUGINS"
+"$orna" plugin add "${ORNA_SITEMAP:-../plugin-sitemap}" >/dev/null
+# Diagrams in the docs and examples need the mermaid plugin.
+"$orna" plugin add "${ORNA_MERMAID:-../plugin-mermaid}" >/dev/null
+# The :fa[...] icons in the cards and docs need the fontawesome plugin.
+"$orna" plugin add "${ORNA_FONTAWESOME:-../plugin-fontawesome}" >/dev/null
+# Google Analytics and the cookie banner: settings under plugins: in site/.ornarc.
+"$orna" plugin add "${ORNA_GA:-../plugin-google-analytics}" >/dev/null
+
+"$orna" check site
+rm -rf dist
+"$orna" build site -o dist
+
+echo "serve dist/ (python3 -m http.server -d dist), or run: $orna preview site"

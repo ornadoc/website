@@ -1,0 +1,150 @@
+---
+title: Benchmarks - Ornadoc
+seo:
+  description: How fast Ornadoc builds and previews a Markdown file, next to pandoc, typst, Hugo, MkDocs and Marp - with the script and file to run it yourself.
+  url: https://ornadoc.com/benchmarks/
+---
+::: include file:/_nav.orna
+
+::: container
+
+# Benchmarks
+
+How long does it take to turn a Markdown file into HTML, or into a PDF? How long does a live preview take to start, and to show your edit? We timed `orna` against pandoc, typst, Hugo, MkDocs and Marp on the same file.
+
+::: grid 3
+::: card title:":fa[bolt] 22 ms to HTML"
+The fastest HTML build here: more than twice as fast as pandoc and more than 20 times faster than Marp.
+:::
+::: card title:":fa[eye] 10 ms to show an edit"
+`orna preview` renders a fresh page on each request. Hugo and MkDocs take about 200 ms.
+:::
+::: card title:":fa[rocket] 24 ms to start a preview"
+The fastest start here, ahead of `hugo server` (41 ms), MkDocs (216 ms) and Marp (749 ms).
+:::
+:::
+
+## Build to HTML
+
+One Markdown file to one HTML file. Hugo and MkDocs build it as a one-page site.
+
+::: chart bar title:"Build to HTML (ms, lower is better)"
+labels: orna, hugo, pandoc, mkdocs, marp
+Time: 22, 37, 47, 199, 504
+:::
+
+| Tool | Command | Time |
+|------|---------|-----:|
+| **orna** | `orna build doc.md -o out.html` | **22 ms** |
+| hugo | `hugo` | 37 ms |
+| pandoc | `pandoc -s doc.md -o out.html` | 47 ms |
+| mkdocs | `mkdocs build` | 199 ms |
+| marp | `marp doc.md -o out.html` | 504 ms |
+
+## Build to PDF
+
+::: chart bar title:"Build to PDF (ms, lower is better)"
+labels: typst, pandoc+typst, orna, marp
+Time: 289, 332, 562, 1589
+:::
+
+| Tool | How | Time |
+|------|-----|-----:|
+| typst | `typst compile doc.typ`, from a file already written in Typst | 289 ms |
+| pandoc + typst | `pandoc doc.md --pdf-engine=typst -o out.pdf` | 332 ms |
+| **orna** | `orna build doc.md -o out.pdf`, printed by Chrome | **562 ms** |
+| marp | `marp doc.md --pdf`, printed by Chrome | 1589 ms |
+
+To be fair about it: typst draws the PDF itself, so it does not have to start a browser and wins here. `orna` prints with Chrome so the PDF looks exactly like the web page, with the same charts, cards and fonts. It is still nearly 3 times faster than Marp, which also uses Chrome.
+
+## Live preview
+
+**Startup** is the time from running the command to the first page being served. **Edit to update** is the time from saving the file to the server returning the new content.
+
+::: chart bar title:"Edit to update (ms, lower is better)"
+labels: orna, marp, mkdocs, hugo
+Time: 10, 55, 196, 198
+:::
+
+| Tool | Startup | Edit to update |
+|------|--------:|---------------:|
+| **orna preview** | **24 ms** | **10 ms** |
+| hugo server | 41 ms | 198 ms |
+| mkdocs serve | 216 ms | 196 ms |
+| marp server | 749 ms | 55 ms |
+
+::: box note title:"What you see in the browser"
+`orna preview` renders the page whenever it is requested, so 10 ms is the render itself. The open page checks for changes every 250 ms, so in the browser an edit shows up after 10 to 260 ms, about 135 ms on average. Hugo and MkDocs rebuild the site when the file changes, then tell the page to reload.
+:::
+
+## Run it yourself
+
+These numbers come from one Intel laptop running Ubuntu 22.04 (details under [Test setup](#test-setup)). Run the same script on yours, with your own files:
+
+::: steps
+1. Download [bench.sh](/benchmark/bench.sh) and the sample file [sample.md](/benchmark/sample.md.txt). Save the sample as `sample.md` next to the script.
+2. Install the tools you want to compare. Any tool not on your `PATH` is reported as "not installed". PDFs from orna and Marp need Chrome or Chromium.
+3. Run `bash bench.sh`, or `bash bench.sh your-file.md`. Set `N=20` for more runs.
+:::
+
+The script times each command 10 times after one warm-up run and shows the median. For previews, it starts each server 10 times and polls it with `curl` until the page appears, then edits the file 10 times and waits for each change to be served. Everything runs in a temporary folder that is deleted at the end.
+
+### The sample file
+
+A short document with headings, lists, a table, a code block and a quote:
+
+`````markdown
+# Quarterly Report
+
+A simple Markdown document used to compare **build** and **preview** times.
+It has *emphasis*, `inline code` and a [link](https://example.com).
+
+## Highlights
+
+- Revenue grew 12% quarter over quarter
+- Two new regions launched
+- Support tickets down 8%
+
+1. Plan
+2. Build
+3. Ship
+
+## Numbers
+
+| Region | Q1 | Q2 | Change |
+|--------|---:|---:|-------:|
+| North  | 120 | 134 | +11.7% |
+| South  |  98 | 110 | +12.2% |
+| East   | 143 | 151 |  +5.6% |
+| West   |  87 | 102 | +17.2% |
+
+## Code
+
+```go
+func main() {
+    fmt.Println("hello")
+}
+```
+
+> Quote: keep it simple.
+
+## Notes
+
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor
+incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis
+nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+
+`````
+
+### Test setup
+
+| | |
+|---|---|
+| Computer | Laptop with an Intel Core i7-8750H processor (6 cores, 12 threads, 2.2 GHz) and 32 GB of memory |
+| Operating system | Ubuntu 22.04.5 LTS (Linux 6.8) |
+| Versions | Ornadoc development build of December 2026 (0.1.0 with faster startup), pandoc 3.6.4, typst 0.13.1, Hugo 0.145.0 extended, MkDocs 1.6.1, Marp CLI 4.5.1, Google Chrome 149 |
+| Runs | The script was run 3 times, each giving the median of 10 runs. The page shows the middle result of the three. Apart from Marp, results varied by a few milliseconds between runs. Ornadoc's rows were measured again in December 2026 with `N=20`, twice, in turn with 0.1.0 on the same laptop: both runs gave the same HTML and preview times. Its PDF time is the mean of the two. |
+
+:::
+
+::: include file:/_footer.orna

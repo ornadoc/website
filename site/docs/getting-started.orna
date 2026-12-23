@@ -38,7 +38,7 @@ Check that it works:
 orna version
 ```
 
-PDF export uses Chrome, Chromium or Edge, which you probably already have. Set `ORNA_CHROME` to its path if Ornadoc does not find it.
+PDF export uses Chrome, Chromium or Edge. Set `ORNA_CHROME` to its path if Ornadoc does not find it. To make it faster, see [PDF export is slow](/docs/faq.orna#slow-pdf).
 
 ## Your first document
 

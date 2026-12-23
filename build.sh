@@ -37,11 +37,12 @@ else
 fi
 
 # The Templates page offers each template's PDF and its source as a download.
+# Four at a time: each PDF starts its own Chrome.
 for t in site/templates/*.orna; do
   [[ "$(basename "$t")" == index.orna ]] && continue
-  "$orna" build "$t" -o "${t%.orna}.pdf" >/dev/null
   cp "$t" "$t.txt"
-done
+  printf '%s\0' "$t"
+done | xargs -0 -n 1 -P 4 bash -c '"$0" build "$1" -o "${1%.orna}.pdf" >/dev/null' "$orna"
 
 # The Page settings page shows the full .ornarc, as `orna config` prints it.
 { echo '```yaml'; "$orna" config; echo '```'; } > site/docs/_default-ornarc.orna

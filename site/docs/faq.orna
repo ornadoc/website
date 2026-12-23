@@ -66,6 +66,20 @@ chmod +x /usr/local/bin/chrome-nosandbox
 export ORNA_CHROME=/usr/local/bin/chrome-nosandbox
 ```
 :::
+::: details id:slow-pdf title:"PDF export is slow"
+Almost all the time goes to the browser: starting it takes about half a second for each PDF. `chrome-headless-shell`, a smaller Chrome made for this kind of work, starts about three times faster. Ornadoc uses it first when it is on your `PATH`. With Node installed, on Linux or macOS:
+
+```sh
+npx @puppeteer/browsers install chrome-headless-shell@stable --path ~/.local/share/chrome
+export ORNA_CHROME="$(ls -d ~/.local/share/chrome/chrome-headless-shell/*/*/chrome-headless-shell | tail -1)"
+```
+
+Add the `export` line to your shell's startup file to keep it. Other things that take time:
+
+- **Images from the web:** the PDF waits until they are downloaded. Keep them next to the document instead.
+- **Math and diagrams:** their scripts run before the page is printed, which can add half a second.
+- **Very long documents:** hundreds of pages can take 10 seconds or more. Split them if you can.
+:::
 ::: details title:"A diagram shows as a code block"
 Mermaid diagrams come from a plugin: `orna plugin add https://github.com/ornadoc/plugin-mermaid`. See [the mermaid plugin](/plugins/mermaid.orna).
 :::

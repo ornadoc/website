@@ -3,6 +3,7 @@ title: Templates - Ornadoc
 seo:
   description: Free Ornadoc templates for slide decks, PDF reports and web pages - pitch decks, sales proposals, invoices, resumes and more. Preview, download the PDF or copy the source.
   url: https://ornadoc.com/templates/
+  robots: index, follow
 ---
 ::: include file:/_nav.orna
 

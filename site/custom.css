@@ -15,6 +15,22 @@ html { scroll-padding-top: 80px; }
   #topbar { position: static; }
   html { scroll-padding-top: 16px; }
 }
+/* Phones: the logo and the theme button on one row, the links on the next. */
+@media (max-width: 760px) {
+  #topbar { padding-block: 8px; }
+  #topbar .orna-nav { position: relative; }
+  #topbar li:first-child { flex: 0 0 100%; }
+  #topbar li:first-child a { display: inline-block; padding-left: 0; }
+  #topbar li:nth-child(2) { margin-left: -8px; }
+  #topbar li:not(:first-child) a { padding: 7px 8px; }
+  #topbar .orna-theme-toggle { position: absolute; top: 0; right: 0; }
+}
+@media (max-width: 480px) {
+  #topbar { padding-inline: 20px; }
+  #topbar li:not(:first-child) a { font-size: .9em; padding-inline: 5px; }
+  #topbar li:nth-child(2) { margin-left: -5px; }
+  #topbar .orna-badge { display: none; }
+}
 
 /* Brand bands: white text, a white main button and see-through quiet buttons. */
 #hero, #download, #beta-hero { background: var(--brand-hero); color: var(--on-brand); text-align: center; }
@@ -49,10 +65,12 @@ a.orna-button:hover { filter: brightness(.9); transform: translateY(-2px); }
 .orna-container > p, .orna-container > ul, .orna-container > ol, .orna-container > blockquote { max-width: 860px; }
 :is(#hero, #download, #beta-hero, #thanks) .orna-container > p { margin-inline: auto; }
 
-/* The docs bar (id:docbar in the _*nav.orna partials): compact on phones, so it does not push the page down. */
+/* The docs bar (id:docbar in the _*nav.orna partials): one row to swipe on phones, so it does not push the page down. */
 @media (max-width: 600px) {
-  #docbar { font-size: .85em; }
-  #docbar a { padding: 5px 7px; }
+  #docbar { font-size: .9em; }
+  #docbar a { padding: 5px 9px; white-space: nowrap; }
+  /* The faded edge shows there is more; the padding keeps the last link clear of it. */
+  #docbar ul { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-right: 40px; mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent); }
 }
 
 /* Footer (_footer.orna): a quiet band of link columns, each link a comfortable tap target. */
@@ -87,4 +105,8 @@ a.orna-button:hover { filter: brightness(.9); transform: translateY(-2px); }
 #tpl-product-page { background: linear-gradient(120deg, #1e3a8a, #2563eb); color: #ffffff; font-family: system-ui, sans-serif; }
 
 /* Three charts side by side are too small to read on a tablet. */
-@media (max-width: 900px) { .orna-grid:has(> .orna-chart:nth-child(3)) { grid-template-columns: 1fr; } }
+@media (max-width: 900px) { .orna-grid:not(.orna-slide *):has(> .orna-chart:nth-child(3)) { grid-template-columns: 1fr; } }
+
+/* The cookie banner in the page's text colors: white on a theme's accent is too faint in dark mode. */
+body .ga-consent button[data-ga="granted"] { background: var(--text); border-color: var(--text); color: var(--surface-2); }
+body .ga-consent a { color: inherit; text-decoration: underline; }

@@ -38,7 +38,8 @@ export async function launch() {
     goto: async (url) => {
       await page.send('Page.navigate', { url });
       // wait for the new page: right after navigate, the old one can still answer "complete"
-      const loaded = `location.href === ${JSON.stringify(url)} && document.readyState === 'complete'`;
+      // a deck adds #1 to its address itself
+      const loaded = `[${JSON.stringify(url)}, ${JSON.stringify(url + '#1')}].includes(location.href) && document.readyState === 'complete'`;
       for (let i = 0; i < 200 && !(await tab.eval(loaded)); i++) await new Promise((r) => setTimeout(r, 50));
       await new Promise((r) => setTimeout(r, 300)); // let page scripts (tabs, mermaid) settle
     },

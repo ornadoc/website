@@ -74,6 +74,23 @@ test('search follows the last input, covers long pages and closes', async () => 
   }
 });
 
+test('phone menus stay short and show the current page', async () => {
+  const { tab, close } = await launch();
+  try {
+    for (const width of [360, 390]) {
+      await tab.send('Emulation.setDeviceMetricsOverride', { width, height: 780, deviceScaleFactor: 1, mobile: true });
+      await tab.goto('file://' + resolve('dist/docs/faq/index.html')); // near the end of the docs menu
+      const [top, docs, left, right] = await tab.eval(`(() => { const box = (q) => document.querySelector(q).getBoundingClientRect(), a = box('#docbar [aria-current]');
+        return [box('#topbar').height, box('#docbar').height, a.left, a.right]; })()`);
+      assert.ok(top <= 125, `${width}px: the header is ${top}px high, more than two rows`);
+      assert.ok(docs <= 60, `${width}px: the docs menu is ${docs}px high, more than one row`);
+      assert.ok(left >= 0 && right <= width - 40, `${width}px: the current link is at ${left}-${right}`);
+    }
+  } finally {
+    await close();
+  }
+});
+
 test('phone anchors are not covered by the header', async () => {
   const { tab, close } = await launch();
   try {

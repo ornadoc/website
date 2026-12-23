@@ -27,8 +27,10 @@ vars:
 3. **The trap** - incomes, waiting times and city sizes are *not* normal.
 :::
 
+::: grid 2
 $$P(\mu - \sigma < X < \mu + \sigma) \approx 0.68$$
 
 ::: box note title:"Homework"
 Exercises 4.1 to 4.6, due next Tuesday.
+:::
 :::

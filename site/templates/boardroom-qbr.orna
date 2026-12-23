@@ -32,7 +32,7 @@ vars:
 :::
 :::
 
-::: chart bar title:"Revenue by region (k$)" colors:"#1d4ed8,#93c5fd"
+::: chart bar title:"Revenue by region (k$)" colors:"#1d4ed8,#93c5fd" width:75% margin:"0 auto"
 labels: North, South, East, West
 Q2: 820, 640, 910, 1210
 Q3: 960, 700, 1080, 1460

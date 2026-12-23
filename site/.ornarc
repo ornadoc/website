@@ -1,6 +1,6 @@
 # Shared by every page of this website. A page can override any key in its own front matter.
 theme:
-  name: auto
+  name: light
   max-width: none
   # Brand colors, used by custom.css. White text on each of them has a contrast of 6:1 or more.
   --brand: "#4338ca"
@@ -20,13 +20,13 @@ website:
   lang: en
   # Pages are served as /plugins/ instead of /plugins.html (needs a web server, not file://).
   clean-urls: true
-  # Example documents are demos, not pages people should land on from search.
-  noindex: examples/
+  # Examples and templates are demos, not pages people should land on from search (templates/index.orna opts back in).
+  noindex: examples/, templates/, 404.orna
 
 # Google Analytics with a cookie banner, from the google-analytics plugin (../plugin-google-analytics).
-# G-XXXXXXXXXX is a placeholder: put the real measurement ID here, or set GA_ID in the deploy build.
-# plugins:
-#   google-analytics:
-#     id: G-XXXXXXXXXX
-#     consent: on
-#     consent-text: _cookies.orna
+# The tag loads only after the visitor accepts. GA_ID in the deploy build wins over this ID.
+plugins:
+  google-analytics:
+    id: G-L7KZCX2GYE
+    consent: on
+    consent-text: _cookies.orna

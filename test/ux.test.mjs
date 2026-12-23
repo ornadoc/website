@@ -70,9 +70,13 @@ describe('pages pass the UX audit', { concurrency: true }, () => {
     const problems = new Set();
     try {
       await tab.send('Emulation.setDeviceMetricsOverride', { width: w, height: 900, deviceScaleFactor: 1, mobile: w < 800 });
-      await tab.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-color-scheme', value: scheme }] });
+      // The site is light unless the reader picked dark with the theme toggle, which saves this key.
+      await tab.send('Page.enable');
+      await tab.send('Page.addScriptToEvaluateOnNewDocument', { source: `localStorage.setItem('orna-theme', '${scheme}')` });
       for (const p of pages(dist).filter((p) => p !== join(dist, '404.html')).sort()) {
         await tab.goto('file://' + p);
+        const theme = await tab.eval(`document.querySelector('.orna-theme-toggle') ? document.documentElement.dataset.theme : ''`);
+        if (theme && theme !== scheme) problems.add(`${relative(dist, p)}: theme is ${theme}, not ${scheme}`);
         await new Promise((r) => setTimeout(r, 300)); // charts and tabs finish their scripts
         for (const issue of await tab.eval(AUDIT)) problems.add(`${relative(dist, p)}: ${issue}`);
       }

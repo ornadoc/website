@@ -18,6 +18,7 @@ orna preview <doc | folder> [-addr 127.0.0.1:4321-4340] [-interval 250ms] [-root
 orna new     <file> [-type doc | slides | report]
 orna config  [-o .ornarc]
 orna plugin  list | add <folder | git-url> | update <name | folder | git-url> | remove <name>
+orna install-chrome
 orna version
 ```
 
@@ -103,6 +104,16 @@ orna plugin remove my-plugin
 
 Plugins are copied into `~/.config/orna/plugins` on Linux, `~/Library/Application Support/orna/plugins` on macOS and `%AppData%\orna\plugins` on Windows, one folder per plugin. Set `ORNA_PLUGINS` to use another folder. `orna plugin add` prints where it installed the plugin.
 
+## orna install-chrome
+
+Downloads `chrome-headless-shell`, a small Chrome that Google makes for jobs like PDF export, and uses it for every PDF from then on:
+
+```bash
+orna install-chrome
+```
+
+The download is over 100 MB and takes about 300 MB on disk. It goes into `orna/chrome` in your user config folder, next to the plugins. Run the command again to update it: it does not update itself. To remove it, delete that folder.
+
 ## Exit codes and environment
 
 | | |
@@ -113,7 +124,7 @@ Plugins are copied into `~/.config/orna/plugins` on Linux, `~/Library/Applicatio
 | `ORNA_PLUGINS` | The folder [plugins](/plugins/index.orna) are installed in and loaded from. Default: `orna/plugins` in your user config folder |
 | `ORNA_CONFIG` | Path to a [shared settings file](/docs/page-settings.orna#shared-settings-ornarc) for every command. Without it, Ornadoc uses the nearest `.ornarc` above each document |
 | `ORNA_PREVIEW_PORTS` | Port range `orna preview` takes the first free port from. Default: `4321-4340` |
-| `ORNA_CHROME` | Path to the browser for PDF export. Without it, Ornadoc looks for `chrome-headless-shell` (starts fastest) on `PATH`, then for Google Chrome, Chromium and Microsoft Edge on `PATH` and in their usual install folders on macOS and Windows. Only PDF export needs a browser: see [CI and Docker](/docs/faq.orna#ci) and [PDF export is slow](/docs/faq.orna#slow-pdf) |
+| `ORNA_CHROME` | Path to the browser for PDF export. Without it, Ornadoc uses the one from [`orna install-chrome`](#orna-install-chrome), then looks for `chrome-headless-shell`, Google Chrome, Chromium and Microsoft Edge on `PATH` and in their usual install folders on macOS and Windows. Only PDF export needs a browser: see [CI and Docker](/docs/faq.orna#ci) and [PDF export is slow](/docs/faq.orna#slow-pdf) |
 
 :::
 

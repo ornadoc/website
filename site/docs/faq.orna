@@ -40,7 +40,7 @@ Yes, except PDF. HTML pages, whole websites, PowerPoint decks and `orna check` n
 - **Docker or a slim image:** install a browser first, for example `apt-get install -y chromium`, or set `ORNA_CHROME` to its path.
 :::
 ::: details title:"How is it different from Pandoc, Quarto, Marp or Slidev?"
-Pandoc converts between many formats and leaves the design to you. Quarto is built around running R and Python code in documents. Marp and Slidev make slides only. Ornadoc does designed documents: layout, charts and tables written in Markdown, and the same file becomes a web page, a website, a PDF or a PowerPoint deck, from one program with nothing else to install.
+Pandoc converts between many formats and leaves the design to you. Quarto is built around running R and Python code in documents. Marp and Slidev make slides only. Ornadoc does designed documents: layout, charts and tables written in Markdown, and the same file becomes a web page, a website, a PDF or a PowerPoint deck, from one program. Only PDF export needs something more: Chrome, Chromium or Edge.
 :::
 
 ## Fixes for common problems
@@ -56,7 +56,7 @@ The folder with `orna` is not on your `PATH`, the list of folders your terminal 
 macOS blocks programs downloaded from the internet that are not from the App Store. Allow it once with `xattr -d com.apple.quarantine orna`, or open System Settings > Privacy & Security and click "Open Anyway".
 :::
 ::: details title:"PDF export fails or says it cannot find Chrome"
-PDF export uses Chrome, Chromium or Edge. Install one, or point Ornadoc at it with `ORNA_CHROME`, for example `export ORNA_CHROME=/usr/bin/chromium`. HTML and PowerPoint output do not need a browser.
+PDF export uses Chrome, Chromium or Edge. Run `orna install-chrome` to download a small one, install one yourself, or point Ornadoc at it with `ORNA_CHROME`, for example `export ORNA_CHROME=/usr/bin/chromium`. HTML and PowerPoint output do not need a browser.
 
 In Docker, or anywhere you run as root, Chrome refuses to start without its `--no-sandbox` option and the export fails with "chrome print failed". Point `ORNA_CHROME` at a small script that adds it:
 
@@ -67,14 +67,13 @@ export ORNA_CHROME=/usr/local/bin/chrome-nosandbox
 ```
 :::
 ::: details id:slow-pdf title:"PDF export is slow"
-Almost all the time goes to the browser: starting it takes about half a second for each PDF. `chrome-headless-shell`, a smaller Chrome made for this kind of work, starts about three times faster. Ornadoc uses it first when it is on your `PATH`. With Node installed, on Linux or macOS:
+Almost all the time goes to the browser: starting it takes about half a second for each PDF. `chrome-headless-shell`, a smaller Chrome made for this kind of work, starts about three times faster. Ornadoc can download it from Google for you (over 100 MB, about 300 MB on disk):
 
 ```sh
-npx @puppeteer/browsers install chrome-headless-shell@stable --path ~/.local/share/chrome
-export ORNA_CHROME="$(ls -d ~/.local/share/chrome/chrome-headless-shell/*/*/chrome-headless-shell | tail -1)"
+orna install-chrome
 ```
 
-Add the `export` line to your shell's startup file to keep it. Other things that take time:
+PDF export uses it from then on. Run the command again now and then to update it: it does not update itself. Other things that take time:
 
 - **Images from the web:** the PDF waits until they are downloaded. Keep them next to the document instead.
 - **Math and diagrams:** their scripts run before the page is printed, which can add half a second.

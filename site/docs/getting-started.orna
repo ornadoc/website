@@ -11,15 +11,19 @@ seo:
 
 # Get started
 
+Install one program, write a short text file and turn it into a web page, a PDF or a slide deck. It takes a few minutes.
+
 ::: toc depth:2
 
 ## Install
 
-Ornadoc is one program with no dependencies.
+Ornadoc is one program, `orna`. Only PDF export needs something more: a browser, which you probably already have.
 
 ::: tabs
 ::: tab title:"Download"
-Get the file for your system from the [releases page](https://github.com/ornadoc/ornadoc/releases): Linux, macOS or Windows, for Intel/AMD (`amd64`) or ARM (`arm64`) processors. Unpack it and put `orna` (`orna.exe` on Windows) in a folder on your `PATH`.
+::: include file:/_orna-downloads.orna
+
+Unpack the file and put `orna` (`orna.exe` on Windows) in a folder on your `PATH`, the list of folders your terminal looks in. [All versions and checksums](https://github.com/ornadoc/ornadoc/releases) · macOS blocks it the first time? [Here is the fix](/docs/faq.orna#macos-blocked).
 :::
 ::: tab title:"Go"
 With Go 1.27 or newer:
@@ -38,7 +42,7 @@ Check that it works:
 orna version
 ```
 
-PDF export uses Chrome, Chromium or Edge. Set `ORNA_CHROME` to its path if Ornadoc does not find it. To make it faster, see [PDF export is slow](/docs/faq.orna#slow-pdf).
+PDF export uses Chrome, Chromium or Edge. Set `ORNA_CHROME` to its path if Ornadoc does not find it. No browser, or want faster PDFs? Run [`orna install-chrome`](/docs/cli.orna#orna-install-chrome).
 
 ## Your first document
 
@@ -117,7 +121,7 @@ Blocks, styles and variables in ten minutes.
 [Basics →](/docs/syntax.orna)
 :::
 ::: card title:":fa[clipboard] Start from a template"
-Nineteen finished decks, reports and pages to copy.
+Twenty finished decks, reports and pages to copy.
 
 [Templates →](/templates/index.orna)
 :::

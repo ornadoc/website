@@ -4,7 +4,7 @@ The source of [ornadoc.com](https://ornadoc.com), written entirely in Ornadoc: e
 
 ```sh
 ./build.sh            # check every page, then build site/ into dist/
-orna preview site     # live preview with search, at http://127.0.0.1:4321
+orna preview site     # live preview with search, at http://127.0.0.1:4321 (or the next free port)
 ```
 
 Pages have clean addresses (`/plugins/`, not `/plugins.html`): `clean-urls: true` in `site/.ornarc` writes each page as `<name>/index.html`. Serve `dist/` with any web server (`python3 -m http.server -d dist`); opened from disk, folder links show a file listing. All links are relative, so `dist/` works from any folder.
@@ -65,7 +65,8 @@ node --test test/*.test.mjs     # in a real Chrome: search, light/dark toggle, i
 | `site/dev/` | For developers: writing a plugin and the Go library. Docs link to it |
 | `site/templates/` | The templates gallery. Each template is one file that builds on its own with the `logo.svg` next to it |
 | `site/examples/` | Filled by `build.sh` from orna's `examples/` folder. Not kept in git |
-| `site/benchmarks.orna` | Timings from `benchmark/bench.sh` on `benchmark/sample.md.txt` (both served as downloads) |
+| `site/benchmarks.orna` | Timings from `benchmark/bench.sh` on three documents: `benchmark/sample.md.txt`, `large.md.txt` and `huge.md.txt` (script and documents are served as downloads) |
+| `site/download.orna` | Every download in one place. The buttons are in `_viewer-downloads.orna` and `_orna-downloads.orna`, shared with the Viewer and home pages |
 | `site/_nav.orna`, `site/_footer.orna` | Partials included on every page. Files starting with `_` are not published |
 
 Links between pages point to `.orna` files (`/docs/data.orna`). The build turns them into relative clean links (`../data/`).
@@ -74,5 +75,6 @@ Links between pages point to `.orna` files (`/docs/data.orna`). The build turns 
 
 - **New page:** give it a `seo: url:` in its front matter. The [sitemap plugin](../plugin-sitemap) lists only pages that have one in `dist/sitemap.xml`.
 - **New template:** add the `.orna` file to `site/templates/` and a card to `templates/index.orna`. `build.sh` makes its PDF and its `.orna.txt` download.
-- **New orna release:** run `site/benchmark/bench.sh` again and update `benchmarks.orna`.
+- **New orna release:** run `site/benchmark/bench.sh` again on an idle computer and update `benchmarks.orna`.
+- **Bigger benchmark documents:** `site/benchmark/make-docs.sh` writes `large.md.txt` and `huge.md.txt`. Change the script, not the files, then run the benchmark again.
 - **Chart data:** `docs/sales.csv` feeds the chart on the Data & charts page and is copied as is.

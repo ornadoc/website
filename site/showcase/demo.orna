@@ -1,5 +1,5 @@
 ---
-title: Quarterly report - Ornadoc examples
+title: Quarterly report - Ornadoc templates
 seo:
   description: A 10-page quarterly report written in Markdown with Ornadoc - charts, KPIs, tables and diagrams, with its PDF and full source.
   url: https://ornadoc.com/showcase/demo/
@@ -8,7 +8,7 @@ seo:
 
 ::: container
 
-[← All examples](/examples.orna)
+[← All templates](/templates/index.orna)
 
 # :fa[chart-line] Quarterly report
 
@@ -19,6 +19,15 @@ Web version
 :::
 ::: button new-tab secondary href:/examples/demo.pdf
 PDF
+:::
+::: button new-tab secondary href:/examples/regions.csv
+regions.csv
+:::
+::: button new-tab secondary href:/examples/chart.svg
+chart.svg
+:::
+::: button new-tab secondary href:/examples/disclaimer.orna.txt
+_disclaimer.orna
 :::
 ::: button new-tab secondary href:/examples/demo.orna.txt
 Source as a file
@@ -32,7 +41,9 @@ Source as a file
 
 ## Source
 
-This is the whole file, `demo.orna`. Build it with:
+The diagram needs the [Mermaid plugin](/plugins/mermaid.orna); without it, you see the diagram's text instead.
+
+This is the whole file, `demo.orna`. Save `regions.csv`, `chart.svg` and `_disclaimer.orna` (it downloads as `disclaimer.orna.txt`, so rename it) in the same folder, then build it with:
 
 ```
 orna build demo.orna -o demo.pdf

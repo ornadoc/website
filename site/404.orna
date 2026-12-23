@@ -1,0 +1,13 @@
+---
+title: Page not found - Ornadoc
+permalink: /404.html
+---
+::: include file:/_nav.orna
+
+::: container
+# Page not found
+
+This address has no page: it may have moved, or the link has a typo. Search above, or go to the [home page](/index.orna), the [docs](/docs/index.orna) or the [templates](/templates/index.orna).
+:::
+
+::: include file:/_footer.orna

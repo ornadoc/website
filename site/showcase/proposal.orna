@@ -1,5 +1,5 @@
 ---
-title: Sales proposal - Ornadoc examples
+title: Sales proposal - Ornadoc templates
 seo:
   description: A 5-page sales proposal template in Markdown - change the client, price and dates in the front matter and send a new PDF.
   url: https://ornadoc.com/showcase/proposal/
@@ -8,7 +8,7 @@ seo:
 
 ::: container
 
-[← All examples](/examples.orna)
+[← All templates](/templates/index.orna)
 
 # :fa[file-pen] Sales proposal
 

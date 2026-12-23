@@ -30,7 +30,7 @@ A styled card.
 | Background | `background` `background-color` `background-image` `background-size` `background-position` `background-repeat` |
 | Color | `color` `opacity` |
 | Border | `border` `border-color` `border-width` `border-style` `border-radius` `border-top` `border-right` `border-bottom` `border-left` `box-shadow` |
-| Spacing | `padding` `margin` `gap` |
+| Spacing | `padding` `margin` `margin-top` `margin-right` `margin-bottom` `margin-left` `gap` |
 | Size | `width` `max-width` `min-width` `height` `min-height` |
 | Text | `text-align` `font-family` `font-size` `font-weight` `font-style` `line-height` `letter-spacing` `text-transform` `text-decoration` |
 | Animation | `animate` `animate-duration` `animate-delay` `animate-repeat` - see [Animation](/docs/animation.orna) |

@@ -2,7 +2,7 @@
 // a desktop, in light and dark mode: WCAG AA text contrast, tap targets of at
 // least 24px, images with alt text, no sideways scrolling, readable chart text.
 // Run after ./build.sh.
-import { test } from 'node:test';
+import { describe, test } from 'node:test';
 import assert from 'node:assert';
 import { readdirSync, statSync } from 'node:fs';
 import { join, relative, resolve } from 'node:path';
@@ -10,6 +10,7 @@ import { launch } from './chrome.mjs';
 
 const dist = resolve('dist');
 const pages = (d) => readdirSync(d).flatMap((f) => { const p = join(d, f); return statSync(p).isDirectory() ? (f === '_orna' ? [] : pages(p)) : f.endsWith('.html') ? [p] : []; });
+// 404.html links from the domain root, so it does not work on file://: see controls.test.mjs.
 const variants = [[390, 'light'], [390, 'dark'], [768, 'light'], [1280, 'dark']];
 // shortcut: text on gradients and inside SVG is skipped, check those by eye.
 // ::: pages card pictures have alt="" on purpose: the card's title already names the link.
@@ -62,21 +63,22 @@ const AUDIT = `(() => {
   return out;
 })()`;
 
-test('pages pass the UX audit in every size and color scheme', async () => {
-  const { tab, close } = await launch();
-  const problems = new Set();
-  try {
-    for (const [w, scheme] of variants) {
+// One Chrome per variant, side by side.
+describe('pages pass the UX audit', { concurrency: true }, () => {
+  for (const [w, scheme] of variants) test(`${w}px ${scheme}`, async () => {
+    const { tab, close } = await launch();
+    const problems = new Set();
+    try {
       await tab.send('Emulation.setDeviceMetricsOverride', { width: w, height: 900, deviceScaleFactor: 1, mobile: w < 800 });
       await tab.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-color-scheme', value: scheme }] });
-      for (const p of pages(dist).sort()) {
+      for (const p of pages(dist).filter((p) => p !== join(dist, '404.html')).sort()) {
         await tab.goto('file://' + p);
         await new Promise((r) => setTimeout(r, 300)); // charts and tabs finish their scripts
-        for (const issue of await tab.eval(AUDIT)) problems.add(`${relative(dist, p)} @${w} ${scheme}: ${issue}`);
+        for (const issue of await tab.eval(AUDIT)) problems.add(`${relative(dist, p)}: ${issue}`);
       }
+    } finally {
+      await close();
     }
-  } finally {
-    await close();
-  }
-  assert.deepStrictEqual([...problems], []);
+    assert.deepStrictEqual([...problems], []);
+  });
 });

@@ -10,6 +10,11 @@
   background: var(--brand-bar); color: var(--on-brand); box-shadow: 0 4px 16px rgba(15, 23, 42, .18); }
 #topbar .orna-nav { background: transparent; padding: 0; margin: 0; }
 html { scroll-padding-top: 80px; }
+/* The links wrap to several rows here: the bar scrolls away instead of covering the page. */
+@media (max-width: 900px) {
+  #topbar { position: static; }
+  html { scroll-padding-top: 16px; }
+}
 
 /* Brand bands: white text, a white main button and see-through quiet buttons. */
 #hero, #download, #beta-hero { background: var(--brand-hero); color: var(--on-brand); text-align: center; }
@@ -19,6 +24,7 @@ html { scroll-padding-top: 80px; }
 #download { padding: 72px 32px; margin-top: 56px; margin-bottom: -64px; }
 #beta-hero { padding: 56px 40px; margin: 1.5em 0; border-radius: 22px; }
 :is(#hero, #download, #beta-hero) a:not(.orna-button) { color: inherit; display: inline-block; padding: 3px 0; } /* a 24px tap target */
+#page-download :is(#read, #create, #write, #plugins) a:not(.orna-button) { display: inline-block; padding: 3px 0; }
 :is(#hero, #download, #beta-hero) a.orna-button { background: var(--on-brand); color: var(--brand); }
 :is(#hero, #download, #beta-hero) a.orna-button-secondary { background: var(--on-brand-glass); color: var(--on-brand); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .35); }
 /* Cards on a brand band are back to the page colors. */
@@ -29,6 +35,10 @@ html { scroll-padding-top: 80px; }
 #download .orna-tabbar { border-color: rgba(255, 255, 255, .3); }
 #download .orna-tabbar button { color: rgba(255, 255, 255, .8); }
 #download .orna-tabbar button[aria-selected=true] { color: var(--on-brand); border-color: var(--on-brand); }
+
+/* Buttons darken and lift on hover; a filter works on every button color. */
+a.orna-button { transition: filter .15s, transform .15s; }
+a.orna-button:hover { filter: brightness(.9); transform: translateY(-2px); }
 
 /* Quiet bands and panels in the page colors. */
 #ai { background: var(--surface-2); padding: 64px 32px; margin-top: 56px; margin-bottom: 56px; }
@@ -69,3 +79,12 @@ html { scroll-padding-top: 80px; }
 #tpl-report-status { background: #f0fdfa; color: #0f766e; font-family: Segoe UI, system-ui, sans-serif; }
 #tpl-report-resume { background: #fffbeb; color: #b45309; font-family: Georgia, serif; }
 #tpl-report-whitepaper { background: #0f172a; color: #60a5fa; font-family: Georgia, serif; }
+#tpl-report-paper { background: #fdf8f6; color: #7f1d1d; font-family: Georgia, serif; }
+#tpl-acme-pitch { background: #0f172a; color: #38bdf8; font-family: system-ui, sans-serif; }
+#tpl-sales-proposal { background: linear-gradient(135deg, #042f2e, #0f766e); color: #ffffff; font-family: system-ui, sans-serif; }
+#tpl-sales-review { background: #f5f3ff; color: #6d28d9; font-family: system-ui, sans-serif; }
+#tpl-quarterly-report { background: linear-gradient(135deg, #312e81, #6d28d9 55%, #be185d); color: #ffffff; font-family: system-ui, sans-serif; }
+#tpl-product-page { background: linear-gradient(120deg, #1e3a8a, #2563eb); color: #ffffff; font-family: system-ui, sans-serif; }
+
+/* Three charts side by side are too small to read on a tablet. */
+@media (max-width: 900px) { .orna-grid:has(> .orna-chart:nth-child(3)) { grid-template-columns: 1fr; } }

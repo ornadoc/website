@@ -118,9 +118,24 @@ layout: slides
 Plain Markdown, designed output.
 ````
 
-Open the HTML and present with the arrow keys, Page Up/Down or a click; `#3` in the address jumps to slide 3. Export with `-o deck.pdf` for one 16:9 slide per page.
+Open the HTML and present with the arrow keys, Page Up/Down or a click; `#3` in the address jumps to slide 3. Export with `-o deck.pdf` for one slide per page, 16:9 (1280x720) by default.
+
+Need another shape, such as a portrait LinkedIn carousel or a square post? Set the slide size with `pdf: size:`. Text scales with the slide, so it fills the page at any size:
+
+````
+---
+layout: slides
+pdf:
+  size: "1080px 1350px"
+---
+# Ornadoc 1.0
+````
+
+Any [paper size](/docs/page-settings.orna#pdf-pages) works too, like `"A4 landscape"`. The PowerPoint export stays 16:9.
 
 To bring blocks in with an effect or draw a chart point by point, add `animate:` - each slide replays its animations when you open it, and the PDF shows the final state. See [Animation](/docs/animation.orna) and the [animated slides example](/showcase/animations.orna).
+
+To see a whole deck with its source, open the [slide deck example](/showcase/slides.orna).
 
 ## PowerPoint and Google Slides
 

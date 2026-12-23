@@ -42,7 +42,15 @@ PDF export uses Chrome, Chromium or Edge, which you probably already have. Set `
 
 ## Your first document
 
-Save this as `hello.orna`:
+Start from a template with `orna new`, which writes the front matter and sample content for you:
+
+```bash
+orna new hello                   # hello.orna, a document
+orna new talk -type slides       # a slide deck
+orna new q3-review -type report  # a report ready for PDF
+```
+
+Or write one by hand. Save this as `hello.orna`:
 
 ````
 ---
@@ -86,7 +94,7 @@ orna preview hello.orna          # http://127.0.0.1:4321, reloads on save
 orna preview docs/             # a whole site, with search
 ```
 
-The preview only listens on your own machine. Prefer an editor? The [VS Code extension](/vscode.orna) shows the preview beside your text and underlines mistakes as you type.
+Each preview takes the first free port from 4321, so you can preview several documents at once; the terminal prints the address. The preview only listens on your own machine. Prefer an editor? The [VS Code extension](/vscode.orna) shows the preview beside your text and underlines mistakes as you type.
 
 ## Check before you ship
 
@@ -109,7 +117,7 @@ Blocks, styles and variables in ten minutes.
 [Basics →](/docs/syntax.orna)
 :::
 ::: card title:":fa[clipboard] Start from a template"
-Fourteen finished decks and reports to copy.
+Nineteen finished decks, reports and pages to copy.
 
 [Templates →](/templates/index.orna)
 :::

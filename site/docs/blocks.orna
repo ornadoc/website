@@ -137,14 +137,14 @@ A site menu from a bullet list of links. It wraps on small screens, its links ar
 ::: nav background:"linear-gradient(120deg, #312e81, #6d28d9)" color:white
 - **[Ornadoc](/)**
 - [Docs](/docs/index.orna)
-- [Examples](/examples.orna)
+- [Templates](/templates/index.orna)
 :::
 ````
 
 ::: nav background:"linear-gradient(120deg, #312e81, #6d28d9)" color:white
 - **[Ornadoc](/)**
 - [Docs](/docs/index.orna)
-- [Examples](/examples.orna)
+- [Templates](/templates/index.orna)
 :::
 
 The first link is shown bold, as the site name. Without colors, the bar uses the theme's surface color.
@@ -258,6 +258,7 @@ Charts drawn as SVG - sharp in PDFs, no JavaScript. See [Data & charts](/docs/da
 | `line-color` | Color of the `lines:` marker lines: `line-color:#ef4444` |
 | `label-color` | Text color of the marker and stat line labels |
 | `label-position` | Where those labels sit: `left`, `center` or `right` (default) |
+| `legend` | `legend:bottom` lists long names in full under the chart. See [long labels](/docs/data.orna#long-labels) |
 
 ````
 ::: chart bar title:"Signups" colors:"#0ea5e9,#f97316"

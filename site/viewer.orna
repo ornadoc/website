@@ -1,0 +1,49 @@
+---
+title: Ornadoc Viewer - open .orna files on Windows, Mac and Linux
+seo:
+  description: A free app that opens .orna documents in a window on Windows, macOS and Linux. Download, install, double-click a file.
+  url: https://ornadoc.com/viewer/
+---
+::: include file:/_nav.orna
+
+::: container
+
+# Ornadoc Viewer
+
+Someone sent you an `.orna` file? Install this free app, then double-click the file to read it. No terminal and nothing else to install.
+
+## Get the app
+
+::: include file:/_viewer-downloads.orna
+
+## The first time you open it
+
+Windows and macOS warn about the app because it is not signed yet. Allow it once:
+
+- **Windows:** click **More info**, then **Run anyway**.
+- **macOS:** try to open the app, then go to **System Settings > Privacy & Security** and click **Open Anyway**.
+
+## What it does
+
+::: grid 2
+::: card title:":fa[folder-open] Opens your files"
+Double-click an `.orna` file, or use **File > Open**. Markdown (`.md`) files open too, and **Open Recent** keeps the last 10.
+:::
+::: card title:":fa[expand] Shows slides full screen"
+Choose **File > Full Screen** and move with the arrow keys.
+:::
+::: card title:":fa[rotate] Stays up to date"
+The page refreshes when the document is saved. **Help > Update Ornadoc** gets the newest version of `orna`, which is built in.
+:::
+::: card title:":fa[puzzle-piece] Adds diagrams and icons"
+If a document uses Mermaid diagrams or Font Awesome icons, install them with one click in **File > Plugins**.
+:::
+:::
+
+If a document uses pictures or data files, keep them in the same folder as the document.
+
+Want to write your own? [Get started with Ornadoc →](/docs/getting-started.orna)
+
+:::
+
+::: include file:/_footer.orna

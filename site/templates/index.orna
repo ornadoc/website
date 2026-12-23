@@ -1,7 +1,7 @@
 ---
 title: Templates - Ornadoc
 seo:
-  description: Free Ornadoc templates for slide decks and PDF reports - pitch decks, quarterly reviews, invoices, resumes and more. Preview, download the PDF or copy the source.
+  description: Free Ornadoc templates for slide decks, PDF reports and web pages - pitch decks, sales proposals, invoices, resumes and more. Preview, download the PDF or copy the source.
   url: https://ornadoc.com/templates/
 ---
 ::: include file:/_nav.orna
@@ -10,17 +10,17 @@ seo:
 
 # Templates
 
-Ready-made slide decks and PDF reports, each one a single short `.orna` file. Same Markdown, very different looks: colors, fonts and backgrounds all live in a few lines of front matter. Take the source, change the variables and the colors, and make it yours.
+Ready-made slide decks, PDF reports and web pages, each one a single `.orna` file. Same Markdown, very different looks: colors, fonts and backgrounds all live in a few lines of front matter. Take the source, change the variables and the colors, and make it yours.
 
-**Jump to:** [🎞️ Presentations](#presentations) · [📄 Reports & PDFs](#reports-and-pdfs) · [How to use one](#how-to-use-a-template)
+**Jump to:** [🎞️ Presentations](#presentations) · [📄 Reports & PDFs](#reports-and-pdfs) · [🌐 Web pages](#web-pages) · [How to use one](#how-to-use-a-template)
 
 ::: box tip title:"Make it yours in a minute"
-Every template keeps names, dates and numbers in `vars:` at the top, and its look in `theme:`. Change `accent`, `background` or `font-family`, and swap `logo.svg` for your own logo.
+Templates keep names, dates and other values you change in `vars:` at the top, and its look in `theme:`. Change `accent`, `background` or `font-family`, and swap `logo.svg` for your own logo.
 :::
 
 ## Presentations
 
-Present in the browser with the arrow keys, export one 16:9 slide per PDF page, or open them in PowerPoint with `-o deck.pptx`.
+Present in the browser with the arrow keys, export one slide per PDF page (16:9, or any [size](/docs/reports.orna#slides) such as a portrait LinkedIn carousel), or open them in PowerPoint with `-o deck.pptx`.
 
 ### Business
 
@@ -59,6 +59,24 @@ PDF
 :::
 ::: button new-tab secondary href:/templates/boardroom-qbr.orna.txt
 Source
+:::
+:::
+::: card
+::: section id:tpl-acme-pitch
+**Acme Analytics**
+:::
+A full investor pitch: problem, product, market, numbers and the ask. 7 slides.
+
+:badge[pitch]{neutral} :badge[dark]{neutral} :badge[chart]{neutral}
+
+::: button new-tab href:/examples/pitch.orna
+Preview
+:::
+::: button new-tab secondary href:/examples/pitch.pdf
+PDF
+:::
+::: button secondary href:/showcase/pitch.orna
+Source & details
 :::
 :::
 :::
@@ -265,6 +283,60 @@ PDF
 Source
 :::
 :::
+::: card
+::: section id:tpl-sales-proposal
+**Proposal**
+:::
+A client proposal with a cover, plan, pricing table and signature boxes. The client, price and dates are variables. 5 pages.
+
+:badge[sales]{neutral} :badge[cover]{neutral} :badge[variables]{neutral} :badge[A4]{neutral}
+
+::: button new-tab href:/examples/proposal.orna
+Preview
+:::
+::: button new-tab secondary href:/examples/proposal.pdf
+PDF
+:::
+::: button secondary href:/showcase/proposal.orna
+Source & details
+:::
+:::
+::: card
+::: section id:tpl-sales-review
+**Sales review**
+:::
+The month in KPI cards, charts and a sortable deals table, all read from CSV files. Landscape.
+
+:badge[sales]{neutral} :badge[CSV data]{neutral} :badge[chart]{neutral} :badge[A4]{neutral}
+
+::: button new-tab href:/examples/sales-review.orna
+Preview
+:::
+::: button new-tab secondary href:/examples/sales-review.pdf
+PDF
+:::
+::: button secondary href:/showcase/sales-review.orna
+Source & details
+:::
+:::
+::: card
+::: section id:tpl-quarterly-report
+**Quarterly report**
+:::
+The long one: it uses nearly every block, with a cover, contents, charts and formulas. 10 pages.
+
+:badge[report]{neutral} :badge[cover]{neutral} :badge[toc]{neutral} :badge[A4]{neutral}
+
+::: button new-tab href:/examples/demo.orna
+Preview
+:::
+::: button new-tab secondary href:/examples/demo.pdf
+PDF
+:::
+::: button secondary href:/showcase/demo.orna
+Source & details
+:::
+:::
 :::
 
 ### Personal & technical
@@ -306,13 +378,56 @@ PDF
 Source
 :::
 :::
+::: card
+::: section id:tpl-report-paper
+**Theorem & proof**
+:::
+An academic paper that proves the Basel problem: abstract, numbered equations, a lemma, a chart and references. 4 pages.
+
+:badge[paper]{neutral} :badge[math]{neutral} :badge[serif]{neutral} :badge[A4]{neutral}
+
+::: button new-tab href:/templates/report-paper.orna
+Preview
+:::
+::: button new-tab secondary href:/templates/report-paper.pdf
+PDF
+:::
+::: button new-tab secondary href:/templates/report-paper.orna.txt
+Source
+:::
+:::
+:::
+
+## Web pages
+
+Made to be read in the browser. They print to PDF too.
+
+::: grid 3
+::: card
+::: section id:tpl-product-page
+**Know your sales**
+:::
+A product landing page with features, results, plans, a comparison and an FAQ.
+
+:badge[landing page]{neutral} :badge[light]{neutral} :badge[pricing]{neutral}
+
+::: button new-tab href:/examples/product-page.orna
+Preview
+:::
+::: button new-tab secondary href:/examples/product-page.pdf
+PDF
+:::
+::: button secondary href:/showcase/product-page.orna
+Source & details
+:::
+:::
 :::
 
 ## How to use a template
 
 ::: steps
-1. **Get the source** - click *Source*, save it as `deck.orna`, and save [logo.svg](/templates/logo.svg) or [logo-white.svg](/templates/logo-white.svg) next to it, or point the image at your own logo.
-2. **Edit** - change the `vars:` and the text. Preview live with `orna preview deck.orna`.
+1. **Get the source** - click *Source*, save it as `deck.orna`, and save [logo.svg](/templates/logo.svg) or [logo-white.svg](/templates/logo-white.svg) next to it, or point the image at your own logo. Templates with a *Source & details* button have a page of their own, with the source and any data files to save next to it.
+2. **Edit** - change the `vars:` and the text. Preview live with `orna preview deck.orna`. Starting from scratch? `orna new deck -type slides` (or `-type report`) writes a smaller starter.
 3. **Build** - `orna build deck.orna -o deck.pdf`, or `-o deck.html`, or `-o deck.pptx` for slides.
 :::
 

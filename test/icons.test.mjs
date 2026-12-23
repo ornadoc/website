@@ -17,7 +17,7 @@ function pages(dir) {
 }
 
 test('every Font Awesome icon is drawn', async () => {
-  const list = pages(dist);
+  const list = pages(dist).filter((p) => p !== join(dist, '404.html')); // 404.html links from the domain root, so it does not work on file://: see controls.test.mjs.
   assert.ok(list.length > 0, 'no page uses :fa[...]');
   const { tab, close } = await launch();
   try {

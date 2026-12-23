@@ -27,12 +27,7 @@ Takes five minutes · A GitHub account is all you need · Every report is read
 ## How to help
 
 ::: steps
-1. **Install it.** One command, or see [Get started](/docs/getting-started.orna) for other ways:
-
-   ```bash
-   go install github.com/ornadoc/ornadoc/cmd/orna@latest
-   ```
-
+1. **Install it.** Get `orna` for Windows, macOS or Linux from the [Download page](/download.orna). The Viewer app, the VS Code extension and the plugins are there too, and they need testing as well.
 2. **Use it on something real.** A report you owe your manager, a slide deck for next week, your project's docs. Real documents find the bugs that examples miss.
 3. **Tell us what happened.** Something broke, looked wrong or confused you? [Open an issue](https://github.com/ornadoc/ornadoc/issues/new). Even "I expected X and got Y" helps.
 :::

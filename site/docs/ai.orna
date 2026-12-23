@@ -18,7 +18,7 @@ AI assistants already write good Markdown. Ornadoc turns that Markdown into a de
 ## The short version
 
 ::: steps
-1. **Give your assistant an example.** Download any `.orna` file from the [examples](/examples.orna) or [templates](/templates/index.orna), or paste the [cheat sheet](#cheat-sheet) below.
+1. **Give your assistant an example.** Download any `.orna` file from the [templates](/templates/index.orna), or paste the [cheat sheet](#cheat-sheet) below.
 2. **Ask for your document**, with your data. Say "as an Ornadoc file".
 3. **Check it:** `orna check report.orna`. If there are errors, paste them back. Coding agents run the check and fix the file themselves.
 4. **Build it:** `orna build report.orna -o report.pdf`.
@@ -87,6 +87,7 @@ labels: Q1, Q2, Q3, Q4
 :::
 ::: chart line src:sales.csv title:"Sales"
 :::
+(long labels: add legend:bottom to list them in full under the chart)
 
 Tables readers can sort: a ```csv fence (or ```csv src:data.csv, ```excel src:book.xlsx).
 Inline: :badge[New]{success}  :kbd[Ctrl+S]  :mark[text]  :span[text]{color:#db2777}  :icon[rocket]
@@ -94,6 +95,8 @@ Any block takes CSS properties as name:value; quote values with spaces.
 Animation: animate:fade|zoom|pop|blur|drop|expand|unfold|slide-up|slide-down|slide-left|slide-right|wipe-right|wipe-left|wipe-up|wipe-down|flip|rotate|roll|swing|skew|bounce|pulse|heartbeat|float|flash|shake|wobble|tada|jello|spin|draw  animate-duration:2s  animate-delay:.5s  animate-repeat:infinite|3
 (on a chart, animate:draw reveals the data point by point; PDFs show the final state)
 Slides: add "layout: slides" to the front matter and separate slides with "---".
+Slide size: pdf: size: "1080px 1350px" (default 1280x720; text scales with the slide).
+Spacing: padding, margin, margin-top, margin-right, margin-bottom, margin-left, gap.
 ````
 
 ## Make every report look the same

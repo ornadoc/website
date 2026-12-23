@@ -1,0 +1,20 @@
+::: grid 3
+::: card title:":fa[brands windows] Windows"
+::: button href:https://github.com/ornadoc/ornadoc/releases/latest/download/orna_windows_amd64.zip
+Download for Windows
+:::
+Intel/AMD (x64). [ARM version](https://github.com/ornadoc/ornadoc/releases/latest/download/orna_windows_arm64.zip)
+:::
+::: card title:":fa[brands apple] macOS"
+::: button href:https://github.com/ornadoc/ornadoc/releases/latest/download/orna_darwin_arm64.tar.gz
+Download for Mac
+:::
+Apple Silicon (M1 and later). [Intel Mac version](https://github.com/ornadoc/ornadoc/releases/latest/download/orna_darwin_amd64.tar.gz)
+:::
+::: card title:":fa[brands linux] Linux"
+::: button href:https://github.com/ornadoc/ornadoc/releases/latest/download/orna_linux_amd64.tar.gz
+Download for Linux
+:::
+Intel/AMD (x64). [ARM version](https://github.com/ornadoc/ornadoc/releases/latest/download/orna_linux_arm64.tar.gz)
+:::
+:::

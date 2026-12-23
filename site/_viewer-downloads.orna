@@ -1,0 +1,24 @@
+::: grid 3
+::: card title:":fa[brands windows] Windows"
+::: button href:https://github.com/ornadoc/viewer/releases/latest/download/ornadoc-viewer_win_setup.exe
+Download for Windows
+:::
+Double-click the file to install it.
+:::
+::: card title:":fa[brands apple] macOS"
+::: button href:https://github.com/ornadoc/viewer/releases/latest/download/ornadoc-viewer_mac_arm64.dmg
+Download for Mac
+:::
+Apple Silicon (M1 and later). [Intel Mac version](https://github.com/ornadoc/viewer/releases/latest/download/ornadoc-viewer_mac_x64.dmg)
+
+Open the file, then drag the app to Applications.
+:::
+::: card title:":fa[brands linux] Linux"
+::: button href:https://github.com/ornadoc/viewer/releases/latest/download/ornadoc-viewer_linux_amd64.deb
+Download for Linux
+:::
+Ubuntu, Debian and Mint (`.deb`): double-click the file and choose Install. [AppImage for other systems](https://github.com/ornadoc/viewer/releases/latest/download/ornadoc-viewer_linux_x86_64.AppImage)
+:::
+:::
+
+About 110 to 130 MB. ARM versions for Linux are on the [releases page](https://github.com/ornadoc/viewer/releases).

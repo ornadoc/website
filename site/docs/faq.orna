@@ -31,7 +31,7 @@ Yes. `orna build README.md` works as it is. Rename a file to `.orna` when you st
 Any text editor. [VS Code with the Ornadoc extension](/vscode.orna) adds a live preview and underlines mistakes as you type. Without it, `orna preview file.orna` shows a preview in your browser that reloads on save.
 :::
 ::: details title:"Can I share a document with someone who does not have Ornadoc?"
-Yes. Everything Ornadoc builds stands on its own: a single HTML file, a PDF, a PowerPoint file, or a folder of web pages you can put on any web host.
+Yes. Everything Ornadoc builds stands on its own: a single HTML file, a PDF, a PowerPoint file, or a folder of web pages you can put on any web host. To share the `.orna` file itself, point them to the free [Viewer app](/viewer.orna).
 :::
 ::: details id:ci title:"Does it work in CI or Docker, with no browser installed?"
 Yes, except PDF. HTML pages, whole websites, PowerPoint decks and `orna check` need no browser: diagrams and math run later, in the reader's browser. Only `-o file.pdf` needs Chrome, Chromium or Edge, because the browser prints the page.
@@ -45,14 +45,14 @@ Pandoc converts between many formats and leaves the design to you. Quarto is bui
 
 ## Fixes for common problems
 
-::: details title:"\"orna: command not found\""
+::: details title:"`orna: command not found`"
 The folder with `orna` is not on your `PATH`, the list of folders your terminal looks in.
 
 - **macOS and Linux:** move it with `sudo mv orna /usr/local/bin/`, then open a new terminal.
 - **Windows:** put `orna.exe` in a folder such as `C:\Tools`, search Start for "environment variables", edit `Path` and add that folder, then open a new terminal.
 - **Installed with `go install`:** add Go's bin folder, usually `$HOME/go/bin`, to your `PATH`.
 :::
-::: details id:macos-blocked title:"macOS says \"orna cannot be opened\""
+::: details id:macos-blocked title:"macOS says `orna cannot be opened`"
 macOS blocks programs downloaded from the internet that are not from the App Store. Allow it once with `xattr -d com.apple.quarantine orna`, or open System Settings > Privacy & Security and click "Open Anyway".
 :::
 ::: details title:"PDF export fails or says it cannot find Chrome"
@@ -69,7 +69,7 @@ export ORNA_CHROME=/usr/local/bin/chrome-nosandbox
 ::: details title:"A diagram shows as a code block"
 Mermaid diagrams come from a plugin: `orna plugin add https://github.com/ornadoc/plugin-mermaid`. See [the mermaid plugin](/plugins/mermaid.orna).
 :::
-::: details title:"\"unknown property\" or \"unknown block\""
+::: details title:"`unknown property` or `unknown block`"
 Usually a typo: `orna check` names the line, for example `line 12: unknown property "colr"`. See the lists of [blocks](/docs/blocks.orna) and [properties](/docs/properties.orna). A block from a plugin works only once the plugin is installed: run `orna plugin list`.
 :::
 ::: details title:"An include or a / link does not work when I build one page"

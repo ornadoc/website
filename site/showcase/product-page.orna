@@ -1,5 +1,5 @@
 ---
-title: Product page - Ornadoc examples
+title: Product page - Ornadoc templates
 seo:
   description: A product landing page written in Markdown with Ornadoc - features, pricing plans, comparison and FAQ, as a web page and PDF.
   url: https://ornadoc.com/showcase/product-page/
@@ -8,7 +8,7 @@ seo:
 
 ::: container
 
-[← All examples](/examples.orna)
+[← All templates](/templates/index.orna)
 
 # :fa[bag-shopping] Product page
 

@@ -1,0 +1,1973 @@
+# Operations Handbook
+
+A generated document of 40 sections, used to compare **build** and **preview** times.
+
+## Contents
+
+- [Section 1](#section-1-shipping)
+- [Section 2](#section-2-billing)
+- [Section 3](#section-3-support)
+- [Section 4](#section-4-inventory)
+- [Section 5](#section-5-security)
+- [Section 6](#section-6-hiring)
+- [Section 7](#section-7-research)
+- [Section 8](#section-8-planning)
+- [Section 9](#section-9-shipping)
+- [Section 10](#section-10-billing)
+- [Section 11](#section-11-support)
+- [Section 12](#section-12-inventory)
+- [Section 13](#section-13-security)
+- [Section 14](#section-14-hiring)
+- [Section 15](#section-15-research)
+- [Section 16](#section-16-planning)
+- [Section 17](#section-17-shipping)
+- [Section 18](#section-18-billing)
+- [Section 19](#section-19-support)
+- [Section 20](#section-20-inventory)
+- [Section 21](#section-21-security)
+- [Section 22](#section-22-hiring)
+- [Section 23](#section-23-research)
+- [Section 24](#section-24-planning)
+- [Section 25](#section-25-shipping)
+- [Section 26](#section-26-billing)
+- [Section 27](#section-27-support)
+- [Section 28](#section-28-inventory)
+- [Section 29](#section-29-security)
+- [Section 30](#section-30-hiring)
+- [Section 31](#section-31-research)
+- [Section 32](#section-32-planning)
+- [Section 33](#section-33-shipping)
+- [Section 34](#section-34-billing)
+- [Section 35](#section-35-support)
+- [Section 36](#section-36-inventory)
+- [Section 37](#section-37-security)
+- [Section 38](#section-38-hiring)
+- [Section 39](#section-39-research)
+- [Section 40](#section-40-planning)
+
+## Section 1 Shipping
+
+This section covers **shipping** in *week 1*, with `metric_1` as the main number. It follows [Section 40](#section-40-planning) and leads to [Section 2](#section-2-billing). The background is in the [handbook](https://example.com/handbook/1) and in [the plan][plan-1].
+
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor
+incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis
+nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+
+| Region | Owner | Q1 | Q2 | Change | Status | Source |
+|:-------|:-----:|---:|---:|-------:|--------|--------|
+| South 1 | Team *Billing* | 148 | 180 | **4.2%** | `blocked` | [report 1](https://example.com/reports/1/1) |
+| East 2 | Team *Support* | 159 | 187 | **7.1%** | `done` | [report 2](https://example.com/reports/1/2) |
+| West 3 | Team *Inventory* | 170 | 194 | **10.0%** | `late` | [report 3](https://example.com/reports/1/3) |
+| North 4 | Team *Security* | 181 | 201 | **12.9%** | `blocked` | [report 4](https://example.com/reports/1/4) |
+| South 5 | Team *Hiring* | 192 | 208 | **15.8%** | `done` | [report 5](https://example.com/reports/1/5) |
+
+### Actions 1
+
+- Review the **open items** with the team
+    - Close what is done
+    - Move the rest to [Section 3](#section-3-support)
+        - Tell the owner by *Friday*
+- Update `config/1.yaml`
+- Read the [notes](https://example.com/notes/1)
+
+1. Plan
+2. Build
+    1. Test it
+    2. Measure it
+3. Ship
+
+```python
+def total_1(orders, limit=1):
+    """Add up the orders above the limit."""
+    return sum(o.amount for o in orders if o.amount > limit)
+```
+
+[plan-1]: https://example.com/plans/1 "Plan 1"
+
+## Section 2 Billing
+
+This section covers **billing** in *week 2*, with `metric_2` as the main number. It follows [Section 1](#section-1-shipping) and leads to [Section 3](#section-3-support). The background is in the [handbook](https://example.com/handbook/2) and in [the plan][plan-2].
+
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor
+incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis
+nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+
+| Region | Owner | Q1 | Q2 | Change | Status | Source |
+|:-------|:-----:|---:|---:|-------:|--------|--------|
+| South 1 | Team *Support* | 185 | 233 | **5.5%** | `done` | [report 1](https://example.com/reports/2/1) |
+| East 2 | Team *Inventory* | 196 | 240 | **8.4%** | `late` | [report 2](https://example.com/reports/2/2) |
+| West 3 | Team *Security* | 207 | 247 | **11.3%** | `blocked` | [report 3](https://example.com/reports/2/3) |
+| North 4 | Team *Hiring* | 218 | 254 | **14.2%** | `done` | [report 4](https://example.com/reports/2/4) |
+| South 5 | Team *Research* | 229 | 261 | **17.1%** | `late` | [report 5](https://example.com/reports/2/5) |
+| East 6 | Team *Planning* | 240 | 268 | **20.0%** | `blocked` | [report 6](https://example.com/reports/2/6) |
+
+### Actions 2
+
+- Review the **open items** with the team
+    - Close what is done
+    - Move the rest to [Section 4](#section-4-inventory)
+        - Tell the owner by *Friday*
+- Update `config/2.yaml`
+- Read the [notes](https://example.com/notes/2)
+
+1. Plan
+2. Build
+    1. Test it
+    2. Measure it
+3. Ship
+
+```sql
+SELECT region, COUNT(*) AS orders, SUM(amount) AS total
+FROM orders
+WHERE quarter = 3 AND amount > 2
+GROUP BY region
+ORDER BY total DESC;
+```
+
+### Budget 2
+
+| Region | Owner | Q1 | Q2 | Change | Status | Source |
+|:-------|:-----:|---:|---:|-------:|--------|--------|
+| South 1 | Team *Billing* | 444 | 204 | **14.6%** | `late` | [report 1](https://example.com/reports/9/1) |
+| East 2 | Team *Support* | 455 | 211 | **17.5%** | `blocked` | [report 2](https://example.com/reports/9/2) |
+| West 3 | Team *Inventory* | 466 | 218 | **20.4%** | `done` | [report 3](https://example.com/reports/9/3) |
+
+[plan-2]: https://example.com/plans/2 "Plan 2"
+
+## Section 3 Support
+
+This section covers **support** in *week 3*, with `metric_3` as the main number. It follows [Section 2](#section-2-billing) and leads to [Section 4](#section-4-inventory). The background is in the [handbook](https://example.com/handbook/3) and in [the plan][plan-3].
+
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor
+incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis
+nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+
+| Region | Owner | Q1 | Q2 | Change | Status | Source |
+|:-------|:-----:|---:|---:|-------:|--------|--------|
+| South 1 | Team *Inventory* | 222 | 286 | **6.8%** | `late` | [report 1](https://example.com/reports/3/1) |
+| East 2 | Team *Security* | 233 | 293 | **9.7%** | `blocked` | [report 2](https://example.com/reports/3/2) |
+| West 3 | Team *Hiring* | 244 | 300 | **12.6%** | `done` | [report 3](https://example.com/reports/3/3) |
+| North 4 | Team *Research* | 255 | 307 | **15.5%** | `late` | [report 4](https://example.com/reports/3/4) |
+| South 5 | Team *Planning* | 266 | 314 | **18.4%** | `blocked` | [report 5](https://example.com/reports/3/5) |
+| East 6 | Team *Shipping* | 277 | 321 | **21.3%** | `done` | [report 6](https://example.com/reports/3/6) |
+| West 7 | Team *Billing* | 288 | 328 | **24.2%** | `late` | [report 7](https://example.com/reports/3/7) |
+
+### Actions 3
+
+- Review the **open items** with the team
+    - Close what is done
+    - Move the rest to [Section 5](#section-5-security)
+        - Tell the owner by *Friday*
+- Update `config/3.yaml`
+- Read the [notes](https://example.com/notes/3)
+
+1. Plan
+2. Build
+    1. Test it
+    2. Measure it
+3. Ship
+
+```json
+{
+  "id": 3,
+  "region": "north",
+  "tags": ["priority", "export"],
+  "active": true
+}
+```
+
+> **Decision 3:** keep it simple, and write it down.
+>
+> > The longer version is in [Section 1](#section-1-shipping).
+
+[plan-3]: https://example.com/plans/3 "Plan 3"
+
+## Section 4 Inventory
+
+This section covers **inventory** in *week 4*, with `metric_4` as the main number. It follows [Section 3](#section-3-support) and leads to [Section 5](#section-5-security). The background is in the [handbook](https://example.com/handbook/4) and in [the plan][plan-4].
+
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor
+incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis
+nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+
+| Region | Owner | Q1 | Q2 | Change | Status | Source |
+|:-------|:-----:|---:|---:|-------:|--------|--------|
+| South 1 | Team *Security* | 259 | 339 | **8.1%** | `blocked` | [report 1](https://example.com/reports/4/1) |
+| East 2 | Team *Hiring* | 270 | 346 | **11.0%** | `done` | [report 2](https://example.com/reports/4/2) |
+| West 3 | Team *Research* | 281 | 353 | **13.9%** | `late` | [report 3](https://example.com/reports/4/3) |
+| North 4 | Team *Planning* | 292 | 360 | **16.8%** | `blocked` | [report 4](https://example.com/reports/4/4) |
+| South 5 | Team *Shipping* | 303 | 367 | **19.7%** | `done` | [report 5](https://example.com/reports/4/5) |
+| East 6 | Team *Billing* | 314 | 374 | **22.6%** | `late` | [report 6](https://example.com/reports/4/6) |
+| West 7 | Team *Support* | 325 | 381 | **25.5%** | `blocked` | [report 7](https://example.com/reports/4/7) |
+| North 8 | Team *Inventory* | 336 | 388 | **28.4%** | `done` | [report 8](https://example.com/reports/4/8) |
+
+### Actions 4
+
+- Review the **open items** with the team
+    - Close what is done
+    - Move the rest to [Section 6](#section-6-hiring)
+        - Tell the owner by *Friday*
+- Update `config/4.yaml`
+- Read the [notes](https://example.com/notes/4)
+
+1. Plan
+2. Build
+    1. Test it
+    2. Measure it
+3. Ship
+
+```go
+// Total adds up the orders of one region.
+func Total4(orders []Order) (sum int) {
+    for _, o := range orders {
+        if o.Region == "north" && o.Amount > 4 {
+            sum += o.Amount
+        }
+    }
+    return sum
+}
+```
+
+### Budget 4
+
+| Region | Owner | Q1 | Q2 | Change | Status | Source |
+|:-------|:-----:|---:|---:|-------:|--------|--------|
+| South 1 | Team *Inventory* | 118 | 310 | **17.2%** | `done` | [report 1](https://example.com/reports/11/1) |
+| East 2 | Team *Security* | 129 | 317 | **20.1%** | `late` | [report 2](https://example.com/reports/11/2) |
+| West 3 | Team *Hiring* | 140 | 324 | **23.0%** | `blocked` | [report 3](https://example.com/reports/11/3) |
+
+[plan-4]: https://example.com/plans/4 "Plan 4"
+
+## Section 5 Security
+
+This section covers **security** in *week 5*, with `metric_5` as the main number. It follows [Section 4](#section-4-inventory) and leads to [Section 6](#section-6-hiring). The background is in the [handbook](https://example.com/handbook/5) and in [the plan][plan-5].
+
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor
+incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis
+nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+
+| Region | Owner | Q1 | Q2 | Change | Status | Source |
+|:-------|:-----:|---:|---:|-------:|--------|--------|
+| South 1 | Team *Hiring* | 296 | 392 | **9.4%** | `done` | [report 1](https://example.com/reports/5/1) |
+| East 2 | Team *Research* | 307 | 399 | **12.3%** | `late` | [report 2](https://example.com/reports/5/2) |
+| West 3 | Team *Planning* | 318 | 406 | **15.2%** | `blocked` | [report 3](https://example.com/reports/5/3) |
+| North 4 | Team *Shipping* | 329 | 413 | **18.1%** | `done` | [report 4](https://example.com/reports/5/4) |
+
+### Actions 5
+
+- Review the **open items** with the team
+    - Close what is done
+    - Move the rest to [Section 7](#section-7-research)
+        - Tell the owner by *Friday*
+- Update `config/5.yaml`
+- Read the [notes](https://example.com/notes/5)
+
+1. Plan
+2. Build
+    1. Test it
+    2. Measure it
+3. Ship
+
+```python
+def total_5(orders, limit=5):
+    """Add up the orders above the limit."""
+    return sum(o.amount for o in orders if o.amount > limit)
+```
+
+[plan-5]: https://example.com/plans/5 "Plan 5"
+
+## Section 6 Hiring
+
+This section covers **hiring** in *week 6*, with `metric_6` as the main number. It follows [Section 5](#section-5-security) and leads to [Section 7](#section-7-research). The background is in the [handbook](https://example.com/handbook/6) and in [the plan][plan-6].
+
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor
+incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis
+nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+
+| Region | Owner | Q1 | Q2 | Change | Status | Source |
+|:-------|:-----:|---:|---:|-------:|--------|--------|
+| South 1 | Team *Research* | 333 | 445 | **10.7%** | `late` | [report 1](https://example.com/reports/6/1) |
+| East 2 | Team *Planning* | 344 | 452 | **13.6%** | `blocked` | [report 2](https://example.com/reports/6/2) |
+| West 3 | Team *Shipping* | 355 | 459 | **16.5%** | `done` | [report 3](https://example.com/reports/6/3) |
+| North 4 | Team *Billing* | 366 | 466 | **19.4%** | `late` | [report 4](https://example.com/reports/6/4) |
+| South 5 | Team *Support* | 377 | 473 | **22.3%** | `blocked` | [report 5](https://example.com/reports/6/5) |
+
+### Actions 6
+
+- Review the **open items** with the team
+    - Close what is done
+    - Move the rest to [Section 8](#section-8-planning)
+        - Tell the owner by *Friday*
+- Update `config/6.yaml`
+- Read the [notes](https://example.com/notes/6)
+
+1. Plan
+2. Build
+    1. Test it
+    2. Measure it
+3. Ship
+
+```sql
+SELECT region, COUNT(*) AS orders, SUM(amount) AS total
+FROM orders
+WHERE quarter = 3 AND amount > 6
+GROUP BY region
+ORDER BY total DESC;
+```
+
+### Budget 6
+
+| Region | Owner | Q1 | Q2 | Change | Status | Source |
+|:-------|:-----:|---:|---:|-------:|--------|--------|
+| South 1 | Team *Hiring* | 192 | 416 | **19.8%** | `blocked` | [report 1](https://example.com/reports/13/1) |
+| East 2 | Team *Research* | 203 | 423 | **22.7%** | `done` | [report 2](https://example.com/reports/13/2) |
+| West 3 | Team *Planning* | 214 | 430 | **25.6%** | `late` | [report 3](https://example.com/reports/13/3) |
+
+> **Decision 6:** keep it simple, and write it down.
+>
+> > The longer version is in [Section 4](#section-4-inventory).
+
+[plan-6]: https://example.com/plans/6 "Plan 6"
+
+## Section 7 Research
+
+This section covers **research** in *week 7*, with `metric_7` as the main number. It follows [Section 6](#section-6-hiring) and leads to [Section 8](#section-8-planning). The background is in the [handbook](https://example.com/handbook/7) and in [the plan][plan-7].
+
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor
+incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis
+nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+
+| Region | Owner | Q1 | Q2 | Change | Status | Source |
+|:-------|:-----:|---:|---:|-------:|--------|--------|
+| South 1 | Team *Planning* | 370 | 498 | **12.0%** | `blocked` | [report 1](https://example.com/reports/7/1) |
+| East 2 | Team *Shipping* | 381 | 505 | **14.9%** | `done` | [report 2](https://example.com/reports/7/2) |
+| West 3 | Team *Billing* | 392 | 512 | **17.8%** | `late` | [report 3](https://example.com/reports/7/3) |
+| North 4 | Team *Support* | 403 | 519 | **20.7%** | `blocked` | [report 4](https://example.com/reports/7/4) |
+| South 5 | Team *Inventory* | 414 | 126 | **23.6%** | `done` | [report 5](https://example.com/reports/7/5) |
+| East 6 | Team *Security* | 425 | 133 | **26.5%** | `late` | [report 6](https://example.com/reports/7/6) |
+
+### Actions 7
+
+- Review the **open items** with the team
+    - Close what is done
+    - Move the rest to [Section 9](#section-9-shipping)
+        - Tell the owner by *Friday*
+- Update `config/7.yaml`
+- Read the [notes](https://example.com/notes/7)
+
+1. Plan
+2. Build
+    1. Test it
+    2. Measure it
+3. Ship
+
+```json
+{
+  "id": 7,
+  "region": "north",
+  "tags": ["priority", "export"],
+  "active": true
+}
+```
+
+[plan-7]: https://example.com/plans/7 "Plan 7"
+
+## Section 8 Planning
+
+This section covers **planning** in *week 8*, with `metric_8` as the main number. It follows [Section 7](#section-7-research) and leads to [Section 9](#section-9-shipping). The background is in the [handbook](https://example.com/handbook/8) and in [the plan][plan-8].
+
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor
+incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis
+nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+
+| Region | Owner | Q1 | Q2 | Change | Status | Source |
+|:-------|:-----:|---:|---:|-------:|--------|--------|
+| South 1 | Team *Shipping* | 407 | 151 | **13.3%** | `done` | [report 1](https://example.com/reports/8/1) |
+| East 2 | Team *Billing* | 418 | 158 | **16.2%** | `late` | [report 2](https://example.com/reports/8/2) |
+| West 3 | Team *Support* | 429 | 165 | **19.1%** | `blocked` | [report 3](https://example.com/reports/8/3) |
+| North 4 | Team *Inventory* | 440 | 172 | **22.0%** | `done` | [report 4](https://example.com/reports/8/4) |
+| South 5 | Team *Security* | 451 | 179 | **24.9%** | `late` | [report 5](https://example.com/reports/8/5) |
+| East 6 | Team *Hiring* | 462 | 186 | **27.8%** | `blocked` | [report 6](https://example.com/reports/8/6) |
+| West 7 | Team *Research* | 473 | 193 | **0.7%** | `done` | [report 7](https://example.com/reports/8/7) |
+
+### Actions 8
+
+- Review the **open items** with the team
+    - Close what is done
+    - Move the rest to [Section 10](#section-10-billing)
+        - Tell the owner by *Friday*
+- Update `config/8.yaml`
+- Read the [notes](https://example.com/notes/8)
+
+1. Plan
+2. Build
+    1. Test it
+    2. Measure it
+3. Ship
+
+```go
+// Total adds up the orders of one region.
+func Total8(orders []Order) (sum int) {
+    for _, o := range orders {
+        if o.Region == "north" && o.Amount > 8 {
+            sum += o.Amount
+        }
+    }
+    return sum
+}
+```
+
+### Budget 8
+
+| Region | Owner | Q1 | Q2 | Change | Status | Source |
+|:-------|:-----:|---:|---:|-------:|--------|--------|
+| South 1 | Team *Planning* | 266 | 122 | **22.4%** | `late` | [report 1](https://example.com/reports/15/1) |
+| East 2 | Team *Shipping* | 277 | 129 | **25.3%** | `blocked` | [report 2](https://example.com/reports/15/2) |
+| West 3 | Team *Billing* | 288 | 136 | **28.2%** | `done` | [report 3](https://example.com/reports/15/3) |
+
+[plan-8]: https://example.com/plans/8 "Plan 8"
+
+## Section 9 Shipping
+
+This section covers **shipping** in *week 9*, with `metric_9` as the main number. It follows [Section 8](#section-8-planning) and leads to [Section 10](#section-10-billing). The background is in the [handbook](https://example.com/handbook/9) and in [the plan][plan-9].
+
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor
+incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis
+nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+
+| Region | Owner | Q1 | Q2 | Change | Status | Source |
+|:-------|:-----:|---:|---:|-------:|--------|--------|
+| South 1 | Team *Billing* | 444 | 204 | **14.6%** | `late` | [report 1](https://example.com/reports/9/1) |
+| East 2 | Team *Support* | 455 | 211 | **17.5%** | `blocked` | [report 2](https://example.com/reports/9/2) |
+| West 3 | Team *Inventory* | 466 | 218 | **20.4%** | `done` | [report 3](https://example.com/reports/9/3) |
+| North 4 | Team *Security* | 477 | 225 | **23.3%** | `late` | [report 4](https://example.com/reports/9/4) |
+| South 5 | Team *Hiring* | 488 | 232 | **26.2%** | `blocked` | [report 5](https://example.com/reports/9/5) |
+| East 6 | Team *Research* | 499 | 239 | **29.1%** | `done` | [report 6](https://example.com/reports/9/6) |
+| West 7 | Team *Planning* | 110 | 246 | **2.0%** | `late` | [report 7](https://example.com/reports/9/7) |
+| North 8 | Team *Shipping* | 121 | 253 | **4.9%** | `blocked` | [report 8](https://example.com/reports/9/8) |
+
+### Actions 9
+
+- Review the **open items** with the team
+    - Close what is done
+    - Move the rest to [Section 11](#section-11-support)
+        - Tell the owner by *Friday*
+- Update `config/9.yaml`
+- Read the [notes](https://example.com/notes/9)
+
+1. Plan
+2. Build
+    1. Test it
+    2. Measure it
+3. Ship
+
+```python
+def total_9(orders, limit=9):
+    """Add up the orders above the limit."""
+    return sum(o.amount for o in orders if o.amount > limit)
+```
+
+> **Decision 9:** keep it simple, and write it down.
+>
+> > The longer version is in [Section 7](#section-7-research).
+
+[plan-9]: https://example.com/plans/9 "Plan 9"
+
+## Section 10 Billing
+
+This section covers **billing** in *week 10*, with `metric_10` as the main number. It follows [Section 9](#section-9-shipping) and leads to [Section 11](#section-11-support). The background is in the [handbook](https://example.com/handbook/10) and in [the plan][plan-10].
+
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor
+incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis
+nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+
+| Region | Owner | Q1 | Q2 | Change | Status | Source |
+|:-------|:-----:|---:|---:|-------:|--------|--------|
+| South 1 | Team *Support* | 481 | 257 | **15.9%** | `blocked` | [report 1](https://example.com/reports/10/1) |
+| East 2 | Team *Inventory* | 492 | 264 | **18.8%** | `done` | [report 2](https://example.com/reports/10/2) |
+| West 3 | Team *Security* | 103 | 271 | **21.7%** | `late` | [report 3](https://example.com/reports/10/3) |
+| North 4 | Team *Hiring* | 114 | 278 | **24.6%** | `blocked` | [report 4](https://example.com/reports/10/4) |
+
+### Actions 10
+
+- Review the **open items** with the team
+    - Close what is done
+    - Move the rest to [Section 12](#section-12-inventory)
+        - Tell the owner by *Friday*
+- Update `config/10.yaml`
+- Read the [notes](https://example.com/notes/10)
+
+1. Plan
+2. Build
+    1. Test it
+    2. Measure it
+3. Ship
+
+```sql
+SELECT region, COUNT(*) AS orders, SUM(amount) AS total
+FROM orders
+WHERE quarter = 3 AND amount > 10
+GROUP BY region
+ORDER BY total DESC;
+```
+
+### Budget 10
+
+| Region | Owner | Q1 | Q2 | Change | Status | Source |
+|:-------|:-----:|---:|---:|-------:|--------|--------|
+| South 1 | Team *Billing* | 340 | 228 | **25.0%** | `done` | [report 1](https://example.com/reports/17/1) |
+| East 2 | Team *Support* | 351 | 235 | **27.9%** | `late` | [report 2](https://example.com/reports/17/2) |
+| West 3 | Team *Inventory* | 362 | 242 | **0.8%** | `blocked` | [report 3](https://example.com/reports/17/3) |
+
+[plan-10]: https://example.com/plans/10 "Plan 10"
+
+## Section 11 Support
+
+This section covers **support** in *week 11*, with `metric_11` as the main number. It follows [Section 10](#section-10-billing) and leads to [Section 12](#section-12-inventory). The background is in the [handbook](https://example.com/handbook/11) and in [the plan][plan-11].
+
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor
+incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis
+nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+
+| Region | Owner | Q1 | Q2 | Change | Status | Source |
+|:-------|:-----:|---:|---:|-------:|--------|--------|
+| South 1 | Team *Inventory* | 118 | 310 | **17.2%** | `done` | [report 1](https://example.com/reports/11/1) |
+| East 2 | Team *Security* | 129 | 317 | **20.1%** | `late` | [report 2](https://example.com/reports/11/2) |
+| West 3 | Team *Hiring* | 140 | 324 | **23.0%** | `blocked` | [report 3](https://example.com/reports/11/3) |
+| North 4 | Team *Research* | 151 | 331 | **25.9%** | `done` | [report 4](https://example.com/reports/11/4) |
+| South 5 | Team *Planning* | 162 | 338 | **28.8%** | `late` | [report 5](https://example.com/reports/11/5) |
+
+### Actions 11
+
+- Review the **open items** with the team
+    - Close what is done
+    - Move the rest to [Section 13](#section-13-security)
+        - Tell the owner by *Friday*
+- Update `config/11.yaml`
+- Read the [notes](https://example.com/notes/11)
+
+1. Plan
+2. Build
+    1. Test it
+    2. Measure it
+3. Ship
+
+```json
+{
+  "id": 11,
+  "region": "north",
+  "tags": ["priority", "export"],
+  "active": true
+}
+```
+
+[plan-11]: https://example.com/plans/11 "Plan 11"
+
+## Section 12 Inventory
+
+This section covers **inventory** in *week 12*, with `metric_12` as the main number. It follows [Section 11](#section-11-support) and leads to [Section 13](#section-13-security). The background is in the [handbook](https://example.com/handbook/12) and in [the plan][plan-12].
+
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor
+incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis
+nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+
+| Region | Owner | Q1 | Q2 | Change | Status | Source |
+|:-------|:-----:|---:|---:|-------:|--------|--------|
+| South 1 | Team *Security* | 155 | 363 | **18.5%** | `late` | [report 1](https://example.com/reports/12/1) |
+| East 2 | Team *Hiring* | 166 | 370 | **21.4%** | `blocked` | [report 2](https://example.com/reports/12/2) |
+| West 3 | Team *Research* | 177 | 377 | **24.3%** | `done` | [report 3](https://example.com/reports/12/3) |
+| North 4 | Team *Planning* | 188 | 384 | **27.2%** | `late` | [report 4](https://example.com/reports/12/4) |
+| South 5 | Team *Shipping* | 199 | 391 | **0.1%** | `blocked` | [report 5](https://example.com/reports/12/5) |
+| East 6 | Team *Billing* | 210 | 398 | **3.0%** | `done` | [report 6](https://example.com/reports/12/6) |
+
+### Actions 12
+
+- Review the **open items** with the team
+    - Close what is done
+    - Move the rest to [Section 14](#section-14-hiring)
+        - Tell the owner by *Friday*
+- Update `config/12.yaml`
+- Read the [notes](https://example.com/notes/12)
+
+1. Plan
+2. Build
+    1. Test it
+    2. Measure it
+3. Ship
+
+```go
+// Total adds up the orders of one region.
+func Total12(orders []Order) (sum int) {
+    for _, o := range orders {
+        if o.Region == "north" && o.Amount > 12 {
+            sum += o.Amount
+        }
+    }
+    return sum
+}
+```
+
+### Budget 12
+
+| Region | Owner | Q1 | Q2 | Change | Status | Source |
+|:-------|:-----:|---:|---:|-------:|--------|--------|
+| South 1 | Team *Inventory* | 414 | 334 | **27.6%** | `blocked` | [report 1](https://example.com/reports/19/1) |
+| East 2 | Team *Security* | 425 | 341 | **0.5%** | `done` | [report 2](https://example.com/reports/19/2) |
+| West 3 | Team *Hiring* | 436 | 348 | **3.4%** | `late` | [report 3](https://example.com/reports/19/3) |
+
+> **Decision 12:** keep it simple, and write it down.
+>
+> > The longer version is in [Section 10](#section-10-billing).
+
+[plan-12]: https://example.com/plans/12 "Plan 12"
+
+## Section 13 Security
+
+This section covers **security** in *week 13*, with `metric_13` as the main number. It follows [Section 12](#section-12-inventory) and leads to [Section 14](#section-14-hiring). The background is in the [handbook](https://example.com/handbook/13) and in [the plan][plan-13].
+
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor
+incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis
+nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+
+| Region | Owner | Q1 | Q2 | Change | Status | Source |
+|:-------|:-----:|---:|---:|-------:|--------|--------|
+| South 1 | Team *Hiring* | 192 | 416 | **19.8%** | `blocked` | [report 1](https://example.com/reports/13/1) |
+| East 2 | Team *Research* | 203 | 423 | **22.7%** | `done` | [report 2](https://example.com/reports/13/2) |
+| West 3 | Team *Planning* | 214 | 430 | **25.6%** | `late` | [report 3](https://example.com/reports/13/3) |
+| North 4 | Team *Shipping* | 225 | 437 | **28.5%** | `blocked` | [report 4](https://example.com/reports/13/4) |
+| South 5 | Team *Billing* | 236 | 444 | **1.4%** | `done` | [report 5](https://example.com/reports/13/5) |
+| East 6 | Team *Support* | 247 | 451 | **4.3%** | `late` | [report 6](https://example.com/reports/13/6) |
+| West 7 | Team *Inventory* | 258 | 458 | **7.2%** | `blocked` | [report 7](https://example.com/reports/13/7) |
+
+### Actions 13
+
+- Review the **open items** with the team
+    - Close what is done
+    - Move the rest to [Section 15](#section-15-research)
+        - Tell the owner by *Friday*
+- Update `config/13.yaml`
+- Read the [notes](https://example.com/notes/13)
+
+1. Plan
+2. Build
+    1. Test it
+    2. Measure it
+3. Ship
+
+```python
+def total_13(orders, limit=13):
+    """Add up the orders above the limit."""
+    return sum(o.amount for o in orders if o.amount > limit)
+```
+
+[plan-13]: https://example.com/plans/13 "Plan 13"
+
+## Section 14 Hiring
+
+This section covers **hiring** in *week 14*, with `metric_14` as the main number. It follows [Section 13](#section-13-security) and leads to [Section 15](#section-15-research). The background is in the [handbook](https://example.com/handbook/14) and in [the plan][plan-14].
+
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor
+incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis
+nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+
+| Region | Owner | Q1 | Q2 | Change | Status | Source |
+|:-------|:-----:|---:|---:|-------:|--------|--------|
+| South 1 | Team *Research* | 229 | 469 | **21.1%** | `done` | [report 1](https://example.com/reports/14/1) |
+| East 2 | Team *Planning* | 240 | 476 | **24.0%** | `late` | [report 2](https://example.com/reports/14/2) |
+| West 3 | Team *Shipping* | 251 | 483 | **26.9%** | `blocked` | [report 3](https://example.com/reports/14/3) |
+| North 4 | Team *Billing* | 262 | 490 | **29.8%** | `done` | [report 4](https://example.com/reports/14/4) |
+| South 5 | Team *Support* | 273 | 497 | **2.7%** | `late` | [report 5](https://example.com/reports/14/5) |
+| East 6 | Team *Inventory* | 284 | 504 | **5.6%** | `blocked` | [report 6](https://example.com/reports/14/6) |
+| West 7 | Team *Security* | 295 | 511 | **8.5%** | `done` | [report 7](https://example.com/reports/14/7) |
+| North 8 | Team *Hiring* | 306 | 518 | **11.4%** | `late` | [report 8](https://example.com/reports/14/8) |
+
+### Actions 14
+
+- Review the **open items** with the team
+    - Close what is done
+    - Move the rest to [Section 16](#section-16-planning)
+        - Tell the owner by *Friday*
+- Update `config/14.yaml`
+- Read the [notes](https://example.com/notes/14)
+
+1. Plan
+2. Build
+    1. Test it
+    2. Measure it
+3. Ship
+
+```sql
+SELECT region, COUNT(*) AS orders, SUM(amount) AS total
+FROM orders
+WHERE quarter = 3 AND amount > 14
+GROUP BY region
+ORDER BY total DESC;
+```
+
+### Budget 14
+
+| Region | Owner | Q1 | Q2 | Change | Status | Source |
+|:-------|:-----:|---:|---:|-------:|--------|--------|
+| South 1 | Team *Hiring* | 488 | 440 | **0.2%** | `late` | [report 1](https://example.com/reports/21/1) |
+| East 2 | Team *Research* | 499 | 447 | **3.1%** | `blocked` | [report 2](https://example.com/reports/21/2) |
+| West 3 | Team *Planning* | 110 | 454 | **6.0%** | `done` | [report 3](https://example.com/reports/21/3) |
+
+[plan-14]: https://example.com/plans/14 "Plan 14"
+
+## Section 15 Research
+
+This section covers **research** in *week 15*, with `metric_15` as the main number. It follows [Section 14](#section-14-hiring) and leads to [Section 16](#section-16-planning). The background is in the [handbook](https://example.com/handbook/15) and in [the plan][plan-15].
+
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor
+incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis
+nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+
+| Region | Owner | Q1 | Q2 | Change | Status | Source |
+|:-------|:-----:|---:|---:|-------:|--------|--------|
+| South 1 | Team *Planning* | 266 | 122 | **22.4%** | `late` | [report 1](https://example.com/reports/15/1) |
+| East 2 | Team *Shipping* | 277 | 129 | **25.3%** | `blocked` | [report 2](https://example.com/reports/15/2) |
+| West 3 | Team *Billing* | 288 | 136 | **28.2%** | `done` | [report 3](https://example.com/reports/15/3) |
+| North 4 | Team *Support* | 299 | 143 | **1.1%** | `late` | [report 4](https://example.com/reports/15/4) |
+
+### Actions 15
+
+- Review the **open items** with the team
+    - Close what is done
+    - Move the rest to [Section 17](#section-17-shipping)
+        - Tell the owner by *Friday*
+- Update `config/15.yaml`
+- Read the [notes](https://example.com/notes/15)
+
+1. Plan
+2. Build
+    1. Test it
+    2. Measure it
+3. Ship
+
+```json
+{
+  "id": 15,
+  "region": "north",
+  "tags": ["priority", "export"],
+  "active": true
+}
+```
+
+> **Decision 15:** keep it simple, and write it down.
+>
+> > The longer version is in [Section 13](#section-13-security).
+
+[plan-15]: https://example.com/plans/15 "Plan 15"
+
+## Section 16 Planning
+
+This section covers **planning** in *week 16*, with `metric_16` as the main number. It follows [Section 15](#section-15-research) and leads to [Section 17](#section-17-shipping). The background is in the [handbook](https://example.com/handbook/16) and in [the plan][plan-16].
+
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor
+incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis
+nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+
+| Region | Owner | Q1 | Q2 | Change | Status | Source |
+|:-------|:-----:|---:|---:|-------:|--------|--------|
+| South 1 | Team *Shipping* | 303 | 175 | **23.7%** | `blocked` | [report 1](https://example.com/reports/16/1) |
+| East 2 | Team *Billing* | 314 | 182 | **26.6%** | `done` | [report 2](https://example.com/reports/16/2) |
+| West 3 | Team *Support* | 325 | 189 | **29.5%** | `late` | [report 3](https://example.com/reports/16/3) |
+| North 4 | Team *Inventory* | 336 | 196 | **2.4%** | `blocked` | [report 4](https://example.com/reports/16/4) |
+| South 5 | Team *Security* | 347 | 203 | **5.3%** | `done` | [report 5](https://example.com/reports/16/5) |
+
+### Actions 16
+
+- Review the **open items** with the team
+    - Close what is done
+    - Move the rest to [Section 18](#section-18-billing)
+        - Tell the owner by *Friday*
+- Update `config/16.yaml`
+- Read the [notes](https://example.com/notes/16)
+
+1. Plan
+2. Build
+    1. Test it
+    2. Measure it
+3. Ship
+
+```go
+// Total adds up the orders of one region.
+func Total16(orders []Order) (sum int) {
+    for _, o := range orders {
+        if o.Region == "north" && o.Amount > 16 {
+            sum += o.Amount
+        }
+    }
+    return sum
+}
+```
+
+### Budget 16
+
+| Region | Owner | Q1 | Q2 | Change | Status | Source |
+|:-------|:-----:|---:|---:|-------:|--------|--------|
+| South 1 | Team *Planning* | 162 | 146 | **2.8%** | `done` | [report 1](https://example.com/reports/23/1) |
+| East 2 | Team *Shipping* | 173 | 153 | **5.7%** | `late` | [report 2](https://example.com/reports/23/2) |
+| West 3 | Team *Billing* | 184 | 160 | **8.6%** | `blocked` | [report 3](https://example.com/reports/23/3) |
+
+[plan-16]: https://example.com/plans/16 "Plan 16"
+
+## Section 17 Shipping
+
+This section covers **shipping** in *week 17*, with `metric_17` as the main number. It follows [Section 16](#section-16-planning) and leads to [Section 18](#section-18-billing). The background is in the [handbook](https://example.com/handbook/17) and in [the plan][plan-17].
+
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor
+incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis
+nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+
+| Region | Owner | Q1 | Q2 | Change | Status | Source |
+|:-------|:-----:|---:|---:|-------:|--------|--------|
+| South 1 | Team *Billing* | 340 | 228 | **25.0%** | `done` | [report 1](https://example.com/reports/17/1) |
+| East 2 | Team *Support* | 351 | 235 | **27.9%** | `late` | [report 2](https://example.com/reports/17/2) |
+| West 3 | Team *Inventory* | 362 | 242 | **0.8%** | `blocked` | [report 3](https://example.com/reports/17/3) |
+| North 4 | Team *Security* | 373 | 249 | **3.7%** | `done` | [report 4](https://example.com/reports/17/4) |
+| South 5 | Team *Hiring* | 384 | 256 | **6.6%** | `late` | [report 5](https://example.com/reports/17/5) |
+| East 6 | Team *Research* | 395 | 263 | **9.5%** | `blocked` | [report 6](https://example.com/reports/17/6) |
+
+### Actions 17
+
+- Review the **open items** with the team
+    - Close what is done
+    - Move the rest to [Section 19](#section-19-support)
+        - Tell the owner by *Friday*
+- Update `config/17.yaml`
+- Read the [notes](https://example.com/notes/17)
+
+1. Plan
+2. Build
+    1. Test it
+    2. Measure it
+3. Ship
+
+```python
+def total_17(orders, limit=17):
+    """Add up the orders above the limit."""
+    return sum(o.amount for o in orders if o.amount > limit)
+```
+
+[plan-17]: https://example.com/plans/17 "Plan 17"
+
+## Section 18 Billing
+
+This section covers **billing** in *week 18*, with `metric_18` as the main number. It follows [Section 17](#section-17-shipping) and leads to [Section 19](#section-19-support). The background is in the [handbook](https://example.com/handbook/18) and in [the plan][plan-18].
+
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor
+incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis
+nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+
+| Region | Owner | Q1 | Q2 | Change | Status | Source |
+|:-------|:-----:|---:|---:|-------:|--------|--------|
+| South 1 | Team *Support* | 377 | 281 | **26.3%** | `late` | [report 1](https://example.com/reports/18/1) |
+| East 2 | Team *Inventory* | 388 | 288 | **29.2%** | `blocked` | [report 2](https://example.com/reports/18/2) |
+| West 3 | Team *Security* | 399 | 295 | **2.1%** | `done` | [report 3](https://example.com/reports/18/3) |
+| North 4 | Team *Hiring* | 410 | 302 | **5.0%** | `late` | [report 4](https://example.com/reports/18/4) |
+| South 5 | Team *Research* | 421 | 309 | **7.9%** | `blocked` | [report 5](https://example.com/reports/18/5) |
+| East 6 | Team *Planning* | 432 | 316 | **10.8%** | `done` | [report 6](https://example.com/reports/18/6) |
+| West 7 | Team *Shipping* | 443 | 323 | **13.7%** | `late` | [report 7](https://example.com/reports/18/7) |
+
+### Actions 18
+
+- Review the **open items** with the team
+    - Close what is done
+    - Move the rest to [Section 20](#section-20-inventory)
+        - Tell the owner by *Friday*
+- Update `config/18.yaml`
+- Read the [notes](https://example.com/notes/18)
+
+1. Plan
+2. Build
+    1. Test it
+    2. Measure it
+3. Ship
+
+```sql
+SELECT region, COUNT(*) AS orders, SUM(amount) AS total
+FROM orders
+WHERE quarter = 3 AND amount > 18
+GROUP BY region
+ORDER BY total DESC;
+```
+
+### Budget 18
+
+| Region | Owner | Q1 | Q2 | Change | Status | Source |
+|:-------|:-----:|---:|---:|-------:|--------|--------|
+| South 1 | Team *Billing* | 236 | 252 | **5.4%** | `blocked` | [report 1](https://example.com/reports/25/1) |
+| East 2 | Team *Support* | 247 | 259 | **8.3%** | `done` | [report 2](https://example.com/reports/25/2) |
+| West 3 | Team *Inventory* | 258 | 266 | **11.2%** | `late` | [report 3](https://example.com/reports/25/3) |
+
+> **Decision 18:** keep it simple, and write it down.
+>
+> > The longer version is in [Section 16](#section-16-planning).
+
+[plan-18]: https://example.com/plans/18 "Plan 18"
+
+## Section 19 Support
+
+This section covers **support** in *week 19*, with `metric_19` as the main number. It follows [Section 18](#section-18-billing) and leads to [Section 20](#section-20-inventory). The background is in the [handbook](https://example.com/handbook/19) and in [the plan][plan-19].
+
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor
+incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis
+nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+
+| Region | Owner | Q1 | Q2 | Change | Status | Source |
+|:-------|:-----:|---:|---:|-------:|--------|--------|
+| South 1 | Team *Inventory* | 414 | 334 | **27.6%** | `blocked` | [report 1](https://example.com/reports/19/1) |
+| East 2 | Team *Security* | 425 | 341 | **0.5%** | `done` | [report 2](https://example.com/reports/19/2) |
+| West 3 | Team *Hiring* | 436 | 348 | **3.4%** | `late` | [report 3](https://example.com/reports/19/3) |
+| North 4 | Team *Research* | 447 | 355 | **6.3%** | `blocked` | [report 4](https://example.com/reports/19/4) |
+| South 5 | Team *Planning* | 458 | 362 | **9.2%** | `done` | [report 5](https://example.com/reports/19/5) |
+| East 6 | Team *Shipping* | 469 | 369 | **12.1%** | `late` | [report 6](https://example.com/reports/19/6) |
+| West 7 | Team *Billing* | 480 | 376 | **15.0%** | `blocked` | [report 7](https://example.com/reports/19/7) |
+| North 8 | Team *Support* | 491 | 383 | **17.9%** | `done` | [report 8](https://example.com/reports/19/8) |
+
+### Actions 19
+
+- Review the **open items** with the team
+    - Close what is done
+    - Move the rest to [Section 21](#section-21-security)
+        - Tell the owner by *Friday*
+- Update `config/19.yaml`
+- Read the [notes](https://example.com/notes/19)
+
+1. Plan
+2. Build
+    1. Test it
+    2. Measure it
+3. Ship
+
+```json
+{
+  "id": 19,
+  "region": "north",
+  "tags": ["priority", "export"],
+  "active": true
+}
+```
+
+[plan-19]: https://example.com/plans/19 "Plan 19"
+
+## Section 20 Inventory
+
+This section covers **inventory** in *week 20*, with `metric_20` as the main number. It follows [Section 19](#section-19-support) and leads to [Section 21](#section-21-security). The background is in the [handbook](https://example.com/handbook/20) and in [the plan][plan-20].
+
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor
+incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis
+nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+
+| Region | Owner | Q1 | Q2 | Change | Status | Source |
+|:-------|:-----:|---:|---:|-------:|--------|--------|
+| South 1 | Team *Security* | 451 | 387 | **28.9%** | `done` | [report 1](https://example.com/reports/20/1) |
+| East 2 | Team *Hiring* | 462 | 394 | **1.8%** | `late` | [report 2](https://example.com/reports/20/2) |
+| West 3 | Team *Research* | 473 | 401 | **4.7%** | `blocked` | [report 3](https://example.com/reports/20/3) |
+| North 4 | Team *Planning* | 484 | 408 | **7.6%** | `done` | [report 4](https://example.com/reports/20/4) |
+
+### Actions 20
+
+- Review the **open items** with the team
+    - Close what is done
+    - Move the rest to [Section 22](#section-22-hiring)
+        - Tell the owner by *Friday*
+- Update `config/20.yaml`
+- Read the [notes](https://example.com/notes/20)
+
+1. Plan
+2. Build
+    1. Test it
+    2. Measure it
+3. Ship
+
+```go
+// Total adds up the orders of one region.
+func Total20(orders []Order) (sum int) {
+    for _, o := range orders {
+        if o.Region == "north" && o.Amount > 20 {
+            sum += o.Amount
+        }
+    }
+    return sum
+}
+```
+
+### Budget 20
+
+| Region | Owner | Q1 | Q2 | Change | Status | Source |
+|:-------|:-----:|---:|---:|-------:|--------|--------|
+| South 1 | Team *Inventory* | 310 | 358 | **8.0%** | `late` | [report 1](https://example.com/reports/27/1) |
+| East 2 | Team *Security* | 321 | 365 | **10.9%** | `blocked` | [report 2](https://example.com/reports/27/2) |
+| West 3 | Team *Hiring* | 332 | 372 | **13.8%** | `done` | [report 3](https://example.com/reports/27/3) |
+
+[plan-20]: https://example.com/plans/20 "Plan 20"
+
+## Section 21 Security
+
+This section covers **security** in *week 21*, with `metric_21` as the main number. It follows [Section 20](#section-20-inventory) and leads to [Section 22](#section-22-hiring). The background is in the [handbook](https://example.com/handbook/21) and in [the plan][plan-21].
+
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor
+incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis
+nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+
+| Region | Owner | Q1 | Q2 | Change | Status | Source |
+|:-------|:-----:|---:|---:|-------:|--------|--------|
+| South 1 | Team *Hiring* | 488 | 440 | **0.2%** | `late` | [report 1](https://example.com/reports/21/1) |
+| East 2 | Team *Research* | 499 | 447 | **3.1%** | `blocked` | [report 2](https://example.com/reports/21/2) |
+| West 3 | Team *Planning* | 110 | 454 | **6.0%** | `done` | [report 3](https://example.com/reports/21/3) |
+| North 4 | Team *Shipping* | 121 | 461 | **8.9%** | `late` | [report 4](https://example.com/reports/21/4) |
+| South 5 | Team *Billing* | 132 | 468 | **11.8%** | `blocked` | [report 5](https://example.com/reports/21/5) |
+
+### Actions 21
+
+- Review the **open items** with the team
+    - Close what is done
+    - Move the rest to [Section 23](#section-23-research)
+        - Tell the owner by *Friday*
+- Update `config/21.yaml`
+- Read the [notes](https://example.com/notes/21)
+
+1. Plan
+2. Build
+    1. Test it
+    2. Measure it
+3. Ship
+
+```python
+def total_21(orders, limit=21):
+    """Add up the orders above the limit."""
+    return sum(o.amount for o in orders if o.amount > limit)
+```
+
+> **Decision 21:** keep it simple, and write it down.
+>
+> > The longer version is in [Section 19](#section-19-support).
+
+[plan-21]: https://example.com/plans/21 "Plan 21"
+
+## Section 22 Hiring
+
+This section covers **hiring** in *week 22*, with `metric_22` as the main number. It follows [Section 21](#section-21-security) and leads to [Section 23](#section-23-research). The background is in the [handbook](https://example.com/handbook/22) and in [the plan][plan-22].
+
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor
+incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis
+nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+
+| Region | Owner | Q1 | Q2 | Change | Status | Source |
+|:-------|:-----:|---:|---:|-------:|--------|--------|
+| South 1 | Team *Research* | 125 | 493 | **1.5%** | `blocked` | [report 1](https://example.com/reports/22/1) |
+| East 2 | Team *Planning* | 136 | 500 | **4.4%** | `done` | [report 2](https://example.com/reports/22/2) |
+| West 3 | Team *Shipping* | 147 | 507 | **7.3%** | `late` | [report 3](https://example.com/reports/22/3) |
+| North 4 | Team *Billing* | 158 | 514 | **10.2%** | `blocked` | [report 4](https://example.com/reports/22/4) |
+| South 5 | Team *Support* | 169 | 121 | **13.1%** | `done` | [report 5](https://example.com/reports/22/5) |
+| East 6 | Team *Inventory* | 180 | 128 | **16.0%** | `late` | [report 6](https://example.com/reports/22/6) |
+
+### Actions 22
+
+- Review the **open items** with the team
+    - Close what is done
+    - Move the rest to [Section 24](#section-24-planning)
+        - Tell the owner by *Friday*
+- Update `config/22.yaml`
+- Read the [notes](https://example.com/notes/22)
+
+1. Plan
+2. Build
+    1. Test it
+    2. Measure it
+3. Ship
+
+```sql
+SELECT region, COUNT(*) AS orders, SUM(amount) AS total
+FROM orders
+WHERE quarter = 3 AND amount > 22
+GROUP BY region
+ORDER BY total DESC;
+```
+
+### Budget 22
+
+| Region | Owner | Q1 | Q2 | Change | Status | Source |
+|:-------|:-----:|---:|---:|-------:|--------|--------|
+| South 1 | Team *Hiring* | 384 | 464 | **10.6%** | `done` | [report 1](https://example.com/reports/29/1) |
+| East 2 | Team *Research* | 395 | 471 | **13.5%** | `late` | [report 2](https://example.com/reports/29/2) |
+| West 3 | Team *Planning* | 406 | 478 | **16.4%** | `blocked` | [report 3](https://example.com/reports/29/3) |
+
+[plan-22]: https://example.com/plans/22 "Plan 22"
+
+## Section 23 Research
+
+This section covers **research** in *week 23*, with `metric_23` as the main number. It follows [Section 22](#section-22-hiring) and leads to [Section 24](#section-24-planning). The background is in the [handbook](https://example.com/handbook/23) and in [the plan][plan-23].
+
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor
+incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis
+nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+
+| Region | Owner | Q1 | Q2 | Change | Status | Source |
+|:-------|:-----:|---:|---:|-------:|--------|--------|
+| South 1 | Team *Planning* | 162 | 146 | **2.8%** | `done` | [report 1](https://example.com/reports/23/1) |
+| East 2 | Team *Shipping* | 173 | 153 | **5.7%** | `late` | [report 2](https://example.com/reports/23/2) |
+| West 3 | Team *Billing* | 184 | 160 | **8.6%** | `blocked` | [report 3](https://example.com/reports/23/3) |
+| North 4 | Team *Support* | 195 | 167 | **11.5%** | `done` | [report 4](https://example.com/reports/23/4) |
+| South 5 | Team *Inventory* | 206 | 174 | **14.4%** | `late` | [report 5](https://example.com/reports/23/5) |
+| East 6 | Team *Security* | 217 | 181 | **17.3%** | `blocked` | [report 6](https://example.com/reports/23/6) |
+| West 7 | Team *Hiring* | 228 | 188 | **20.2%** | `done` | [report 7](https://example.com/reports/23/7) |
+
+### Actions 23
+
+- Review the **open items** with the team
+    - Close what is done
+    - Move the rest to [Section 25](#section-25-shipping)
+        - Tell the owner by *Friday*
+- Update `config/23.yaml`
+- Read the [notes](https://example.com/notes/23)
+
+1. Plan
+2. Build
+    1. Test it
+    2. Measure it
+3. Ship
+
+```json
+{
+  "id": 23,
+  "region": "north",
+  "tags": ["priority", "export"],
+  "active": true
+}
+```
+
+[plan-23]: https://example.com/plans/23 "Plan 23"
+
+## Section 24 Planning
+
+This section covers **planning** in *week 24*, with `metric_24` as the main number. It follows [Section 23](#section-23-research) and leads to [Section 25](#section-25-shipping). The background is in the [handbook](https://example.com/handbook/24) and in [the plan][plan-24].
+
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor
+incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis
+nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+
+| Region | Owner | Q1 | Q2 | Change | Status | Source |
+|:-------|:-----:|---:|---:|-------:|--------|--------|
+| South 1 | Team *Shipping* | 199 | 199 | **4.1%** | `late` | [report 1](https://example.com/reports/24/1) |
+| East 2 | Team *Billing* | 210 | 206 | **7.0%** | `blocked` | [report 2](https://example.com/reports/24/2) |
+| West 3 | Team *Support* | 221 | 213 | **9.9%** | `done` | [report 3](https://example.com/reports/24/3) |
+| North 4 | Team *Inventory* | 232 | 220 | **12.8%** | `late` | [report 4](https://example.com/reports/24/4) |
+| South 5 | Team *Security* | 243 | 227 | **15.7%** | `blocked` | [report 5](https://example.com/reports/24/5) |
+| East 6 | Team *Hiring* | 254 | 234 | **18.6%** | `done` | [report 6](https://example.com/reports/24/6) |
+| West 7 | Team *Research* | 265 | 241 | **21.5%** | `late` | [report 7](https://example.com/reports/24/7) |
+| North 8 | Team *Planning* | 276 | 248 | **24.4%** | `blocked` | [report 8](https://example.com/reports/24/8) |
+
+### Actions 24
+
+- Review the **open items** with the team
+    - Close what is done
+    - Move the rest to [Section 26](#section-26-billing)
+        - Tell the owner by *Friday*
+- Update `config/24.yaml`
+- Read the [notes](https://example.com/notes/24)
+
+1. Plan
+2. Build
+    1. Test it
+    2. Measure it
+3. Ship
+
+```go
+// Total adds up the orders of one region.
+func Total24(orders []Order) (sum int) {
+    for _, o := range orders {
+        if o.Region == "north" && o.Amount > 24 {
+            sum += o.Amount
+        }
+    }
+    return sum
+}
+```
+
+### Budget 24
+
+| Region | Owner | Q1 | Q2 | Change | Status | Source |
+|:-------|:-----:|---:|---:|-------:|--------|--------|
+| South 1 | Team *Planning* | 458 | 170 | **13.2%** | `blocked` | [report 1](https://example.com/reports/31/1) |
+| East 2 | Team *Shipping* | 469 | 177 | **16.1%** | `done` | [report 2](https://example.com/reports/31/2) |
+| West 3 | Team *Billing* | 480 | 184 | **19.0%** | `late` | [report 3](https://example.com/reports/31/3) |
+
+> **Decision 24:** keep it simple, and write it down.
+>
+> > The longer version is in [Section 22](#section-22-hiring).
+
+[plan-24]: https://example.com/plans/24 "Plan 24"
+
+## Section 25 Shipping
+
+This section covers **shipping** in *week 25*, with `metric_25` as the main number. It follows [Section 24](#section-24-planning) and leads to [Section 26](#section-26-billing). The background is in the [handbook](https://example.com/handbook/25) and in [the plan][plan-25].
+
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor
+incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis
+nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+
+| Region | Owner | Q1 | Q2 | Change | Status | Source |
+|:-------|:-----:|---:|---:|-------:|--------|--------|
+| South 1 | Team *Billing* | 236 | 252 | **5.4%** | `blocked` | [report 1](https://example.com/reports/25/1) |
+| East 2 | Team *Support* | 247 | 259 | **8.3%** | `done` | [report 2](https://example.com/reports/25/2) |
+| West 3 | Team *Inventory* | 258 | 266 | **11.2%** | `late` | [report 3](https://example.com/reports/25/3) |
+| North 4 | Team *Security* | 269 | 273 | **14.1%** | `blocked` | [report 4](https://example.com/reports/25/4) |
+
+### Actions 25
+
+- Review the **open items** with the team
+    - Close what is done
+    - Move the rest to [Section 27](#section-27-support)
+        - Tell the owner by *Friday*
+- Update `config/25.yaml`
+- Read the [notes](https://example.com/notes/25)
+
+1. Plan
+2. Build
+    1. Test it
+    2. Measure it
+3. Ship
+
+```python
+def total_25(orders, limit=25):
+    """Add up the orders above the limit."""
+    return sum(o.amount for o in orders if o.amount > limit)
+```
+
+[plan-25]: https://example.com/plans/25 "Plan 25"
+
+## Section 26 Billing
+
+This section covers **billing** in *week 26*, with `metric_26` as the main number. It follows [Section 25](#section-25-shipping) and leads to [Section 27](#section-27-support). The background is in the [handbook](https://example.com/handbook/26) and in [the plan][plan-26].
+
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor
+incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis
+nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+
+| Region | Owner | Q1 | Q2 | Change | Status | Source |
+|:-------|:-----:|---:|---:|-------:|--------|--------|
+| South 1 | Team *Support* | 273 | 305 | **6.7%** | `done` | [report 1](https://example.com/reports/26/1) |
+| East 2 | Team *Inventory* | 284 | 312 | **9.6%** | `late` | [report 2](https://example.com/reports/26/2) |
+| West 3 | Team *Security* | 295 | 319 | **12.5%** | `blocked` | [report 3](https://example.com/reports/26/3) |
+| North 4 | Team *Hiring* | 306 | 326 | **15.4%** | `done` | [report 4](https://example.com/reports/26/4) |
+| South 5 | Team *Research* | 317 | 333 | **18.3%** | `late` | [report 5](https://example.com/reports/26/5) |
+
+### Actions 26
+
+- Review the **open items** with the team
+    - Close what is done
+    - Move the rest to [Section 28](#section-28-inventory)
+        - Tell the owner by *Friday*
+- Update `config/26.yaml`
+- Read the [notes](https://example.com/notes/26)
+
+1. Plan
+2. Build
+    1. Test it
+    2. Measure it
+3. Ship
+
+```sql
+SELECT region, COUNT(*) AS orders, SUM(amount) AS total
+FROM orders
+WHERE quarter = 3 AND amount > 26
+GROUP BY region
+ORDER BY total DESC;
+```
+
+### Budget 26
+
+| Region | Owner | Q1 | Q2 | Change | Status | Source |
+|:-------|:-----:|---:|---:|-------:|--------|--------|
+| South 1 | Team *Billing* | 132 | 276 | **15.8%** | `late` | [report 1](https://example.com/reports/33/1) |
+| East 2 | Team *Support* | 143 | 283 | **18.7%** | `blocked` | [report 2](https://example.com/reports/33/2) |
+| West 3 | Team *Inventory* | 154 | 290 | **21.6%** | `done` | [report 3](https://example.com/reports/33/3) |
+
+[plan-26]: https://example.com/plans/26 "Plan 26"
+
+## Section 27 Support
+
+This section covers **support** in *week 27*, with `metric_27` as the main number. It follows [Section 26](#section-26-billing) and leads to [Section 28](#section-28-inventory). The background is in the [handbook](https://example.com/handbook/27) and in [the plan][plan-27].
+
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor
+incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis
+nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+
+| Region | Owner | Q1 | Q2 | Change | Status | Source |
+|:-------|:-----:|---:|---:|-------:|--------|--------|
+| South 1 | Team *Inventory* | 310 | 358 | **8.0%** | `late` | [report 1](https://example.com/reports/27/1) |
+| East 2 | Team *Security* | 321 | 365 | **10.9%** | `blocked` | [report 2](https://example.com/reports/27/2) |
+| West 3 | Team *Hiring* | 332 | 372 | **13.8%** | `done` | [report 3](https://example.com/reports/27/3) |
+| North 4 | Team *Research* | 343 | 379 | **16.7%** | `late` | [report 4](https://example.com/reports/27/4) |
+| South 5 | Team *Planning* | 354 | 386 | **19.6%** | `blocked` | [report 5](https://example.com/reports/27/5) |
+| East 6 | Team *Shipping* | 365 | 393 | **22.5%** | `done` | [report 6](https://example.com/reports/27/6) |
+
+### Actions 27
+
+- Review the **open items** with the team
+    - Close what is done
+    - Move the rest to [Section 29](#section-29-security)
+        - Tell the owner by *Friday*
+- Update `config/27.yaml`
+- Read the [notes](https://example.com/notes/27)
+
+1. Plan
+2. Build
+    1. Test it
+    2. Measure it
+3. Ship
+
+```json
+{
+  "id": 27,
+  "region": "north",
+  "tags": ["priority", "export"],
+  "active": true
+}
+```
+
+> **Decision 27:** keep it simple, and write it down.
+>
+> > The longer version is in [Section 25](#section-25-shipping).
+
+[plan-27]: https://example.com/plans/27 "Plan 27"
+
+## Section 28 Inventory
+
+This section covers **inventory** in *week 28*, with `metric_28` as the main number. It follows [Section 27](#section-27-support) and leads to [Section 29](#section-29-security). The background is in the [handbook](https://example.com/handbook/28) and in [the plan][plan-28].
+
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor
+incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis
+nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+
+| Region | Owner | Q1 | Q2 | Change | Status | Source |
+|:-------|:-----:|---:|---:|-------:|--------|--------|
+| South 1 | Team *Security* | 347 | 411 | **9.3%** | `blocked` | [report 1](https://example.com/reports/28/1) |
+| East 2 | Team *Hiring* | 358 | 418 | **12.2%** | `done` | [report 2](https://example.com/reports/28/2) |
+| West 3 | Team *Research* | 369 | 425 | **15.1%** | `late` | [report 3](https://example.com/reports/28/3) |
+| North 4 | Team *Planning* | 380 | 432 | **18.0%** | `blocked` | [report 4](https://example.com/reports/28/4) |
+| South 5 | Team *Shipping* | 391 | 439 | **20.9%** | `done` | [report 5](https://example.com/reports/28/5) |
+| East 6 | Team *Billing* | 402 | 446 | **23.8%** | `late` | [report 6](https://example.com/reports/28/6) |
+| West 7 | Team *Support* | 413 | 453 | **26.7%** | `blocked` | [report 7](https://example.com/reports/28/7) |
+
+### Actions 28
+
+- Review the **open items** with the team
+    - Close what is done
+    - Move the rest to [Section 30](#section-30-hiring)
+        - Tell the owner by *Friday*
+- Update `config/28.yaml`
+- Read the [notes](https://example.com/notes/28)
+
+1. Plan
+2. Build
+    1. Test it
+    2. Measure it
+3. Ship
+
+```go
+// Total adds up the orders of one region.
+func Total28(orders []Order) (sum int) {
+    for _, o := range orders {
+        if o.Region == "north" && o.Amount > 28 {
+            sum += o.Amount
+        }
+    }
+    return sum
+}
+```
+
+### Budget 28
+
+| Region | Owner | Q1 | Q2 | Change | Status | Source |
+|:-------|:-----:|---:|---:|-------:|--------|--------|
+| South 1 | Team *Inventory* | 206 | 382 | **18.4%** | `done` | [report 1](https://example.com/reports/35/1) |
+| East 2 | Team *Security* | 217 | 389 | **21.3%** | `late` | [report 2](https://example.com/reports/35/2) |
+| West 3 | Team *Hiring* | 228 | 396 | **24.2%** | `blocked` | [report 3](https://example.com/reports/35/3) |
+
+[plan-28]: https://example.com/plans/28 "Plan 28"
+
+## Section 29 Security
+
+This section covers **security** in *week 29*, with `metric_29` as the main number. It follows [Section 28](#section-28-inventory) and leads to [Section 30](#section-30-hiring). The background is in the [handbook](https://example.com/handbook/29) and in [the plan][plan-29].
+
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor
+incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis
+nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+
+| Region | Owner | Q1 | Q2 | Change | Status | Source |
+|:-------|:-----:|---:|---:|-------:|--------|--------|
+| South 1 | Team *Hiring* | 384 | 464 | **10.6%** | `done` | [report 1](https://example.com/reports/29/1) |
+| East 2 | Team *Research* | 395 | 471 | **13.5%** | `late` | [report 2](https://example.com/reports/29/2) |
+| West 3 | Team *Planning* | 406 | 478 | **16.4%** | `blocked` | [report 3](https://example.com/reports/29/3) |
+| North 4 | Team *Shipping* | 417 | 485 | **19.3%** | `done` | [report 4](https://example.com/reports/29/4) |
+| South 5 | Team *Billing* | 428 | 492 | **22.2%** | `late` | [report 5](https://example.com/reports/29/5) |
+| East 6 | Team *Support* | 439 | 499 | **25.1%** | `blocked` | [report 6](https://example.com/reports/29/6) |
+| West 7 | Team *Inventory* | 450 | 506 | **28.0%** | `done` | [report 7](https://example.com/reports/29/7) |
+| North 8 | Team *Security* | 461 | 513 | **0.9%** | `late` | [report 8](https://example.com/reports/29/8) |
+
+### Actions 29
+
+- Review the **open items** with the team
+    - Close what is done
+    - Move the rest to [Section 31](#section-31-research)
+        - Tell the owner by *Friday*
+- Update `config/29.yaml`
+- Read the [notes](https://example.com/notes/29)
+
+1. Plan
+2. Build
+    1. Test it
+    2. Measure it
+3. Ship
+
+```python
+def total_29(orders, limit=29):
+    """Add up the orders above the limit."""
+    return sum(o.amount for o in orders if o.amount > limit)
+```
+
+[plan-29]: https://example.com/plans/29 "Plan 29"
+
+## Section 30 Hiring
+
+This section covers **hiring** in *week 30*, with `metric_30` as the main number. It follows [Section 29](#section-29-security) and leads to [Section 31](#section-31-research). The background is in the [handbook](https://example.com/handbook/30) and in [the plan][plan-30].
+
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor
+incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis
+nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+
+| Region | Owner | Q1 | Q2 | Change | Status | Source |
+|:-------|:-----:|---:|---:|-------:|--------|--------|
+| South 1 | Team *Research* | 421 | 517 | **11.9%** | `late` | [report 1](https://example.com/reports/30/1) |
+| East 2 | Team *Planning* | 432 | 124 | **14.8%** | `blocked` | [report 2](https://example.com/reports/30/2) |
+| West 3 | Team *Shipping* | 443 | 131 | **17.7%** | `done` | [report 3](https://example.com/reports/30/3) |
+| North 4 | Team *Billing* | 454 | 138 | **20.6%** | `late` | [report 4](https://example.com/reports/30/4) |
+
+### Actions 30
+
+- Review the **open items** with the team
+    - Close what is done
+    - Move the rest to [Section 32](#section-32-planning)
+        - Tell the owner by *Friday*
+- Update `config/30.yaml`
+- Read the [notes](https://example.com/notes/30)
+
+1. Plan
+2. Build
+    1. Test it
+    2. Measure it
+3. Ship
+
+```sql
+SELECT region, COUNT(*) AS orders, SUM(amount) AS total
+FROM orders
+WHERE quarter = 3 AND amount > 30
+GROUP BY region
+ORDER BY total DESC;
+```
+
+### Budget 30
+
+| Region | Owner | Q1 | Q2 | Change | Status | Source |
+|:-------|:-----:|---:|---:|-------:|--------|--------|
+| South 1 | Team *Hiring* | 280 | 488 | **21.0%** | `blocked` | [report 1](https://example.com/reports/37/1) |
+| East 2 | Team *Research* | 291 | 495 | **23.9%** | `done` | [report 2](https://example.com/reports/37/2) |
+| West 3 | Team *Planning* | 302 | 502 | **26.8%** | `late` | [report 3](https://example.com/reports/37/3) |
+
+> **Decision 30:** keep it simple, and write it down.
+>
+> > The longer version is in [Section 28](#section-28-inventory).
+
+[plan-30]: https://example.com/plans/30 "Plan 30"
+
+## Section 31 Research
+
+This section covers **research** in *week 31*, with `metric_31` as the main number. It follows [Section 30](#section-30-hiring) and leads to [Section 32](#section-32-planning). The background is in the [handbook](https://example.com/handbook/31) and in [the plan][plan-31].
+
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor
+incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis
+nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+
+| Region | Owner | Q1 | Q2 | Change | Status | Source |
+|:-------|:-----:|---:|---:|-------:|--------|--------|
+| South 1 | Team *Planning* | 458 | 170 | **13.2%** | `blocked` | [report 1](https://example.com/reports/31/1) |
+| East 2 | Team *Shipping* | 469 | 177 | **16.1%** | `done` | [report 2](https://example.com/reports/31/2) |
+| West 3 | Team *Billing* | 480 | 184 | **19.0%** | `late` | [report 3](https://example.com/reports/31/3) |
+| North 4 | Team *Support* | 491 | 191 | **21.9%** | `blocked` | [report 4](https://example.com/reports/31/4) |
+| South 5 | Team *Inventory* | 102 | 198 | **24.8%** | `done` | [report 5](https://example.com/reports/31/5) |
+
+### Actions 31
+
+- Review the **open items** with the team
+    - Close what is done
+    - Move the rest to [Section 33](#section-33-shipping)
+        - Tell the owner by *Friday*
+- Update `config/31.yaml`
+- Read the [notes](https://example.com/notes/31)
+
+1. Plan
+2. Build
+    1. Test it
+    2. Measure it
+3. Ship
+
+```json
+{
+  "id": 31,
+  "region": "north",
+  "tags": ["priority", "export"],
+  "active": true
+}
+```
+
+[plan-31]: https://example.com/plans/31 "Plan 31"
+
+## Section 32 Planning
+
+This section covers **planning** in *week 32*, with `metric_32` as the main number. It follows [Section 31](#section-31-research) and leads to [Section 33](#section-33-shipping). The background is in the [handbook](https://example.com/handbook/32) and in [the plan][plan-32].
+
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor
+incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis
+nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+
+| Region | Owner | Q1 | Q2 | Change | Status | Source |
+|:-------|:-----:|---:|---:|-------:|--------|--------|
+| South 1 | Team *Shipping* | 495 | 223 | **14.5%** | `done` | [report 1](https://example.com/reports/32/1) |
+| East 2 | Team *Billing* | 106 | 230 | **17.4%** | `late` | [report 2](https://example.com/reports/32/2) |
+| West 3 | Team *Support* | 117 | 237 | **20.3%** | `blocked` | [report 3](https://example.com/reports/32/3) |
+| North 4 | Team *Inventory* | 128 | 244 | **23.2%** | `done` | [report 4](https://example.com/reports/32/4) |
+| South 5 | Team *Security* | 139 | 251 | **26.1%** | `late` | [report 5](https://example.com/reports/32/5) |
+| East 6 | Team *Hiring* | 150 | 258 | **29.0%** | `blocked` | [report 6](https://example.com/reports/32/6) |
+
+### Actions 32
+
+- Review the **open items** with the team
+    - Close what is done
+    - Move the rest to [Section 34](#section-34-billing)
+        - Tell the owner by *Friday*
+- Update `config/32.yaml`
+- Read the [notes](https://example.com/notes/32)
+
+1. Plan
+2. Build
+    1. Test it
+    2. Measure it
+3. Ship
+
+```go
+// Total adds up the orders of one region.
+func Total32(orders []Order) (sum int) {
+    for _, o := range orders {
+        if o.Region == "north" && o.Amount > 32 {
+            sum += o.Amount
+        }
+    }
+    return sum
+}
+```
+
+### Budget 32
+
+| Region | Owner | Q1 | Q2 | Change | Status | Source |
+|:-------|:-----:|---:|---:|-------:|--------|--------|
+| South 1 | Team *Planning* | 354 | 194 | **23.6%** | `late` | [report 1](https://example.com/reports/39/1) |
+| East 2 | Team *Shipping* | 365 | 201 | **26.5%** | `blocked` | [report 2](https://example.com/reports/39/2) |
+| West 3 | Team *Billing* | 376 | 208 | **29.4%** | `done` | [report 3](https://example.com/reports/39/3) |
+
+[plan-32]: https://example.com/plans/32 "Plan 32"
+
+## Section 33 Shipping
+
+This section covers **shipping** in *week 33*, with `metric_33` as the main number. It follows [Section 32](#section-32-planning) and leads to [Section 34](#section-34-billing). The background is in the [handbook](https://example.com/handbook/33) and in [the plan][plan-33].
+
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor
+incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis
+nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+
+| Region | Owner | Q1 | Q2 | Change | Status | Source |
+|:-------|:-----:|---:|---:|-------:|--------|--------|
+| South 1 | Team *Billing* | 132 | 276 | **15.8%** | `late` | [report 1](https://example.com/reports/33/1) |
+| East 2 | Team *Support* | 143 | 283 | **18.7%** | `blocked` | [report 2](https://example.com/reports/33/2) |
+| West 3 | Team *Inventory* | 154 | 290 | **21.6%** | `done` | [report 3](https://example.com/reports/33/3) |
+| North 4 | Team *Security* | 165 | 297 | **24.5%** | `late` | [report 4](https://example.com/reports/33/4) |
+| South 5 | Team *Hiring* | 176 | 304 | **27.4%** | `blocked` | [report 5](https://example.com/reports/33/5) |
+| East 6 | Team *Research* | 187 | 311 | **0.3%** | `done` | [report 6](https://example.com/reports/33/6) |
+| West 7 | Team *Planning* | 198 | 318 | **3.2%** | `late` | [report 7](https://example.com/reports/33/7) |
+
+### Actions 33
+
+- Review the **open items** with the team
+    - Close what is done
+    - Move the rest to [Section 35](#section-35-support)
+        - Tell the owner by *Friday*
+- Update `config/33.yaml`
+- Read the [notes](https://example.com/notes/33)
+
+1. Plan
+2. Build
+    1. Test it
+    2. Measure it
+3. Ship
+
+```python
+def total_33(orders, limit=33):
+    """Add up the orders above the limit."""
+    return sum(o.amount for o in orders if o.amount > limit)
+```
+
+> **Decision 33:** keep it simple, and write it down.
+>
+> > The longer version is in [Section 31](#section-31-research).
+
+[plan-33]: https://example.com/plans/33 "Plan 33"
+
+## Section 34 Billing
+
+This section covers **billing** in *week 34*, with `metric_34` as the main number. It follows [Section 33](#section-33-shipping) and leads to [Section 35](#section-35-support). The background is in the [handbook](https://example.com/handbook/34) and in [the plan][plan-34].
+
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor
+incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis
+nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+
+| Region | Owner | Q1 | Q2 | Change | Status | Source |
+|:-------|:-----:|---:|---:|-------:|--------|--------|
+| South 1 | Team *Support* | 169 | 329 | **17.1%** | `blocked` | [report 1](https://example.com/reports/34/1) |
+| East 2 | Team *Inventory* | 180 | 336 | **20.0%** | `done` | [report 2](https://example.com/reports/34/2) |
+| West 3 | Team *Security* | 191 | 343 | **22.9%** | `late` | [report 3](https://example.com/reports/34/3) |
+| North 4 | Team *Hiring* | 202 | 350 | **25.8%** | `blocked` | [report 4](https://example.com/reports/34/4) |
+| South 5 | Team *Research* | 213 | 357 | **28.7%** | `done` | [report 5](https://example.com/reports/34/5) |
+| East 6 | Team *Planning* | 224 | 364 | **1.6%** | `late` | [report 6](https://example.com/reports/34/6) |
+| West 7 | Team *Shipping* | 235 | 371 | **4.5%** | `blocked` | [report 7](https://example.com/reports/34/7) |
+| North 8 | Team *Billing* | 246 | 378 | **7.4%** | `done` | [report 8](https://example.com/reports/34/8) |
+
+### Actions 34
+
+- Review the **open items** with the team
+    - Close what is done
+    - Move the rest to [Section 36](#section-36-inventory)
+        - Tell the owner by *Friday*
+- Update `config/34.yaml`
+- Read the [notes](https://example.com/notes/34)
+
+1. Plan
+2. Build
+    1. Test it
+    2. Measure it
+3. Ship
+
+```sql
+SELECT region, COUNT(*) AS orders, SUM(amount) AS total
+FROM orders
+WHERE quarter = 3 AND amount > 34
+GROUP BY region
+ORDER BY total DESC;
+```
+
+### Budget 34
+
+| Region | Owner | Q1 | Q2 | Change | Status | Source |
+|:-------|:-----:|---:|---:|-------:|--------|--------|
+| South 1 | Team *Billing* | 428 | 300 | **26.2%** | `done` | [report 1](https://example.com/reports/41/1) |
+| East 2 | Team *Support* | 439 | 307 | **29.1%** | `late` | [report 2](https://example.com/reports/41/2) |
+| West 3 | Team *Inventory* | 450 | 314 | **2.0%** | `blocked` | [report 3](https://example.com/reports/41/3) |
+
+[plan-34]: https://example.com/plans/34 "Plan 34"
+
+## Section 35 Support
+
+This section covers **support** in *week 35*, with `metric_35` as the main number. It follows [Section 34](#section-34-billing) and leads to [Section 36](#section-36-inventory). The background is in the [handbook](https://example.com/handbook/35) and in [the plan][plan-35].
+
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor
+incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis
+nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+
+| Region | Owner | Q1 | Q2 | Change | Status | Source |
+|:-------|:-----:|---:|---:|-------:|--------|--------|
+| South 1 | Team *Inventory* | 206 | 382 | **18.4%** | `done` | [report 1](https://example.com/reports/35/1) |
+| East 2 | Team *Security* | 217 | 389 | **21.3%** | `late` | [report 2](https://example.com/reports/35/2) |
+| West 3 | Team *Hiring* | 228 | 396 | **24.2%** | `blocked` | [report 3](https://example.com/reports/35/3) |
+| North 4 | Team *Research* | 239 | 403 | **27.1%** | `done` | [report 4](https://example.com/reports/35/4) |
+
+### Actions 35
+
+- Review the **open items** with the team
+    - Close what is done
+    - Move the rest to [Section 37](#section-37-security)
+        - Tell the owner by *Friday*
+- Update `config/35.yaml`
+- Read the [notes](https://example.com/notes/35)
+
+1. Plan
+2. Build
+    1. Test it
+    2. Measure it
+3. Ship
+
+```json
+{
+  "id": 35,
+  "region": "north",
+  "tags": ["priority", "export"],
+  "active": true
+}
+```
+
+[plan-35]: https://example.com/plans/35 "Plan 35"
+
+## Section 36 Inventory
+
+This section covers **inventory** in *week 36*, with `metric_36` as the main number. It follows [Section 35](#section-35-support) and leads to [Section 37](#section-37-security). The background is in the [handbook](https://example.com/handbook/36) and in [the plan][plan-36].
+
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor
+incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis
+nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+
+| Region | Owner | Q1 | Q2 | Change | Status | Source |
+|:-------|:-----:|---:|---:|-------:|--------|--------|
+| South 1 | Team *Security* | 243 | 435 | **19.7%** | `late` | [report 1](https://example.com/reports/36/1) |
+| East 2 | Team *Hiring* | 254 | 442 | **22.6%** | `blocked` | [report 2](https://example.com/reports/36/2) |
+| West 3 | Team *Research* | 265 | 449 | **25.5%** | `done` | [report 3](https://example.com/reports/36/3) |
+| North 4 | Team *Planning* | 276 | 456 | **28.4%** | `late` | [report 4](https://example.com/reports/36/4) |
+| South 5 | Team *Shipping* | 287 | 463 | **1.3%** | `blocked` | [report 5](https://example.com/reports/36/5) |
+
+### Actions 36
+
+- Review the **open items** with the team
+    - Close what is done
+    - Move the rest to [Section 38](#section-38-hiring)
+        - Tell the owner by *Friday*
+- Update `config/36.yaml`
+- Read the [notes](https://example.com/notes/36)
+
+1. Plan
+2. Build
+    1. Test it
+    2. Measure it
+3. Ship
+
+```go
+// Total adds up the orders of one region.
+func Total36(orders []Order) (sum int) {
+    for _, o := range orders {
+        if o.Region == "north" && o.Amount > 36 {
+            sum += o.Amount
+        }
+    }
+    return sum
+}
+```
+
+### Budget 36
+
+| Region | Owner | Q1 | Q2 | Change | Status | Source |
+|:-------|:-----:|---:|---:|-------:|--------|--------|
+| South 1 | Team *Inventory* | 102 | 406 | **28.8%** | `blocked` | [report 1](https://example.com/reports/43/1) |
+| East 2 | Team *Security* | 113 | 413 | **1.7%** | `done` | [report 2](https://example.com/reports/43/2) |
+| West 3 | Team *Hiring* | 124 | 420 | **4.6%** | `late` | [report 3](https://example.com/reports/43/3) |
+
+> **Decision 36:** keep it simple, and write it down.
+>
+> > The longer version is in [Section 34](#section-34-billing).
+
+[plan-36]: https://example.com/plans/36 "Plan 36"
+
+## Section 37 Security
+
+This section covers **security** in *week 37*, with `metric_37` as the main number. It follows [Section 36](#section-36-inventory) and leads to [Section 38](#section-38-hiring). The background is in the [handbook](https://example.com/handbook/37) and in [the plan][plan-37].
+
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor
+incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis
+nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+
+| Region | Owner | Q1 | Q2 | Change | Status | Source |
+|:-------|:-----:|---:|---:|-------:|--------|--------|
+| South 1 | Team *Hiring* | 280 | 488 | **21.0%** | `blocked` | [report 1](https://example.com/reports/37/1) |
+| East 2 | Team *Research* | 291 | 495 | **23.9%** | `done` | [report 2](https://example.com/reports/37/2) |
+| West 3 | Team *Planning* | 302 | 502 | **26.8%** | `late` | [report 3](https://example.com/reports/37/3) |
+| North 4 | Team *Shipping* | 313 | 509 | **29.7%** | `blocked` | [report 4](https://example.com/reports/37/4) |
+| South 5 | Team *Billing* | 324 | 516 | **2.6%** | `done` | [report 5](https://example.com/reports/37/5) |
+| East 6 | Team *Support* | 335 | 123 | **5.5%** | `late` | [report 6](https://example.com/reports/37/6) |
+
+### Actions 37
+
+- Review the **open items** with the team
+    - Close what is done
+    - Move the rest to [Section 39](#section-39-research)
+        - Tell the owner by *Friday*
+- Update `config/37.yaml`
+- Read the [notes](https://example.com/notes/37)
+
+1. Plan
+2. Build
+    1. Test it
+    2. Measure it
+3. Ship
+
+```python
+def total_37(orders, limit=37):
+    """Add up the orders above the limit."""
+    return sum(o.amount for o in orders if o.amount > limit)
+```
+
+[plan-37]: https://example.com/plans/37 "Plan 37"
+
+## Section 38 Hiring
+
+This section covers **hiring** in *week 38*, with `metric_38` as the main number. It follows [Section 37](#section-37-security) and leads to [Section 39](#section-39-research). The background is in the [handbook](https://example.com/handbook/38) and in [the plan][plan-38].
+
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor
+incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis
+nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+
+| Region | Owner | Q1 | Q2 | Change | Status | Source |
+|:-------|:-----:|---:|---:|-------:|--------|--------|
+| South 1 | Team *Research* | 317 | 141 | **22.3%** | `done` | [report 1](https://example.com/reports/38/1) |
+| East 2 | Team *Planning* | 328 | 148 | **25.2%** | `late` | [report 2](https://example.com/reports/38/2) |
+| West 3 | Team *Shipping* | 339 | 155 | **28.1%** | `blocked` | [report 3](https://example.com/reports/38/3) |
+| North 4 | Team *Billing* | 350 | 162 | **1.0%** | `done` | [report 4](https://example.com/reports/38/4) |
+| South 5 | Team *Support* | 361 | 169 | **3.9%** | `late` | [report 5](https://example.com/reports/38/5) |
+| East 6 | Team *Inventory* | 372 | 176 | **6.8%** | `blocked` | [report 6](https://example.com/reports/38/6) |
+| West 7 | Team *Security* | 383 | 183 | **9.7%** | `done` | [report 7](https://example.com/reports/38/7) |
+
+### Actions 38
+
+- Review the **open items** with the team
+    - Close what is done
+    - Move the rest to [Section 40](#section-40-planning)
+        - Tell the owner by *Friday*
+- Update `config/38.yaml`
+- Read the [notes](https://example.com/notes/38)
+
+1. Plan
+2. Build
+    1. Test it
+    2. Measure it
+3. Ship
+
+```sql
+SELECT region, COUNT(*) AS orders, SUM(amount) AS total
+FROM orders
+WHERE quarter = 3 AND amount > 38
+GROUP BY region
+ORDER BY total DESC;
+```
+
+### Budget 38
+
+| Region | Owner | Q1 | Q2 | Change | Status | Source |
+|:-------|:-----:|---:|---:|-------:|--------|--------|
+| South 1 | Team *Hiring* | 176 | 512 | **1.4%** | `late` | [report 1](https://example.com/reports/45/1) |
+| East 2 | Team *Research* | 187 | 519 | **4.3%** | `blocked` | [report 2](https://example.com/reports/45/2) |
+| West 3 | Team *Planning* | 198 | 126 | **7.2%** | `done` | [report 3](https://example.com/reports/45/3) |
+
+[plan-38]: https://example.com/plans/38 "Plan 38"
+
+## Section 39 Research
+
+This section covers **research** in *week 39*, with `metric_39` as the main number. It follows [Section 38](#section-38-hiring) and leads to [Section 40](#section-40-planning). The background is in the [handbook](https://example.com/handbook/39) and in [the plan][plan-39].
+
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor
+incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis
+nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+
+| Region | Owner | Q1 | Q2 | Change | Status | Source |
+|:-------|:-----:|---:|---:|-------:|--------|--------|
+| South 1 | Team *Planning* | 354 | 194 | **23.6%** | `late` | [report 1](https://example.com/reports/39/1) |
+| East 2 | Team *Shipping* | 365 | 201 | **26.5%** | `blocked` | [report 2](https://example.com/reports/39/2) |
+| West 3 | Team *Billing* | 376 | 208 | **29.4%** | `done` | [report 3](https://example.com/reports/39/3) |
+| North 4 | Team *Support* | 387 | 215 | **2.3%** | `late` | [report 4](https://example.com/reports/39/4) |
+| South 5 | Team *Inventory* | 398 | 222 | **5.2%** | `blocked` | [report 5](https://example.com/reports/39/5) |
+| East 6 | Team *Security* | 409 | 229 | **8.1%** | `done` | [report 6](https://example.com/reports/39/6) |
+| West 7 | Team *Hiring* | 420 | 236 | **11.0%** | `late` | [report 7](https://example.com/reports/39/7) |
+| North 8 | Team *Research* | 431 | 243 | **13.9%** | `blocked` | [report 8](https://example.com/reports/39/8) |
+
+### Actions 39
+
+- Review the **open items** with the team
+    - Close what is done
+    - Move the rest to [Section 1](#section-1-shipping)
+        - Tell the owner by *Friday*
+- Update `config/39.yaml`
+- Read the [notes](https://example.com/notes/39)
+
+1. Plan
+2. Build
+    1. Test it
+    2. Measure it
+3. Ship
+
+```json
+{
+  "id": 39,
+  "region": "north",
+  "tags": ["priority", "export"],
+  "active": true
+}
+```
+
+> **Decision 39:** keep it simple, and write it down.
+>
+> > The longer version is in [Section 37](#section-37-security).
+
+[plan-39]: https://example.com/plans/39 "Plan 39"
+
+## Section 40 Planning
+
+This section covers **planning** in *week 40*, with `metric_40` as the main number. It follows [Section 39](#section-39-research) and leads to [Section 1](#section-1-shipping). The background is in the [handbook](https://example.com/handbook/40) and in [the plan][plan-40].
+
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor
+incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis
+nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+
+| Region | Owner | Q1 | Q2 | Change | Status | Source |
+|:-------|:-----:|---:|---:|-------:|--------|--------|
+| South 1 | Team *Shipping* | 391 | 247 | **24.9%** | `blocked` | [report 1](https://example.com/reports/40/1) |
+| East 2 | Team *Billing* | 402 | 254 | **27.8%** | `done` | [report 2](https://example.com/reports/40/2) |
+| West 3 | Team *Support* | 413 | 261 | **0.7%** | `late` | [report 3](https://example.com/reports/40/3) |
+| North 4 | Team *Inventory* | 424 | 268 | **3.6%** | `blocked` | [report 4](https://example.com/reports/40/4) |
+
+### Actions 40
+
+- Review the **open items** with the team
+    - Close what is done
+    - Move the rest to [Section 2](#section-2-billing)
+        - Tell the owner by *Friday*
+- Update `config/40.yaml`
+- Read the [notes](https://example.com/notes/40)
+
+1. Plan
+2. Build
+    1. Test it
+    2. Measure it
+3. Ship
+
+```go
+// Total adds up the orders of one region.
+func Total40(orders []Order) (sum int) {
+    for _, o := range orders {
+        if o.Region == "north" && o.Amount > 40 {
+            sum += o.Amount
+        }
+    }
+    return sum
+}
+```
+
+### Budget 40
+
+| Region | Owner | Q1 | Q2 | Change | Status | Source |
+|:-------|:-----:|---:|---:|-------:|--------|--------|
+| South 1 | Team *Planning* | 250 | 218 | **4.0%** | `done` | [report 1](https://example.com/reports/47/1) |
+| East 2 | Team *Shipping* | 261 | 225 | **6.9%** | `late` | [report 2](https://example.com/reports/47/2) |
+| West 3 | Team *Billing* | 272 | 232 | **9.8%** | `blocked` | [report 3](https://example.com/reports/47/3) |
+
+[plan-40]: https://example.com/plans/40 "Plan 40"
+
+## Closing notes
+
+This is the last paragraph of the document.
+

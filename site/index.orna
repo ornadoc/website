@@ -18,8 +18,8 @@ Download
 ::: button big secondary href:/docs/getting-started.orna
 Get started
 :::
-::: button big secondary href:/examples.orna
-See examples
+::: button big secondary href:/templates/index.orna
+See templates
 :::
 :badge[Public beta]{warning} [Help us test it →](/beta.orna) · Free and open source · One program for Linux, macOS and Windows · Works with any AI assistant
 :::
@@ -54,7 +54,7 @@ Ask Claude, ChatGPT or Copilot for a report and get a finished, on-brand documen
 :::
 
 ::: center
-[See all examples →](/examples.orna)
+[See all templates →](/templates/index.orna)
 :::
 
 ## Looks like this
@@ -86,7 +86,7 @@ labels: Q1, Q2, Q3, Q4
 
 ## Start from a template
 
-14 slide decks and PDF reports in very different styles. Each is one short file: change the names and the colors, and it is yours.
+Slide decks and PDF reports in very different styles. Each is one short file: change the names and the colors, and it is yours.
 
 ::: grid 3
 ::: card
@@ -123,7 +123,7 @@ Preview
 
 ::: center
 ::: button href:/templates/index.orna
-Browse all 14 templates
+Browse all 20 templates
 :::
 :::
 
@@ -147,7 +147,7 @@ Themes, colors and layout come from Ornadoc, not from the model. Every report yo
 :::
 :::
 
-**Try it:** give your assistant one of the example files below and ask:
+**Try it:** download the source of a template, give it to your assistant and ask:
 
 ```
 Write the Q3 sales review as an Ornadoc file, like this example.
@@ -158,8 +158,8 @@ Then run `orna check` and fix any errors.
 ::: button href:/docs/ai.orna
 Read the AI guide
 :::
-::: button secondary href:/examples.orna
-Pick an example file
+::: button secondary href:/templates/index.orna
+Pick a template
 :::
 :::
 :::
@@ -220,30 +220,13 @@ Yes. Ornadoc builds `.md` files as they are. Add blocks only where you want them
 
 One program, no dependencies. It builds a document in a fraction of a second.
 
+Only want to read `.orna` files? [Get the Viewer app →](/viewer.orna) · [All downloads →](/download.orna)
+
 ::: tabs
 ::: tab title:"Download"
 One file, the latest version. Unpack it and put `orna` on your `PATH` ([step by step](/docs/getting-started.orna#install)).
 
-::: grid 3
-::: card title:":fa[brands windows] Windows"
-::: button href:https://github.com/ornadoc/ornadoc/releases/latest/download/orna_windows_amd64.zip
-Download for Windows
-:::
-Intel/AMD (x64). [ARM version](https://github.com/ornadoc/ornadoc/releases/latest/download/orna_windows_arm64.zip)
-:::
-::: card title:":fa[brands apple] macOS"
-::: button href:https://github.com/ornadoc/ornadoc/releases/latest/download/orna_darwin_arm64.tar.gz
-Download for Mac
-:::
-Apple Silicon (M1 and later). [Intel Mac version](https://github.com/ornadoc/ornadoc/releases/latest/download/orna_darwin_amd64.tar.gz)
-:::
-::: card title:":fa[brands linux] Linux"
-::: button href:https://github.com/ornadoc/ornadoc/releases/latest/download/orna_linux_amd64.tar.gz
-Download for Linux
-:::
-Intel/AMD (x64). [ARM version](https://github.com/ornadoc/ornadoc/releases/latest/download/orna_linux_arm64.tar.gz)
-:::
-:::
+::: include file:/_orna-downloads.orna
 
 [All versions and checksums](https://github.com/ornadoc/ornadoc/releases) · macOS blocks it the first time? [Here is the fix](/docs/faq.orna#macos-blocked).
 :::

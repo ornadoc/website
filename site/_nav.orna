@@ -3,10 +3,9 @@
 ::: nav
 - [![Ornadoc](/logo-white.svg)](/)
 - [Docs](/docs/index.orna)
-- [Examples](/examples.orna)
 - [Templates](/templates/index.orna)
 - [Plugins](/plugins/index.orna)
-- [VS Code](/vscode.orna)
+- [Download](/download.orna)
 - [Beta :badge[test it]{warning}](/beta.orna)
 ::: theme-toggle
 :::

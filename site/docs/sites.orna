@@ -23,7 +23,7 @@ orna preview docs/          # live, with search
 2. **Partials** - files whose names start with `_` are not pages. Use them with `::: include file:/_nav.orna`, for example for a [`nav`](/docs/blocks.orna#nav) menu on every page.
 3. **Links** - write `[Guide](/docs/guide.orna)`. Ornadoc rewrites it to the right relative `.html` link, so the site works from any folder and even opened from disk.
 4. **Files** - images, CSV and everything else are copied as they are. Hidden files like `.env` are never published.
-5. **Lists of pages** - put [`::: pages`](/docs/blocks.orna#pages) on a folder's index page for a card per page, with pictures and a pager - a blog without a list to maintain.
+5. **Lists of pages** - put [`::: pages`](/docs/blocks.orna#pages) on a folder's index page for a card per page, with pictures and a pager - a blog without a list to maintain. See the [sample blog](/showcase/blog/index.orna).
 6. **Search** - put `::: search` on any page. Ornadoc indexes the text of every page at build time; no server needed.
 7. **Errors** - if any page has an error, nothing is written, and you get the list of all of them.
 :::
@@ -75,7 +75,7 @@ site/
 ├─ _nav.orna             included at the top of every page
 ├─ _footer.orna
 ├─ index.orna            -> /
-├─ examples.orna         -> /examples/
+├─ download.orna         -> /download/
 ├─ vscode.orna           -> /vscode/
 └─ docs/
    ├─ index.orna         the documentation hub, /docs/
@@ -85,6 +85,14 @@ site/
    ├─ sales.csv        copied as is, read by data.orna
    └─ chart.svg        copied as is, shown by blocks.orna
 ```
+
+## A "page not found" page
+
+Most web hosts show `404.html` when an address does not exist. Create `404.orna` with `permalink: /404.html` in its front matter. Its links and styles start at the root of your domain, so they work whatever address was asked for. Write its links from the site root (`/docs/index.orna`).
+
+## Rebuilding
+
+`orna build` lists the files it wrote in `.orna-files` in the output folder. The next build removes the ones that no longer belong: deleted pages, renamed pages and drafts. Files you added there yourself stay.
 
 ## Next
 

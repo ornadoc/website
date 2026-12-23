@@ -24,6 +24,7 @@ test('pages fit a 390px wide phone', async () => {
   try {
     await tab.send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 2, mobile: true });
     for (const page of pages(dist).sort()) {
+      if (page === join(dist, '404.html')) continue; // 404.html links from the domain root, so it does not work on file://: see controls.test.mjs.
       await tab.goto('file://' + page);
       const r = await tab.eval(`(() => {
         const vw = document.documentElement.clientWidth;
@@ -35,7 +36,7 @@ test('pages fit a 390px wide phone', async () => {
         return { width: document.documentElement.scrollWidth, vw, culprits, smallest: sizes.length ? Math.min(...sizes) : null };
       })()`);
       const name = relative(dist, page);
-      if (/^examples\/(slides|pitch)[./]|^templates\/(?!report-|index)/.test(name)) continue; // a deck scales slides to the screen on purpose
+      if (/^examples\/(slides|pitch|animations)[./]|^templates\/(?!report-|index)/.test(name)) continue; // a deck scales slides to the screen on purpose
       if (r.width > r.vw) problems.push(`${name}: page is ${r.width}px wide (${r.culprits.join(', ')})`);
       if (r.smallest !== null && r.smallest < MIN_CHART_TEXT_PX) problems.push(`${name}: chart text is ${r.smallest.toFixed(1)}px`);
     }

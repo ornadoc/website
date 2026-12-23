@@ -14,7 +14,8 @@ seo:
 ```
 orna build   <doc.orna | doc.md | - | folder>  [-o out] [-base dir] [-root dir]
 orna check   [-root dir] <doc | folder>...
-orna preview <doc | folder> [-addr 127.0.0.1:4321] [-root dir]
+orna preview <doc | folder> [-addr 127.0.0.1:4321-4340] [-interval 250ms] [-root dir]
+orna new     <file> [-type doc | slides | report]
 orna config  [-o .ornarc]
 orna plugin  list | add <folder | git-url> | update <name | folder | git-url> | remove <name>
 orna version
@@ -61,15 +62,30 @@ FAIL site/docs/api.orna: line 14: unknown property "colr"
 
 It exits with status 1 if anything fails, so you can run it in CI or a git hook. It finds unknown blocks and options, misspelled properties, unsafe values, broken chart data, invalid OpenAPI, missing files and include loops. It does not check Mermaid diagram syntax; Mermaid shows those errors in the page.
 
+## orna new
+
+Starts a document from a template, with front matter and sample content to edit. The title comes from the file name, and `.orna` is added when the name has no extension. It never overwrites a file.
+
+```bash
+orna new notes                     # notes.orna: a document with a table of contents
+orna new talk -type slides         # a slide deck
+orna new q3-review -type report    # a report with PDF header and footer, cards and a chart
+```
+
 ## orna preview
 
 Serves a live preview and reloads the browser when a file in the document's folder changes - the document, an included file, an image or a CSV file.
 
 ```bash
-orna preview doc.orna               # http://127.0.0.1:4321
+orna preview doc.orna               # http://127.0.0.1:4321, or the next free port
 orna preview site/                # a whole site, with search
 orna preview doc.orna -addr 127.0.0.1:8080
+orna preview doc.orna -interval 50ms   # show edits sooner
 ```
+
+Each preview takes the first free port from 4321 to 4340, so you can preview several documents at once; the terminal prints the address. `-addr` with one port uses exactly that port, and `-addr 127.0.0.1:8080-8089` gives another range. To change the range everywhere, set `ORNA_PREVIEW_PORTS`, e.g. `export ORNA_PREVIEW_PORTS=9000-9019` in your shell profile.
+
+The open page checks for changes every 250 ms. `-interval` changes that: a shorter time such as `50ms` shows edits sooner, a longer one such as `1s` does less work in very large folders. A page is only rendered again when a file has changed.
 
 If the document has an error, the page shows it, and reloads once you fix it. The preview only accepts requests made to your own machine and never serves hidden files such as `.env`.
 
@@ -96,6 +112,7 @@ Plugins are copied into `~/.config/orna/plugins` on Linux, `~/Library/Applicatio
 | `2` | Wrong usage |
 | `ORNA_PLUGINS` | The folder [plugins](/plugins/index.orna) are installed in and loaded from. Default: `orna/plugins` in your user config folder |
 | `ORNA_CONFIG` | Path to a [shared settings file](/docs/page-settings.orna#shared-settings-ornarc) for every command. Without it, Ornadoc uses the nearest `.ornarc` above each document |
+| `ORNA_PREVIEW_PORTS` | Port range `orna preview` takes the first free port from. Default: `4321-4340` |
 | `ORNA_CHROME` | Path to the browser for PDF export. Without it, Ornadoc looks for Google Chrome, Chromium and Microsoft Edge on `PATH` and in their usual install folders on macOS and Windows. Only PDF export needs a browser: see [CI and Docker](/docs/faq.orna#ci) |
 
 :::

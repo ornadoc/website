@@ -366,24 +366,24 @@ Words after `button`, in any order: `small`, `medium` (default) or `big`, and `n
 
 ::: grid 2
 ````markdown
-::: button small href:/examples.orna
+::: button small href:/templates/index.orna
 Small
 :::
-::: button href:/examples.orna
+::: button href:/templates/index.orna
 Medium
 :::
-::: button big new-tab href:/examples.orna
+::: button big new-tab href:/templates/index.orna
 Big, new tab
 :::
 ````
 ::: card
-::: button small href:/examples.orna
+::: button small href:/templates/index.orna
 Small
 :::
-::: button href:/examples.orna
+::: button href:/templates/index.orna
 Medium
 :::
-::: button big new-tab href:/examples.orna
+::: button big new-tab href:/templates/index.orna
 Big, new tab
 :::
 :::

@@ -53,7 +53,7 @@ draft: true
 ---
 ````
 
-- **`orna build`** renders the page, so a broken draft still fails the build, but does not write it: it gets no HTML file, is left out of the search index and of [`::: pages`](#card-in-a-list-of-pages) cards. The build reports how many drafts it left out.
+- **`orna build`** renders the page, so a broken draft still fails the build, but does not write it: it gets no HTML file, is left out of the search index and of [`::: pages`](#card-in-a-list-of-pages) cards. The build reports how many drafts it left out, and removes the file an earlier build wrote for the page.
 - **`orna preview`** and single-file builds show the page as usual, with a **Draft** badge in the top-right corner.
 
 Links from published pages to a draft are broken in the built site until you publish it: remove the line (or set `draft: false`) when it is ready. `draft` takes only `true` or `false`.
@@ -205,7 +205,7 @@ theme:
 | `background-repeat` | `no-repeat` (default), `repeat` | `repeat` tiles a small pattern image |
 | `background-attachment` | `fixed` (default), `scroll` | `fixed` keeps the image still while the page scrolls |
 | `color` | `"#1f2933"` | Text color |
-| `accent` | `"#6d28d9"` | Links, buttons, badges, chart highlights |
+| `accent` | `"#6d28d9"` | Links, buttons, badges. Charts have their own `colors:` |
 | `--name` | `--brand: "#db2777"` | Your own CSS variable, used as `var(--brand)` in any [property](/docs/properties.orna) |
 
 Themes are sets of variables you can also use in properties: `var(--page-bg)`, `var(--text)`, `var(--muted)`, `var(--accent)`, `var(--surface)`, `var(--surface-2)`, `var(--border)` and `var(--code-bg)`. Using them, a block looks right in both light and dark themes:
@@ -215,6 +215,8 @@ Themes are sets of variables you can also use in properties: `var(--page-bg)`, `
 Readable in every theme.
 :::
 ````
+
+These colors apply to the theme's own mode. With `name: auto` or a [theme-toggle](/docs/blocks.orna#theme-toggle), the other mode keeps its own colors: change those in [`custom.css`](#dark-mode).
 
 Values can be quoted or not: `accent: #db2777` and `accent: "#db2777"` are the same.
 
@@ -232,7 +234,7 @@ pdf:
 
 | Key under `pdf:` | Example | What it does |
 |-----|---------|--------------|
-| `size` | `A3`-`A6` `B4` `B5` `letter` `legal` `ledger` `"A4 landscape"` `"210mm 297mm"` `"8.5in 11in"` | Paper size (default A4). Add `landscape` or `portrait` to a named size |
+| `size` | `A3`-`A6` `B4` `B5` `letter` `legal` `ledger` `"A4 landscape"` `"210mm 297mm"` `"8.5in 11in"` | Paper size (default A4). Add `landscape` or `portrait` to a named size. In a [slide deck](/docs/reports.orna#slides) it is the slide size (default 1280x720px) |
 | `margin` | `16mm` `"18mm 20mm"` | Page margins (default 16mm 18mm) |
 | `header`, `header-left`, `header-right` | `{title}` | Text at the top of every page |
 | `footer`, `footer-left`, `footer-right` | `Page {page} of {pages}` | Text at the bottom of every page |

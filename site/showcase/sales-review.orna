@@ -1,5 +1,5 @@
 ---
-title: Monthly sales review - Ornadoc examples
+title: Monthly sales review - Ornadoc templates
 seo:
   description: A monthly sales review built from CRM CSV exports with Ornadoc - charts and tables read the files, rebuilt every month.
   url: https://ornadoc.com/showcase/sales-review/
@@ -8,7 +8,7 @@ seo:
 
 ::: container
 
-[← All examples](/examples.orna)
+[← All templates](/templates/index.orna)
 
 # :fa[chart-column] Monthly sales review
 
@@ -39,7 +39,7 @@ Source as a file
 
 ## Source
 
-This is the whole file, `sales-review.orna`. Build it with:
+This is the whole file, `sales-review.orna`. Save `deals.csv` and `revenue.csv` in the same folder, then build it with:
 
 ```
 orna build sales-review.orna -o sales-review.pdf

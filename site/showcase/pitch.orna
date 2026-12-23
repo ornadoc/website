@@ -1,5 +1,5 @@
 ---
-title: Pitch deck - Ornadoc examples
+title: Pitch deck - Ornadoc templates
 seo:
   description: A 7-slide investor pitch deck written in Markdown with Ornadoc - present in the browser, export to PDF or PowerPoint. Full source included.
   url: https://ornadoc.com/showcase/pitch/
@@ -8,7 +8,7 @@ seo:
 
 ::: container
 
-[← All examples](/examples.orna)
+[← All templates](/templates/index.orna)
 
 # :fa[rocket] Pitch deck
 
@@ -34,6 +34,8 @@ Source as a file
 - Exports to PDF and to an editable PowerPoint file
 
 ## Source
+
+The diagram needs the [Mermaid plugin](/plugins/mermaid.orna); without it, you see the diagram's text instead.
 
 This is the whole file, `pitch.orna`. Build it with:
 

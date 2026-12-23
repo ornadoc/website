@@ -17,7 +17,7 @@ if [[ -z "$orna" ]]; then
   (cd "$src" && go build -o "$orna" ./cmd/orna)
 fi
 
-# The Examples pages show orna's own examples: pages, their files, PDFs and sources.
+# The Templates and showcase pages show orna's own examples: pages, their files, PDFs and sources.
 examples=(demo slides animations proposal product-page sales-review pitch)
 rm -rf site/examples
 if [[ -d "$src/examples" ]]; then
@@ -25,6 +25,7 @@ if [[ -d "$src/examples" ]]; then
   for f in _disclaimer.orna regions.csv chart.svg deals.csv revenue.csv slides.pptx pitch.pptx animations.pptx; do
     cp "$src/examples/$f" site/examples/
   done
+  cp "$src/examples/_disclaimer.orna" site/examples/disclaimer.orna.txt # files starting with _ are not published
   for e in "${examples[@]}"; do
     cp "$src/examples/$e.orna" "$src/examples/$e.pdf" site/examples/
     cp "$src/examples/$e.orna" "site/examples/$e.orna.txt"
@@ -32,7 +33,7 @@ if [[ -d "$src/examples" ]]; then
     { echo '`````markdown'; cat "$src/examples/$e.orna"; echo '`````'; } > "site/examples/_src-$e.orna"
   done
 else
-  echo "warning: no examples at $src/examples, the Examples pages will be broken" >&2
+  echo "warning: no examples at $src/examples, the Templates and showcase pages will be broken" >&2
 fi
 
 # The Templates page offers each template's PDF and its source as a download.

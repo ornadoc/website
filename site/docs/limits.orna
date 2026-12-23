@@ -17,7 +17,7 @@ Ornadoc is built so that a document cannot attack the person who reads it, or th
 
 ::: grid 2
 ::: card title:"No scripts from documents"
-Raw HTML in a document is shown as text, not run. Links and images cannot use `javascript:`, `data:` or other schemes. Only Ornadoc's own blocks add scripts.
+Raw HTML in a document is shown as text, not run. Links can only use `http`, `https`, `mailto` and `tel`, never `javascript:` or other schemes. Images embedded in Markdown as `data:image/...` are shown. Only Ornadoc's own blocks add scripts.
 :::
 ::: card title:"No CSS tricks"
 Property values are checked: no `;`, braces, `url(...)` or `expression(...)`, so a value cannot add styles, load tracking images or break the page. Custom variable names in the front matter may only use letters, digits, `-` and `_`.
@@ -29,7 +29,7 @@ Property values are checked: no `;`, braces, `url(...)` or `expression(...)`, so
 Excel files are size-checked before unzipping, YAML aliases are limited, and a table may have at most a million cells. Includes stop at 16 levels and 1,000 per page, and loops are reported.
 :::
 ::: card title:"Offline by default"
-Diagrams and math are drawn by libraries inside Ornadoc. Pages do not load anything from the internet unless the document links to it.
+Math is drawn by a library inside Ornadoc, and diagrams by one inside the mermaid plugin. Pages do not load anything from the internet unless the document links to it.
 :::
 ::: card title:"Local preview"
 `orna preview` only answers requests made to your own machine, checks the `Host` header against DNS rebinding, and never serves hidden files or files a symlink points to outside the folder.

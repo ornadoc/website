@@ -1,0 +1,114 @@
+---
+title: Download Ornadoc - Viewer app, orna, VS Code extension and plugins
+seo:
+  description: Every Ornadoc download in one place - the Viewer app to read .orna files, the orna program to create them, the VS Code extension and the official plugins.
+  url: https://ornadoc.com/download/
+---
+::: include file:/_nav.orna
+
+::: container
+
+# Download Ornadoc
+
+Everything here is free and open source. Pick what you want to do:
+
+| You want to | Get |
+|-------------|-----|
+| Read an `.orna` file someone sent you | [The Viewer app](#read) |
+| Turn text into web pages, PDFs and slides | [The `orna` program](#create) |
+| Write with a live preview beside your text | [The VS Code extension](#write) |
+| Add diagrams, icons or website extras | [A plugin](#plugins) |
+
+::: section id:read
+## Read: the Viewer app
+
+Double-click an `.orna` file and it opens in a window, as its author designed it. `orna` is built in, so there is nothing else to install.
+
+::: include file:/_viewer-downloads.orna
+
+Windows and macOS show a warning the first time. [Here is how to allow the app →](/viewer.orna#the-first-time-you-open-it)
+:::
+
+::: section id:create
+## Create: the `orna` program
+
+One program for the terminal, with no dependencies. It turns a text file into a web page, a PDF, a PowerPoint deck or a whole website.
+
+::: include file:/_orna-downloads.orna
+
+Unpack the file and put `orna` on your `PATH`: [step by step →](/docs/getting-started.orna#install) · [All versions and checksums](https://github.com/ornadoc/ornadoc/releases)
+:::
+
+::: section id:write
+## Write: the VS Code extension
+
+A live preview beside your text, mistakes underlined as you type, and suggestions for every block. It needs the `orna` program above. Search for **Ornadoc** in the Extensions view, or run:
+
+```bash
+code --install-extension ornadoc.ornadoc
+```
+
+[See what it does →](/vscode.orna)
+:::
+
+::: section id:plugins
+## Extend: official plugins
+
+Plugins add what not everyone needs. In the Viewer, install the two for documents with one click in **File > Plugins**. With `orna`, run the command on the card.
+
+### For documents
+
+::: grid 2
+::: card title:":fa[diagram-project] Mermaid diagrams"
+Flowcharts, timelines and mind maps, drawn from a few lines of text. Works offline and in PDFs.
+
+```bash
+orna plugin add https://github.com/ornadoc/plugin-mermaid
+```
+
+[How to use it →](/plugins/mermaid.orna)
+:::
+::: card title:":fa[brands font-awesome] Font Awesome icons"
+More than 2,000 free icons for your text, cards and tables. Works offline and in PDFs.
+
+```bash
+orna plugin add https://github.com/ornadoc/plugin-fontawesome
+```
+
+[How to use it →](/plugins/fontawesome.orna)
+:::
+:::
+
+### For websites
+
+::: grid 2
+::: card title:":fa[sitemap] Sitemap"
+Writes the `sitemap.xml` that helps search engines find your pages.
+
+```bash
+orna plugin add https://github.com/ornadoc/plugin-sitemap
+```
+
+[How to use it →](/plugins/sitemap.orna)
+:::
+::: card title:":fa[chart-line] Google Analytics"
+Counts visits on every page, with an optional cookie consent banner.
+
+```bash
+orna plugin add https://github.com/ornadoc/plugin-google-analytics
+```
+
+[How to use it →](/plugins/google-analytics.orna)
+:::
+:::
+
+These commands need `git`. [Update, remove or write a plugin →](/plugins/index.orna)
+:::
+
+## Not sure where to start?
+
+Pick a [template](/templates/index.orna): a report or slide deck that you only have to fill in. They also show what Ornadoc can make.
+
+:::
+
+::: include file:/_footer.orna

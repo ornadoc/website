@@ -11,12 +11,12 @@ seo:
 
 # Templates
 
-Ready-made slide decks, PDF reports and web pages, each one a single `.orna` file. Same Markdown, very different looks: colors, fonts and backgrounds all live in a few lines of front matter. Take the source, change the variables and the colors, and make it yours.
+Twenty slide decks, PDF reports and web pages to start from. Preview one, take its source and replace the text with yours. The colors, fonts and backgrounds are a few lines at the top of each file.
 
 **Jump to:** [🎞️ Presentations](#presentations) · [📄 Reports & PDFs](#reports-and-pdfs) · [🌐 Web pages](#web-pages) · [How to use one](#how-to-use-a-template)
 
 ::: box tip title:"Make it yours in a minute"
-Templates keep names, dates and other values you change in `vars:` at the top, and its look in `theme:`. Change `accent`, `background` or `font-family`, and swap `logo.svg` for your own logo.
+Most templates keep the names, dates and other values you change in `vars:` at the top, and their look in `theme:`. Change `accent`, `background` or `font-family`, and swap `logo.svg` for your own logo.
 :::
 
 ## Presentations

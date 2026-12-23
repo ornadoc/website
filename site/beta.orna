@@ -21,7 +21,7 @@ Report a bug
 ::: button big secondary href:https://github.com/ornadoc/ornadoc/security/advisories/new
 Report a security issue
 :::
-Takes five minutes · A GitHub account is all you need · Every report is read
+A GitHub account is all you need · Every report is read
 :::
 
 ## How to help
@@ -84,6 +84,7 @@ Build a site with the [sitemap plugin](/plugins/sitemap.orna), add icons with th
 | The sitemap plugin | [sitemap](https://github.com/ornadoc/plugin-sitemap/issues/new) |
 | The mermaid plugin | [mermaid](https://github.com/ornadoc/plugin-mermaid/issues/new) |
 | The Font Awesome plugin | [fontawesome](https://github.com/ornadoc/plugin-fontawesome/issues/new) |
+| The Google Analytics plugin | [google-analytics](https://github.com/ornadoc/plugin-google-analytics/issues/new) |
 | This website or the docs | [website](https://github.com/ornadoc/website/issues/new) |
 
 Not sure? Use **ornadoc**. We'll move it.

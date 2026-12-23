@@ -1,7 +1,7 @@
 ---
 title: Ornadoc - Markdown that turns into designed documents
 seo:
-  description: Ornadoc turns Markdown into designed reports, websites, PDFs and PowerPoint slides - written by you or your AI assistant.
+  description: Write Markdown, get a designed report, website, PDF or PowerPoint deck. Free, open source, and easy for AI assistants to write.
   url: https://ornadoc.com/
 ---
 ::: include file:/_nav.orna
@@ -10,7 +10,7 @@ seo:
 ::: container
 # Write in Markdown. Ship a designed document.
 
-Ornadoc adds layout, charts, live tables, diagrams and slides to the Markdown you already know. One text file becomes a website, a web page, a print-ready PDF or a PowerPoint deck. Written by you, or by your AI assistant.
+Ornadoc adds layout, charts, live tables and slides to the Markdown you already know. One text file becomes a web page, a print-ready PDF or a PowerPoint deck. A folder of them becomes a website.
 
 ::: button big href:#download
 Download
@@ -21,43 +21,14 @@ Get started
 ::: button big secondary href:/templates/index.orna
 See templates
 :::
-:badge[Public beta]{warning} [Help us test it →](/beta.orna) · Free and open source · One program for Linux, macOS and Windows · Works with any AI assistant
+:badge[Public beta]{warning} [Help us test it →](/beta.orna) · Free and open source · Linux, macOS and Windows · No account
 :::
 :::
 
 ::: container
-## What will you make?
+## A few lines in, a finished page out
 
-One `.orna` text file, four outputs. Pick yours:
-
-::: grid 2
-::: card title:":fa[print] Reports and PDFs"
-Proposals, monthly reviews, invoices, white papers. Covers, page numbers, charts from your CSV files, all print-ready.
-
-[See a sales review →](/showcase/sales-review.orna) · [A client proposal →](/showcase/proposal.orna)
-:::
-::: card title:":fa[film] Slide decks"
-Write slides like a document. Present them in the browser, export a PDF, or an editable PowerPoint that Google Slides and Keynote open.
-
-[See a pitch deck →](/showcase/pitch.orna)
-:::
-::: card title:":fa[globe] Websites and docs"
-A folder of pages becomes a site with a menu, search and dark mode. Docs, blogs, product pages - this website is one.
-
-[See a blog →](/showcase/blog/index.orna) · [A product page →](/showcase/product-page.orna)
-:::
-::: card title:":fa[robot] AI-written documents"
-Ask Claude, ChatGPT or Copilot for a report and get a finished, on-brand document instead of a wall of text.
-
-[How it works →](/docs/ai.orna)
-:::
-:::
-
-::: center
-[See all templates →](/templates/index.orna)
-:::
-
-## Looks like this
+This is everything you type. The colors, the spacing and the chart are Ornadoc's job.
 
 ::: grid 2
 ::: card id:you-write title:"You write"
@@ -84,9 +55,34 @@ labels: Q1, Q2, Q3, Q4
 :::
 :::
 
+## What will you make?
+
+::: grid 2
+::: card title:":fa[print] Reports and PDFs"
+Proposals, invoices, white papers. Set the paper size, cover, headers and page numbers in a few lines, then export the PDF.
+
+[See a client proposal →](/showcase/proposal.orna)
+:::
+::: card title:":fa[chart-column] Monthly numbers"
+KPI cards, charts and sortable tables that read your CSV files. Next month, replace the CSV and build again.
+
+[See a sales review →](/showcase/sales-review.orna)
+:::
+::: card title:":fa[film] Slide decks"
+Write slides like a document and present them in the browser. Export a PDF that keeps the design, or a PowerPoint file with text and tables you can edit.
+
+[See a pitch deck →](/showcase/pitch.orna)
+:::
+::: card title:":fa[globe] Websites and docs"
+A folder of pages becomes a site with a menu, search and dark mode. This website is one.
+
+[See a blog →](/showcase/blog/index.orna) · [A product page →](/showcase/product-page.orna)
+:::
+:::
+
 ## Start from a template
 
-Slide decks and PDF reports in very different styles. Each is one short file: change the names and the colors, and it is yours.
+Each template is one short file. Change the names, the numbers and the colors, and it is yours.
 
 ::: grid 3
 ::: card
@@ -131,29 +127,29 @@ Browse all 20 templates
 
 ::: section id:ai
 ::: container
-## :fa[robot] Let your AI write the report - and make it look designed
+## :fa[robot] Let your AI write the report, design included
 
-AI assistants already write Markdown well. Give them Ornadoc and the same answer comes back as a finished report or slide deck, with charts, tables and a cover page, instead of a wall of text you still have to format.
+AI assistants already write good Markdown. Show yours one Ornadoc file and it can answer with a finished report or slide deck, instead of a wall of text you still have to format.
 
-::: grid 3
-::: card title:":fa[pen-nib] Plain text in, design out"
-Ornadoc is a small set of `:::` blocks on top of Markdown. Claude, ChatGPT or Copilot pick it up from one example file.
-:::
-::: card title:":fa[circle-check] Mistakes caught, not shipped"
-`orna check` reports every wrong block, option or chart value with its line number. Coding agents read the errors and fix the file themselves.
-:::
-::: card title:":fa[bullseye] Consistent every time"
-Themes, colors and layout come from Ornadoc, not from the model. Every report your AI writes looks like it came from the same team.
-:::
-:::
-
-**Try it:** download the source of a template, give it to your assistant and ask:
+**Try it:** download the source of a template, give it to your assistant with your data and ask:
 
 ```
 Write the Q3 sales review as an Ornadoc file, like this example.
 Use the numbers in sales.csv for a bar chart and a sortable table.
 Then run `orna check` and fix any errors.
 ```
+
+::: grid 3
+::: card title:":fa[pen-nib] Little to learn"
+Ornadoc is a small set of `:::` blocks on top of Markdown. One example file or a short cheat sheet is enough for Claude, ChatGPT or Copilot.
+:::
+::: card title:":fa[circle-check] Mistakes are caught"
+`orna check` names each wrong block, option or chart value with its line number. Coding agents read the errors and fix the file themselves.
+:::
+::: card title:":fa[bullseye] Every report matches"
+Colors and layout come from your theme, not from the model. The tenth report looks like the first.
+:::
+:::
 
 ::: button href:/docs/ai.orna
 Read the AI guide
@@ -165,47 +161,50 @@ Pick a template
 :::
 
 ::: container
-## Everything Markdown does, plus the parts you always wanted
+## What you can put in a document
 
 ::: grid 3
-::: card title:":fa[cubes] Layout blocks"
-Boxes, cards, grids, tabs, steps, timelines and full-width sections with their own backgrounds - all with `:::`.
+::: card title:":fa[cubes] Layout"
+Boxes, cards, grids, tabs, steps, timelines and full-width sections. [All blocks →](/docs/blocks.orna)
 :::
-::: card title:":fa[chart-column] Charts from data"
-Bar, line, area, pie, donut and scatter charts from a few numbers or a CSV file. No JavaScript to write.
+::: card title:":fa[chart-column] Charts"
+Bar, line, area, pie, donut and scatter, from a few numbers or a CSV file. [See them →](/docs/data.orna#charts)
 :::
-::: card title:":fa[table] Live tables"
-Paste CSV or Excel cells, or point at an `.xlsx` file, and get a table readers can sort and search.
+::: card title:":fa[table] Tables"
+Paste CSV or Excel cells, or point at an `.xlsx` file, and readers can sort and search it. [How →](/docs/data.orna#tables-you-can-sort-and-search)
 :::
-::: card title:":fa[print] Print-ready PDFs"
-Covers, page numbers, headers, footers, tables of contents, page sizes and margins. Five built-in themes, or your own colors.
+::: card title:":fa[code] Math and API docs"
+Write formulas in LaTeX, or paste an OpenAPI spec and get readable docs. [Fenced blocks →](/docs/fences.orna)
 :::
-::: card title:":fa[film] Slides"
-Write a deck in the same syntax. Present it in the browser, or export an editable PowerPoint file that Google Slides and Keynote open too.
+::: card title:":fa[palette] Your brand"
+Five built-in themes, or your own colors and fonts, set once for a whole folder. [Themes →](/docs/reports.orna#themes)
 :::
-::: card title:":fa[puzzle-piece] Extensible"
-Add your own blocks and brand themes with a plugin: a folder with a `plugin.yaml` file, no Go and no rebuilding. Diagrams come as a plugin too.
+::: card title:":fa[puzzle-piece] Plugins"
+Mermaid diagrams, more than 2,000 icons, a sitemap, analytics. Or add blocks of your own. [Plugins →](/plugins/index.orna)
 :::
 :::
 
 ## How it works
 
 ::: steps
-1. **Write** a `.orna` file in any editor - or in VS Code with [the Ornadoc extension](/vscode.orna) for a live preview.
-2. **Check** it: `orna check report.orna` finds unknown blocks, typos in properties and unsafe values, with line numbers. Run it in CI too.
-3. **Build** it: `orna build report.orna`, and pick the output with `-o`.
+1. **Write** a `.orna` file in any editor. [The VS Code extension](/vscode.orna) shows a live preview beside your text.
+2. **Check** it with `orna check report.orna`. It finds typos and wrong values, and tells you the line.
+3. **Build** it with `orna build report.orna` for a web page, or add `-o report.pdf` for a PDF. Decks also export with `-o deck.pptx`.
 :::
 
 ## Questions
 
 ::: details title:"Do I need to know how to code?"
-No. If you can write an email, you can write Markdown, and Ornadoc is Markdown plus a few `:::` blocks. You run one command to build. Or let your AI assistant write the file for you.
+No. Markdown is plain text with `#` for headings and `**` for bold, and Ornadoc adds a few `:::` blocks. You type one command to build. Or let your AI assistant write the file for you.
 :::
 ::: details title:"Is it free?"
 Yes. Ornadoc is open source under the MIT license, for personal and commercial use. No account, no sign-up.
 :::
 ::: details title:"Do my documents leave my computer?"
-No. Ornadoc runs on your machine, with no account and no internet needed. The pages it builds load nothing from the internet unless your document links to it.
+No. Ornadoc runs on your machine and needs no internet. The pages it builds load nothing from the internet unless your document links to it.
+:::
+::: details title:"Do I have to install anything else?"
+Only for PDFs: Ornadoc prints them with Chrome, Chromium or Edge, and you probably have one already. Web pages, websites and PowerPoint files need nothing else.
 :::
 ::: details title:"I already have Markdown files. Do they work?"
 Yes. Ornadoc builds `.md` files as they are. Add blocks only where you want them.
@@ -218,7 +217,7 @@ Yes. Ornadoc builds `.md` files as they are. Add blocks only where you want them
 ::: container
 ## Download orna
 
-One program, no dependencies. It builds a document in a fraction of a second.
+One program for the terminal. It turns a short page into HTML in 23 milliseconds ([how we measured](/benchmarks.orna)).
 
 Only want to read `.orna` files? [Get the Viewer app →](/viewer.orna) · [All downloads →](/download.orna)
 

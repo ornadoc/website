@@ -11,6 +11,8 @@ seo:
 
 # Reports & slides
 
+A few lines at the top of the file set the theme, the paper size and whether it is a report or a slide deck. The text stays plain Markdown.
+
 ::: toc depth:2
 
 ## Themes

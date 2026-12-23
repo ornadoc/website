@@ -11,6 +11,8 @@ seo:
 
 # Data & charts
 
+Type a few numbers or point at a CSV file to get a chart. Tables read Excel files too, and readers can sort and search them.
+
 ::: toc depth:2
 
 ## Charts

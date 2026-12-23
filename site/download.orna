@@ -32,7 +32,7 @@ Windows and macOS show a warning the first time. [Here is how to allow the app â
 ::: section id:create
 ## Create: the `orna` program
 
-One program for the terminal, with no dependencies. It turns a text file into a web page, a PDF, a PowerPoint deck or a whole website.
+One program for the terminal. It turns a text file into a web page, a PDF or a PowerPoint deck, and a folder of them into a website. Only PDF export needs something more: Chrome, Chromium or Edge.
 
 ::: include file:/_orna-downloads.orna
 
@@ -107,7 +107,7 @@ These commands need `git`. [Update, remove or write a plugin â†’](/plugins/index
 
 ## Not sure where to start?
 
-Pick a [template](/templates/index.orna): a report or slide deck that you only have to fill in. They also show what Ornadoc can make.
+Look through the [templates](/templates/index.orna). If you like one, get the `orna` program above, download the template's source and put your own text in it.
 
 :::
 

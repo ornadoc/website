@@ -11,11 +11,7 @@ seo:
 
 # Documentation
 
-Everything Ornadoc can do, from your first document to writing your own blocks. New here? Start with [Get started](/docs/getting-started.orna).
-
-Stuck? See [FAQ & troubleshooting](/docs/faq.orna).
-
-Looking for finished documents to start from? See the [templates](/templates/index.orna).
+New here? [Get started](/docs/getting-started.orna) takes you from install to your first document. If you would rather change a finished one, pick a [template](/templates/index.orna). Something not working? See [FAQ & troubleshooting](/docs/faq.orna).
 
 ## Guides
 
@@ -36,7 +32,7 @@ Blocks, attributes, inline elements, variables and page settings in ten minutes.
 [Read →](/docs/syntax.orna)
 :::
 ::: card title:":fa[chart-column] Data & charts"
-Charts, sortable tables from CSV and Excel, diagrams, math and API docs.
+Charts, sortable tables from CSV and Excel, math and API docs.
 
 [Read →](/docs/data.orna)
 :::
@@ -79,6 +75,11 @@ Everything you write in the text, Markdown included, each with its source and re
 Badges, keys, highlights, styled words, icons, variables and math.
 
 [Open →](/docs/inline.orna)
+:::
+::: card title:":fa[wand-magic-sparkles] Animation"
+Bring blocks in with an effect, or draw a chart point by point.
+
+[Open →](/docs/animation.orna)
 :::
 ::: card title:":fa[palette] Properties"
 The CSS properties blocks accept, and the values allowed.

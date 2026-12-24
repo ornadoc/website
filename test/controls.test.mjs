@@ -127,12 +127,37 @@ test('the 404 page works at any depth', async () => {
       broken: (await Promise.all([...document.querySelectorAll('a[href^="/"]')].map(async (a) => (await fetch(a.href)).ok ? '' : a.href))).filter(Boolean),
     }))()`);
     assert.strictEqual(r.heading, 'Page not found');
-    assert.strictEqual(r.styled, 'sticky');
+    assert.strictEqual(r.styled, 'relative');
     assert.ok(r.icons > 0, 'icons not drawn');
     assert.deepStrictEqual(r.broken, []);
   } finally {
     await close();
     server.close();
     server.closeAllConnections();
+  }
+});
+
+test('the header is the same on every page and scrolls away', async () => {
+  const { tab, close } = await launch();
+  try {
+    for (const width of [1300, 950, 500]) {
+      await tab.send('Emulation.setDeviceMetricsOverride', { width, height: 800, deviceScaleFactor: 1, mobile: false });
+      const header = async (page) => {
+        await tab.goto('file://' + resolve(`dist/${page}index.html`));
+        return tab.eval(`(async () => {
+          const box = (q) => { const r = document.querySelector(q).getBoundingClientRect(); return [r.left, r.top, r.width, r.height].map(Math.round); };
+          const input = document.querySelector('.orna-search input');
+          const r = { bar: box('#topbar'), logo: box('#topbar img'), search: box('.orna-search input'), colors: [getComputedStyle(input).backgroundColor, getComputedStyle(input).color] };
+          window.scrollTo(0, 600);
+          await new Promise((ok) => setTimeout(ok, 100));
+          return { ...r, gone: box('#topbar')[1] < 0 };
+        })()`);
+      };
+      const home = await header('');
+      assert.ok(home.gone);
+      for (const page of ['docs/', 'download/', 'plugins/']) assert.deepStrictEqual(await header(page), home, `${page} at ${width}px`);
+    }
+  } finally {
+    await close();
   }
 });

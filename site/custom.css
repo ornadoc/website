@@ -5,16 +5,27 @@
 /* Full-width bands: they cancel the page padding (48px top, 32px sides). */
 #topbar, #hero, #difference, #outputs, #examples, #workflow, #ecosystem, #download, #footer { margin-left: -32px; margin-right: -32px; border-radius: 0; }
 
-/* Header (_nav.orna): a brand bar that stays on screen. */
-#topbar { position: sticky; top: 0; z-index: 20; margin-top: -48px; margin-bottom: 0; padding: 10px 32px;
+/* Header (_nav.orna): a brand bar with the search box in it. */
+#topbar { position: relative; z-index: 20; margin-top: -48px; margin-bottom: 0; padding: 10px 32px;
   background: var(--ink); color: var(--on-brand); box-shadow: 0 4px 16px rgba(15, 23, 42, .18); }
 #topbar .orna-nav { background: transparent; padding: 0; margin: 0; }
 :is(#topbar, #beta-hero) .orna-badge { background: var(--highlight); color: var(--ink); }
-html { scroll-padding-top: 80px; }
-/* The links wrap to several rows here: the bar scrolls away instead of covering the page. */
-@media (max-width: 900px) {
-  #topbar { position: static; }
-  html { scroll-padding-top: 16px; }
+html { scroll-padding-top: 16px; }
+/* The search box (the container after the bar) belongs to the header: see-through white on ink. */
+#topbar li:first-child a { background: none; padding-left: 0; }
+#topbar + .orna-container { position: relative; z-index: 21; }
+#topbar + .orna-container input { background: var(--on-brand-glass); border-color: rgba(255, 255, 255, .35); color: var(--on-brand); }
+#topbar + .orna-container input::placeholder { color: var(--on-brand); opacity: .9; }
+:not(#page-index) > #topbar + .orna-container { margin-bottom: 24px; }
+@media (max-width: 991px) {
+  /* Below the menu, on a full-width ink band: border-image paints past the container without causing a scrollbar. */
+  #topbar { box-shadow: none; }
+  :not(#page-index) > #topbar + .orna-container { display: flow-root; border-image: linear-gradient(var(--ink), var(--ink)) fill 0 / 0 / 0 100vw; }
+}
+@media (min-width: 992px) {
+  /* In the menu row, left of the theme button. */
+  #topbar + .orna-container { height: 0; }
+  #topbar + .orna-container .orna-search { width: 220px; margin: 0 56px 0 auto; top: -58px; }
 }
 /* Phones: the logo and the theme button on one row, the links on the next. */
 @media (max-width: 760px) {
@@ -74,11 +85,7 @@ a.orna-button:hover { filter: brightness(.9); transform: translateY(-2px); }
 /* Header and hero: the logo ink behind both, with line art and a wavy bottom edge.
    The hero reaches up under the menu: 300px is more than the menu and search box ever take. */
 #page-index { --terminal: #100e2e; }
-#page-index > #topbar { position: relative; background: linear-gradient(transparent, transparent); box-shadow: none; }
-#topbar + .orna-container { position: relative; z-index: 19; }
-#page-index #topbar li:first-child a { background: none; padding-left: 0; }
-#page-index > #topbar + .orna-container input { background: rgba(255, 255, 255, .16); border-color: rgba(255, 255, 255, .35); color: var(--on-brand); }
-#page-index > #topbar + .orna-container input::placeholder { color: var(--on-brand); opacity: .9; }
+#page-index > #topbar { background: linear-gradient(transparent, transparent); box-shadow: none; }
 #hero { position: relative; margin-top: -300px; margin-bottom: 0; padding: 330px 32px 130px; background: var(--ink) url(img/hero-lines.svg) center / cover; color: var(--on-brand); }
 #hero::after { content: ""; position: absolute; inset: auto 0 -1px; height: 110px; background: var(--soft); mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 120' preserveAspectRatio='none'%3E%3Cpath d='M0 62C170 108 400 112 640 74S1080 0 1440 22V120H0Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat; }
 #hero > .orna-container { position: relative; z-index: 1; }
@@ -103,9 +110,6 @@ a.orna-button:hover { filter: brightness(.9); transform: translateY(-2px); }
 
 @media (min-width: 992px) {
   #hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr) !important; }
-  /* The search box sits in the menu row, left of the theme button. */
-  #page-index > #topbar + .orna-container { height: 0; }
-  #page-index > #topbar + .orna-container .orna-search { width: 220px; margin: 0 56px 0 auto; top: -58px; }
 }
 
 /* Before and after. */

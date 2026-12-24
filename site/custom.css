@@ -1,5 +1,5 @@
 /* Ornadoc website styles. Colors come from the theme: the page colors (--accent,
-   --text, --surface-2...) switch with light/dark mode, the brand colors (--brand-*)
+   --text, --surface-2...) switch with light/dark mode, the brand colors (--ink, --highlight...)
    are set in .ornarc. Pages carry no inline styles: blocks are picked by their id. */
 
 /* Full-width bands: they cancel the page padding (48px top, 32px sides). */
@@ -7,8 +7,9 @@
 
 /* Header (_nav.orna): a brand bar that stays on screen. */
 #topbar { position: sticky; top: 0; z-index: 20; margin-top: -48px; margin-bottom: 0; padding: 10px 32px;
-  background: var(--brand-bar); color: var(--on-brand); box-shadow: 0 4px 16px rgba(15, 23, 42, .18); }
+  background: var(--ink); color: var(--on-brand); box-shadow: 0 4px 16px rgba(15, 23, 42, .18); }
 #topbar .orna-nav { background: transparent; padding: 0; margin: 0; }
+:is(#topbar, #beta-hero) .orna-badge { background: var(--highlight); color: var(--ink); }
 html { scroll-padding-top: 80px; }
 /* The links wrap to several rows here: the bar scrolls away instead of covering the page. */
 @media (max-width: 900px) {
@@ -32,15 +33,14 @@ html { scroll-padding-top: 80px; }
   #topbar .orna-badge { display: none; }
 }
 
-/* Brand bands: white text, a white main button and see-through quiet buttons. */
-#download, #beta-hero { background: var(--brand-hero); color: var(--on-brand); text-align: center; }
-#download { background: var(--brand-bar); }
+/* Brand bands: white text, an amber main button and see-through quiet buttons. Elsewhere links and buttons use --accent. */
+#download, #beta-hero { background: var(--ink); color: var(--on-brand); text-align: center; }
 #download { padding: 72px 32px; margin-top: 56px; margin-bottom: -64px; }
 #beta-hero { padding: 56px 40px; margin: 1.5em 0; border-radius: 22px; }
 :is(#download, #beta-hero) a:not(.orna-button) { color: inherit; display: inline-block; padding: 3px 0; } /* a 24px tap target */
 #page-download :is(#read, #create, #write, #plugins) a:not(.orna-button) { display: inline-block; padding: 3px 0; }
-:is(#download, #beta-hero) a.orna-button { background: var(--on-brand); color: var(--brand); }
-:is(#download, #beta-hero) a.orna-button-secondary { background: var(--on-brand-glass); color: var(--on-brand); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .35); }
+:is(#hero, #download, #beta-hero) a.orna-button { background: var(--highlight); color: var(--ink); }
+:is(#hero, #download, #beta-hero) a.orna-button-secondary { background: var(--on-brand-glass); color: var(--on-brand); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .35); }
 /* Cards on a brand band are back to the page colors. */
 #download .orna-card { color: var(--text); text-align: center; }
 #download .orna-card a:not(.orna-button) { color: var(--accent); }
@@ -53,6 +53,10 @@ html { scroll-padding-top: 80px; }
 /* Buttons darken and lift on hover; a filter works on every button color. */
 a.orna-button { transition: filter .15s, transform .15s; }
 a.orna-button:hover { filter: brightness(.9); transform: translateY(-2px); }
+
+/* Icons in card and page titles; the Font Awesome guide's sample cards keep the plugin's own look. */
+:is(h1, .orna-title) .svg-inline--fa { color: var(--accent); }
+#page-plugins-fontawesome .orna-title .svg-inline--fa { color: inherit; }
 
 /* Quiet bands and panels in the page colors. */
 #thanks { background: var(--surface-2); padding: 32px 28px; margin: 1.5em 0; border-radius: 18px; text-align: center; }
@@ -67,15 +71,15 @@ a.orna-button:hover { filter: brightness(.9); transform: translateY(-2px); }
 :is(#outputs, #workflow) { background: var(--soft); }
 #page-index > .orna-section:not(#topbar, #footer) a:not(.orna-button) { display: inline-block; padding: 3px 0; } /* a 24px tap target */
 
-/* Header and hero: one blue-to-violet gradient behind both, with line art and a wavy bottom edge.
+/* Header and hero: the logo ink behind both, with line art and a wavy bottom edge.
    The hero reaches up under the menu: 300px is more than the menu and search box ever take. */
-#page-index { --hero-bg: linear-gradient(125deg, #3f66dc, #5b4bd6 55%, #7a3bbd); --mint: #7ee0cf; --terminal: #172b3a; }
+#page-index { --terminal: #100e2e; }
 #page-index > #topbar { position: relative; background: linear-gradient(transparent, transparent); box-shadow: none; }
 #topbar + .orna-container { position: relative; z-index: 19; }
 #page-index #topbar li:first-child a { background: none; padding-left: 0; }
 #page-index > #topbar + .orna-container input { background: rgba(255, 255, 255, .16); border-color: rgba(255, 255, 255, .35); color: var(--on-brand); }
 #page-index > #topbar + .orna-container input::placeholder { color: var(--on-brand); opacity: .9; }
-#hero { position: relative; margin-top: -300px; margin-bottom: 0; padding: 330px 32px 130px; background: url(img/hero-lines.svg) center / cover, var(--hero-bg); color: var(--on-brand); }
+#hero { position: relative; margin-top: -300px; margin-bottom: 0; padding: 330px 32px 130px; background: var(--ink) url(img/hero-lines.svg) center / cover; color: var(--on-brand); }
 #hero::after { content: ""; position: absolute; inset: auto 0 -1px; height: 110px; background: var(--soft); mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 120' preserveAspectRatio='none'%3E%3Cpath d='M0 62C170 108 400 112 640 74S1080 0 1440 22V120H0Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat; }
 #hero > .orna-container { position: relative; z-index: 1; }
 #hero-grid { align-items: center; gap: 48px; grid-template-columns: minmax(0, 1fr) !important; } /* the grid block sets its columns inline */
@@ -84,8 +88,6 @@ a.orna-button:hover { filter: brightness(.9); transform: translateY(-2px); }
 #hero-text p { font-size: 1.1em; }
 #hero-text > p:last-child { font-size: .95em; margin-bottom: 0; }
 #hero a:not(.orna-button) { color: inherit; font-weight: 600; }
-#hero a.orna-button { background: var(--mint); color: #0f2f3a; }
-#hero a.orna-button-secondary { background: rgba(255, 255, 255, .2); color: var(--on-brand); box-shadow: none; }
 
 /* The terminal, with a light editor window in the middle. */
 #hero-grid > #terminal { padding: 26px 28px; border-radius: 8px; background: var(--terminal); box-shadow: 0 18px 40px rgba(15, 23, 42, .35); font: .9em/1.6 ui-monospace, Menlo, Consolas, monospace; }
@@ -93,7 +95,7 @@ a.orna-button:hover { filter: brightness(.9); transform: translateY(-2px); }
 #terminal > p::before { content: "> "; }
 #terminal pre { margin: 0 0 18px; padding: 0; border: 0; border-radius: 0; background: none; color: #ffffff; font-size: 1em; white-space: pre-wrap; }
 #terminal pre code { font-size: 1em; }
-#terminal > pre code::before { content: "$ "; color: var(--mint); }
+#terminal > pre code::before { content: "$ "; color: var(--highlight); }
 #terminal > pre:last-child { margin-bottom: 0; }
 #editor { margin: 0 0 18px; padding: 0; border-radius: 6px; overflow: hidden; background: #ffffff; color: #1f2933; }
 #editor > p { margin: 0; padding: 5px 14px; background: #e4ecf5; color: #46586b; font-size: .85em; }
@@ -137,9 +139,7 @@ a.orna-button:hover { filter: brightness(.9); transform: translateY(-2px); }
 #examples .orna-card img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; border-bottom: 1px solid var(--border); }
 #examples .orna-card:first-child img { object-position: center; } /* the cover has its title in the middle */
 #examples h3 { display: flex; align-items: center; gap: 14px; margin: 18px 0 .5em; font-size: 1.25em; }
-#examples h3 svg { box-sizing: border-box; flex: none; width: 44px; height: 44px; padding: 12px; border-radius: 50%; background: #3f66dc; color: #ffffff; } /* the fontawesome plugin draws icons as SVG */
-#examples .orna-card:nth-child(2) h3 svg { background: #be185d; }
-#examples .orna-card:nth-child(3) h3 svg { background: #b45309; }
+#examples h3 svg { box-sizing: border-box; flex: none; width: 44px; height: 44px; padding: 12px; border-radius: 50%; background: #4f46e5; color: #ffffff; } /* the fontawesome plugin draws icons as SVG */
 #examples .orna-buttons { display: block; margin: auto 0 0; }
 #examples .orna-buttons a { display: block; padding: 9px; border-radius: 99px; text-align: center; box-shadow: none; }
 

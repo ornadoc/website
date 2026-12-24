@@ -2,11 +2,10 @@
 theme:
   name: light
   max-width: none
-  # Brand colors, used by custom.css. White text on each of them has a contrast of 6:1 or more.
-  --brand: "#4338ca"
-  --brand-bar: "linear-gradient(120deg, #312e81, #5b21b6)"
-  --brand-hero: "linear-gradient(135deg, #4338ca, #7e22ce 60%, #be185d)"
+  # Brand colors from the logo, used by custom.css: ink for dark bands, highlight for the main action on them (its text is ink, never white).
   --on-brand: "#ffffff"
+  --ink: "#1e1b4b"
+  --highlight: "#fbbf24"
   # Buttons on a brand band: the quiet one is see-through white.
   --on-brand-glass: "rgba(255, 255, 255, .16)"
 

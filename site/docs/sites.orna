@@ -69,26 +69,55 @@ The [VS Code extension](/vscode.orna) does this for you: the nearest folder with
 
 ## Layout of this site
 
+The main files and folders of this website, and the addresses they get:
+
 ```
 site/
-├─ .ornarc              website: clean-urls: true
-├─ _nav.orna             included at the top of every page
-├─ _footer.orna
-├─ index.orna            -> /
-├─ download.orna         -> /download/
-├─ vscode.orna           -> /vscode/
-└─ docs/
-   ├─ index.orna         the documentation hub, /docs/
-   ├─ getting-started.orna -> /docs/getting-started/
-   ├─ blocks.orna, fences.orna, inline.orna, properties.orna ...
-   ├─ _blockpart.orna    a partial, used by blocks.orna
-   ├─ sales.csv        copied as is, read by data.orna
-   └─ chart.svg        copied as is, shown by blocks.orna
+├─ .ornarc         settings for every page: colors, site name, clean-urls
+├─ _nav.orna       the menu, included at the top of every page
+├─ _footer.orna    the footer, included at the bottom of every page
+├─ index.orna      -> /
+├─ download.orna   -> /download/
+├─ compare.orna    -> /compare/
+├─ 404.orna        -> /404.html, the "page not found" page
+├─ custom.css      copied as is, like every file that is not a page
+├─ img/, fonts/    copied as is
+├─ docs/
+│  ├─ index.orna   -> /docs/
+│  ├─ sites.orna   -> /docs/sites/ (this page)
+│  ├─ _docnav.orna the docs menu, included on every docs page
+│  └─ sales.csv    copied as is, read by data.orna
+├─ dev/            -> /dev/, for developers
+├─ plugins/        -> /plugins/
+├─ showcase/       -> /showcase/..., samples and the sample blog
+└─ templates/      -> /templates/, the templates gallery
 ```
 
 ## A "page not found" page
 
-Most web hosts show `404.html` when an address does not exist. Create `404.orna` with `permalink: /404.html` in its front matter. Its links and styles start at the root of your domain, so they work whatever address was asked for. Write its links from the site root (`/docs/index.orna`).
+When someone opens an address that does not exist, such as `/prcing/` instead of `/pricing/`, most web hosts show the file `404.html`. To make your own, create `404.orna` in your site folder:
+
+````
+---
+title: Page not found
+permalink: /404.html
+---
+
+# Page not found
+
+Sorry, this page does not exist. Try one of these:
+
+- [Home page](/index.orna)
+- [Documentation](/docs/index.orna)
+````
+
+Change the links to pages your site has, then build and upload the site as usual.
+
+- **Keep the `permalink` line.** It gives the page the exact name web hosts look for.
+- **Start links with `/`**, as in `/docs/index.orna`. The page can show up at any address, so a link like `docs/index.orna` could lead to the wrong place.
+- **Put the site at the root of a domain**, such as `example.com`. In a subfolder, such as `example.com/docs/`, the links and styles of this page do not work.
+
+To see a real one, open [a page that does not exist](https://ornadoc.com/no-such-page/) on this website.
 
 ## Rebuilding
 

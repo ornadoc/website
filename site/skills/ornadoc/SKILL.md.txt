@@ -7,8 +7,8 @@ license: MIT
 
 1. If the project has `.orna` files or an `.ornarc`, read one first and match its style. Do not repeat settings that `.ornarc` already has.
 2. Write the document with the cheat sheet below. Use only facts and numbers from the user or their files. Point charts and tables at data files with `src:` instead of copying the numbers.
-3. Run `orna check file.orna`. It prints each mistake with its line. Fix them and run it again until it passes.
-4. Build what the user asked for: `orna build file.orna` (web page), `-o file.pdf`, or `-o file.pptx` for slides.
+3. Run `orna check file.orna`. It prints each mistake with its line. Fix them, and any `warn` lines, and run it again until it is clean.
+4. Build what the user asked for: `orna build file.orna` (web page), `-o file.pdf`, or `-o file.pptx` for slides. Then look at the result: the check does not find everything (see below).
 
 For a page of a website folder, add `-root <site folder>` to `check` and `build`, so paths that start with `/` resolve.
 
@@ -41,7 +41,7 @@ Blocks start with ":::" plus a name and end with ":::". They nest.
 ::: tabs  /  ::: tab title:"Name"
 ::: steps                      (a numbered list inside)
 ::: timeline                   (a bullet list inside)
-::: toc
+::: toc                        (lists ## and ### headings, not #)
 ::: cover                      full first page in PDFs
 ::: pagebreak
 
@@ -52,6 +52,9 @@ labels: Q1, Q2, Q3, Q4
 :::
 ::: chart line src:sales.csv title:"Sales"
 :::
+(CSV: first row is the header, first column the labels, then plain numbers: 1200, not "1,200")
+::: chart bar stacked          same data lines as bar
+::: chart scatter              data as x y pairs: Series A: 1 2, 3 4
 (long labels: add legend:bottom to list them in full under the chart)
 
 Tables readers can sort: a ```csv fence (or ```csv src:data.csv, ```excel src:book.xlsx).
@@ -68,13 +71,14 @@ Spacing: padding, margin, margin-top, margin-right, margin-bottom, margin-left, 
 
 - **Raw HTML is removed**, and an HTML block loses its text too. `orna check` does not report it. Use blocks, `:span[...]` and CSS properties.
 - **Do not invent names.** An unknown block, option, property or front matter key is an error. Your own values go under `vars:`.
-- **Comments** in front matter and `.ornarc` go on their own line, starting with `#`. After a value (`name: light # note`) they work only in newer versions of `orna`.
+- **What `orna check` does not report:** an undefined `{{variable}}` or an unknown `:name[text]` (both are printed as typed), a broken link in a single document, and an extra `:::`.
+- **Comments** in front matter and `.ornarc` are a `#` and a space, on their own line or after a value: `name: light # note`.
 - **Close every block**, except the one-line ones: `figure`, `toc`, `include`, `pages`, `search`, `theme-toggle` and `pagebreak` have no closing `:::`. An extra one closes the block around them.
-- **`src:` and image paths** are relative to the document and cannot leave its folder (or the site root).
-- **Colors:** set a text `color` whenever you set a fixed `background-color`, or use theme variables such as `var(--surface-2)` and `var(--accent)`, which work in light and dark.
-- **Charts:** pie, donut and stacked charts take only positive numbers.
-- **Footnotes** must be defined in the same block that uses them.
+- **`src:` and image paths** are relative to the document and cannot leave its folder (or the site root). A wrong image path is only a warning, and the image is missing from the PDF.
+- **Colors:** set a text `color` whenever you set a fixed `background-color`, or use theme variables such as `var(--surface-2)` and `var(--accent)`, which work in light and dark. On a `var(--accent)` background, set `color:var(--on-accent)`.
+- **Charts:** pie, donut and stacked charts take no negative numbers. A pie or donut shows only the first series of a CSV file.
+- **Footnotes** must be defined in the same block that uses them. For text outside blocks, the notes can go at the end of the document.
 - **Inline labels** are plain text: no Markdown inside `:badge[...]`.
 - **Diagrams** in `mermaid` fences need a plugin: `orna plugin add https://github.com/ornadoc/plugin-mermaid`. Without it they show as code, and `orna check` does not check their syntax.
-- **PowerPoint keeps the content, not the design:** charts become tables, cards become text, and includes, SVG and remote images are left out. For an exact copy of the slides, build a PDF.
+- **PowerPoint keeps the content, not the design:** charts become tables, cards become text, an `excel` fence becomes a short placeholder (a `csv` fence stays a table), `pdf: size` is ignored, and includes, SVG and remote images are left out. For an exact copy of the slides, build a PDF.
 - **Slides do not scroll.** Keep each one to a heading and a few short points, a chart or a grid, then look at the PDF for text that does not fit.

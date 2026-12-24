@@ -3,6 +3,7 @@ dist/
 site/examples/
 node_modules/
 site/docs/_default-ornarc.orna
+site/docs/_cheat-sheet.orna
 site/templates/*.pdf
 site/templates/*.orna.txt
 .tmp/

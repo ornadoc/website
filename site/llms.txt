@@ -7,6 +7,8 @@
 - [Get started](https://ornadoc.com/docs/getting-started/): install, first document (orna new), build, preview, check
 - [Write with AI](https://ornadoc.com/docs/ai/): prompts and a syntax cheat sheet for assistants
 - [Basics](https://ornadoc.com/docs/syntax/): blocks, CSS attributes, inline elements, variables, page settings
+- [AI skill](https://ornadoc.com/skills/ornadoc/SKILL.md.txt): SKILL.md for coding agents - when to use Ornadoc, the check loop and the cheat sheet
+- [Compare](https://ornadoc.com/compare/): Ornadoc next to Markdown, MDX and AsciiDoc
 - [Data & charts](https://ornadoc.com/docs/data/): charts, sortable tables from CSV and Excel, diagrams, math
 - [Reports & slides](https://ornadoc.com/docs/reports/): themes, PDF pages, covers, headers, slide decks, PowerPoint
 - [Websites](https://ornadoc.com/docs/sites/): a folder of .orna files as a site with navigation and search

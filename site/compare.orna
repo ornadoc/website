@@ -1,0 +1,112 @@
+---
+title: Ornadoc vs Markdown, MDX and AsciiDoc
+seo:
+  description: How Ornadoc compares with Markdown, MDX and AsciiDoc - the same callout in each, what each one builds, what it needs installed, and when to pick another one.
+  url: https://ornadoc.com/compare/
+---
+::: include file:/_nav.orna
+
+::: container
+
+# Ornadoc, Markdown, MDX or AsciiDoc?
+
+All four are plain text you can keep in Git. They differ in what you get out, and in what you need to get there.
+
+::: grid 2
+::: card title:"Pick Ornadoc for"
+Reports, proposals, slide decks and small websites that should look designed, written by people or AI assistants who know Markdown.
+:::
+::: card title:"Pick Markdown for"
+READMEs, notes and comments. GitHub and countless other tools show it as it is, with no build step.
+:::
+::: card title:"Pick MDX for"
+Pages inside a JavaScript app or site, where the text needs your own interactive components.
+:::
+::: card title:"Pick AsciiDoc for"
+Books and large technical manuals with many cross references, or when you need EPUB, DocBook or man pages.
+:::
+:::
+
+## The same callout in each
+
+::: grid 2
+::: card title:"Ornadoc"
+```
+::: box warning title:"Heads up"
+The API changes on **May 1**.
+:::
+```
+:::
+::: card title:"Markdown"
+```
+> **Heads up**
+>
+> The API changes on **May 1**.
+```
+:::
+::: card title:"MDX"
+```
+import {Callout} from './callout.jsx'
+
+<Callout type="warning" title="Heads up">
+  The API changes on **May 1**.
+</Callout>
+```
+:::
+::: card title:"AsciiDoc"
+```
+.Heads up
+[WARNING]
+====
+The API changes on *May 1*.
+====
+```
+:::
+:::
+
+Markdown has no callout of its own, so this is a quote; some sites, such as GitHub, add their own syntax. In MDX you write or install the `Callout` component. Ornadoc and AsciiDoc have callouts built in.
+
+## Side by side
+
+| | Ornadoc | Markdown | MDX | AsciiDoc |
+|---|---|---|---|---|
+| Existing `.md` files | Build as they are | Yes | Mostly: `<` and `{` have a special meaning | Need converting |
+| Callouts | Built in | Depends on the tool | Your components | Built in |
+| Cards, grids and tabs | Built in | No | Your components | With extensions or your own CSS |
+| Charts from a CSV file | Built in | No | Your components | With extensions |
+| Tables from a CSV file | Built in, sortable | No | Your components | Built in |
+| Web page | Yes | With a converter | Through your JavaScript build | Yes |
+| PDF | Yes, printed by Chrome, Chromium or Edge | With another tool | With another tool | Yes, with Asciidoctor PDF |
+| Slides | In the browser, PDF, PowerPoint | With another tool | With another tool | In the browser, with Asciidoctor reveal.js |
+| EPUB, DocBook, man pages | No | With another tool | With another tool | Yes, EPUB with an add-on |
+| You install | One program | Depends on the tool | Node.js packages | Asciidoctor, on Ruby, Node.js or Java |
+| Maturity | Public beta | Established, everywhere | Established | Established |
+
+AsciiDoc here means [Asciidoctor](https://docs.asciidoctor.org/asciidoctor/latest/convert/available/) and the add-ons its project publishes. MDX is a format that [compiles to JavaScript](https://mdxjs.com/docs/what-is-mdx/), so what it can show depends on the components you bring.
+
+## Where Ornadoc is not the best choice
+
+- **It is young.** Block names and options may still change before 1.0. See [what beta means](/beta.orna).
+- **Other sites do not know it.** GitHub shows a `.orna` file as text, not as the finished page. Share the built page or PDF instead.
+- **No React or Vue components.** You add blocks with a [plugin](/dev/plugins.orna). For an interactive app, use MDX.
+- **No EPUB, DocBook or Word files.** Output is HTML, PDF and PowerPoint.
+
+Comparing with Pandoc, Quarto, Marp or Slidev? That is [in the FAQ](/docs/faq.orna#questions). For speed, see the [benchmarks](/benchmarks.orna).
+
+## Try it on a file you have
+
+```bash
+orna build README.md
+```
+
+You get a finished web page from the Markdown you already wrote. Then add one block and see if you like it.
+
+::: button href:/docs/getting-started.orna
+Get started
+:::
+::: button secondary href:/index.orna#examples
+See three examples
+:::
+:::
+
+::: include file:/_footer.orna

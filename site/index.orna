@@ -8,190 +8,272 @@ seo:
 
 ::: section id:hero
 ::: container
+::: grid 2 id:hero-grid
+::: section id:hero-text
 # Write in Markdown. Ship a designed document.
 
-Ornadoc adds layout, charts, live tables and slides to the Markdown you already know. One text file becomes a web page, a print-ready PDF or a PowerPoint deck. A folder of them becomes a website.
+One text file becomes a print-ready PDF, a PowerPoint deck or a web page. A folder of them becomes a website. Free, open source and [in public beta](/beta.orna).
 
-::: button big href:#download
-Download
-:::
-::: button big secondary href:/docs/getting-started.orna
+::: button big href:/docs/getting-started.orna
 Get started
 :::
-::: button big secondary href:/templates/index.orna
-See templates
+::: button big secondary href:#examples
+Explore examples
 :::
-:badge[Public beta]{warning} [Help us test it →](/beta.orna) · Free and open source · Linux, macOS and Windows · No account
+
+Linux, macOS and Windows · Works offline · No account
+:::
+::: section id:terminal
+Start a report
+
+```
+orna new review.orna -type report
+```
+
+::: section id:editor
+review.orna
+
+````
+# November review
+
+::: chart bar title:"Revenue (k$)"
+labels: Sep, Oct, Nov
+Actual: 529, 550, 588
+:::
+````
+:::
+
+See it in your browser as you type
+
+```
+orna preview review.orna
+```
+
+Build the PDF
+
+```
+orna build review.orna -o review.pdf
+```
+:::
+:::
 :::
 :::
 
+::: section id:examples
 ::: container
-## A few lines in, a finished page out
+## Complete examples
 
-This is everything you type. The colors, the spacing and the chart are Ornadoc's job.
+::: grid 3
+::: card
+![Cover of a client proposal in green](/img/proposal-cover.webp)
+
+### :fa[file-pen] Send a client proposal
+
+Five pages with a cover, a plan, pricing and signatures. See the [PDF](/examples/proposal.pdf) or the [web page](/examples/proposal.orna).
+
+::: button secondary href:/showcase/proposal.orna#source
+View the source
+:::
+:::
+::: card
+![A sales review with KPI cards and two charts](/img/sales-review.webp)
+
+### :fa[chart-column] Review the month's sales
+
+KPI cards, charts and a sortable table from CSV files. See the [PDF](/examples/sales-review.pdf) or the [web page](/examples/sales-review.orna).
+
+::: button secondary href:/showcase/sales-review.orna#source
+View the source
+:::
+:::
+::: card
+![A dark slide with a bar chart of yearly revenue](/img/pitch.webp)
+
+### :fa[rocket] Pitch to investors
+
+Seven slides. [Present them](/examples/pitch.orna) in the browser, or finish them [in PowerPoint](/examples/pitch.pptx).
+
+::: button secondary href:/showcase/pitch.orna#source
+View the source
+:::
+:::
+:::
+
+[Browse all 20 templates →](/templates/index.orna)
+:::
+:::
+
+::: section id:difference
+::: container
+## Markdown is a great starting point. Ornadoc takes it further.
+
+Everything you know still works, and your `.md` files build as they are. When a page needs more than headings and tables, add a block.
 
 ::: grid 2
-::: card id:you-write title:"You write"
+::: card title:"Markdown"
 ````
-::: box tip title:"Ship it"
-Revenue grew :badge[+42%]{success} this quarter.
-:::
+**Revenue:** $588k (+8%)
 
-::: chart bar title:"Revenue"
-labels: Q1, Q2, Q3, Q4
-2025: 12, 19, 24, 31
+**Deals won:** 23
+
+| Month | Revenue (k$) |
+|-------|-------------:|
+| Sep   | 529 |
+| Oct   | 550 |
+| Nov   | 588 |
+````
+
+**Revenue:** $588k (+8%)
+
+**Deals won:** 23
+
+| Month | Revenue (k$) |
+|-------|-------------:|
+| Sep   | 529 |
+| Oct   | 550 |
+| Nov   | 588 |
+:::
+::: card id:with-orna title:"Markdown with Ornadoc blocks"
+````
+::: grid 2
+::: card title:"Revenue"
+**$588k** :badge[+8%]{success}
+:::
+::: card title:"Deals won"
+**23**
+:::
+:::
+::: chart bar title:"Revenue (k$)"
+labels: Sep, Oct, Nov
+Actual: 529, 550, 588
 :::
 ````
-:::
-::: card title:"You get"
-::: box tip title:"Ship it"
-Revenue grew :badge[+42%]{success} this quarter.
-:::
-
-::: chart bar title:"Revenue"
-labels: Q1, Q2, Q3, Q4
-2025: 12, 19, 24, 31
-:::
-:::
-:::
-
-## What will you make?
 
 ::: grid 2
-::: card title:":fa[print] Reports and PDFs"
-Proposals, invoices, white papers. Set the paper size, cover, headers and page numbers in a few lines, then export the PDF.
-
-[See a client proposal →](/showcase/proposal.orna)
+::: card title:"Revenue"
+**$588k** :badge[+8%]{success}
 :::
-::: card title:":fa[chart-column] Monthly numbers"
-KPI cards, charts and sortable tables that read your CSV files. Next month, replace the CSV and build again.
-
-[See a sales review →](/showcase/sales-review.orna)
+::: card title:"Deals won"
+**23**
 :::
-::: card title:":fa[film] Slide decks"
-Write slides like a document and present them in the browser. Export a PDF that keeps the design, or a PowerPoint file with text and tables you can edit.
-
-[See a pitch deck →](/showcase/pitch.orna)
 :::
-::: card title:":fa[globe] Websites and docs"
+::: chart bar title:"Revenue (k$)"
+labels: Sep, Oct, Nov
+Actual: 529, 550, 588
+:::
+:::
+:::
+
+[Compare Ornadoc with Markdown, MDX and AsciiDoc →](/compare.orna)
+:::
+:::
+
+::: section id:outputs
+::: container
+## One format. Four things to make with it.
+
+::: grid 2 id:bento
+::: card id:out-reports title:"Reports and PDFs"
+Proposals, invoices, white papers. Set the paper size, cover, headers and page numbers in a few lines. Charts and tables read your CSV files.
+
+[Reports guide →](/docs/reports.orna)
+
+::: section id:out-reports-art
+![Cover of an annual report built with Ornadoc](/img/annual-cover.webp)
+![A page of the same report, with figures and a line chart](/img/annual-page.webp)
+:::
+:::
+::: card id:out-decks title:"Slide decks"
+Present in the browser, export a PDF that keeps the design, or a PowerPoint file with text and tables you can edit.
+
+[Slides guide →](/docs/reports.orna#slides)
+
+![A traction slide with an area chart, from an Ornadoc pitch deck](/img/aurora.webp)
+:::
+::: card id:out-sites title:"Websites and docs"
 A folder of pages becomes a site with a menu, search and dark mode. This website is one.
 
-[See a blog →](/showcase/blog/index.orna) · [A product page →](/showcase/product-page.orna)
-:::
-:::
+[Websites guide →](/docs/sites.orna)
 
-## Start from a template
+![A product landing page built with Ornadoc](/img/product-page.webp)
+:::
+::: card id:out-ai title:"Documents your AI writes"
+Your assistant already writes Markdown. Give it the Ornadoc skill and your data, and ask for a finished report instead of a wall of text.
 
-Each template is one short file. Change the names, the numbers and the colors, and it is yours.
-
-::: grid 3
-::: card
-::: section id:tpl-aurora-pitch
-**Aurora**
-:::
-An investor pitch deck with a traction chart.
-
-::: button new-tab href:/templates/aurora-pitch.orna
-Preview
-:::
-:::
-::: card
-::: section id:tpl-boardroom-qbr
-**Boardroom**
-:::
-A quarterly business review with KPI cards.
-
-::: button new-tab href:/templates/boardroom-qbr.orna
-Preview
-:::
-:::
-::: card
-::: section id:tpl-report-annual
-**Annual report**
-:::
-A print-ready PDF report with a cover and charts.
-
-::: button new-tab href:/templates/report-annual.orna
-Preview
-:::
-:::
-:::
-
-::: center
-::: button href:/templates/index.orna
-Browse all 20 templates
-:::
-:::
-
-:::
-
-::: section id:ai
-::: container
-## :fa[robot] Let your AI write the report, design included
-
-AI assistants already write good Markdown. Show yours one Ornadoc file and it can answer with a finished report or slide deck, instead of a wall of text you still have to format.
-
-**Try it:** download the source of a template, give it to your assistant with your data and ask:
+[AI guide →](/docs/ai.orna)
 
 ```
-Write the Q3 sales review as an Ornadoc file, like this example.
-Use the numbers in sales.csv for a bar chart and a sortable table.
+Write the Q3 sales review as an Ornadoc file.
+Use sales.csv for a bar chart and a sortable table.
 Then run `orna check` and fix any errors.
 ```
-
-::: grid 3
-::: card title:":fa[pen-nib] Little to learn"
-Ornadoc is a small set of `:::` blocks on top of Markdown. One example file or a short cheat sheet is enough for Claude, ChatGPT or Copilot.
 :::
-::: card title:":fa[circle-check] Mistakes are caught"
-`orna check` names each wrong block, option or chart value with its line number. Coding agents read the errors and fix the file themselves.
-:::
-::: card title:":fa[bullseye] Every report matches"
-Colors and layout come from your theme, not from the model. The tenth report looks like the first.
-:::
-:::
-
-::: button href:/docs/ai.orna
-Read the AI guide
-:::
-::: button secondary href:/templates/index.orna
-Pick a template
 :::
 :::
 :::
 
+::: section id:workflow
 ::: container
-## What you can put in a document
+## Write. Preview. Build.
+
+One program for your terminal. Three commands take you from an empty folder to a PDF.
 
 ::: grid 3
-::: card title:":fa[cubes] Layout"
-Boxes, cards, grids, tabs, steps, timelines and full-width sections. [All blocks →](/docs/blocks.orna)
+::: card title:"Write"
+```bash
+orna new review.orna -type report
+```
+
+Starts a report to edit in any editor. Use `-type slides` for a deck.
 :::
-::: card title:":fa[chart-column] Charts"
-Bar, line, area, pie, donut and scatter, from a few numbers or a CSV file. [See them →](/docs/data.orna#charts)
+::: card title:"Preview"
+```bash
+orna preview review.orna
+```
+
+Serves a live page for your browser that reloads each time you save.
 :::
-::: card title:":fa[table] Tables"
-Paste CSV or Excel cells, or point at an `.xlsx` file, and readers can sort and search it. [How →](/docs/data.orna#tables-you-can-sort-and-search)
+::: card title:"Build"
+```bash
+orna build review.orna -o review.pdf
+```
+
+Leave out `-o` for a web page. For a deck, `-o deck.pptx` makes a PowerPoint file.
 :::
-::: card title:":fa[code] Math and API docs"
-Write formulas in LaTeX, or paste an OpenAPI spec and get readable docs. [Fenced blocks →](/docs/fences.orna)
+:::
+
+Made a typo? `orna check review.orna` names the problem and its line. A short page builds to HTML in 23 milliseconds ([how we measured](/benchmarks.orna)).
+:::
+:::
+
+::: section id:ecosystem
+::: container
+## Built for developers and AI agents
+
+::: grid 3
+::: card title:":fa[robot] AI skill"
+One file that teaches Claude Code and other coding agents to write, check and build Ornadoc documents. [Install the skill →](/docs/ai.orna#install-the-skill)
+:::
+::: card title:":fa[code] VS Code extension"
+A live preview beside your text, suggestions, and mistakes underlined as you type. [Get the extension →](/vscode.orna)
+:::
+::: card title:":fa[puzzle-piece] Plugins"
+Mermaid diagrams, more than 2,000 icons, a sitemap and analytics. Or [write your own block](/dev/plugins.orna). [See the plugins →](/plugins/index.orna)
+:::
+::: card title:":fa[table] Your data"
+Charts and sortable tables from CSV and Excel, formulas in LaTeX, API docs from an OpenAPI spec. [Data & charts →](/docs/data.orna)
 :::
 ::: card title:":fa[palette] Your brand"
 Five built-in themes, or your own colors and fonts, set once for a whole folder. [Themes →](/docs/reports.orna#themes)
 :::
-::: card title:":fa[puzzle-piece] Plugins"
-Mermaid diagrams, more than 2,000 icons, a sitemap, analytics. Or add blocks of your own. [Plugins →](/plugins/index.orna)
+::: card title:":fa[brands github] Open source"
+MIT licensed and in public beta. Bug reports, ideas and pull requests are welcome. [Ornadoc on GitHub →](https://github.com/ornadoc/ornadoc)
+:::
+:::
 :::
 :::
 
-## How it works
-
-::: steps
-1. **Write** a `.orna` file in any editor. [The VS Code extension](/vscode.orna) shows a live preview beside your text.
-2. **Check** it with `orna check report.orna`. It finds typos and wrong values, and tells you the line.
-3. **Build** it with `orna build report.orna` for a web page, or add `-o report.pdf` for a PDF. Decks also export with `-o deck.pptx`.
-:::
-
+::: container
 ## Questions
 
 ::: details title:"Do I need to know how to code?"
@@ -215,11 +297,9 @@ Yes. Ornadoc builds `.md` files as they are. Add blocks only where you want them
 
 ::: section id:download
 ::: container
-## Download orna
+## Start creating with Ornadoc
 
-One program for the terminal. It turns a short page into HTML in 23 milliseconds ([how we measured](/benchmarks.orna)).
-
-Only want to read `.orna` files? [Get the Viewer app →](/viewer.orna) · [All downloads →](/download.orna)
+Install `orna` and build your first document in a few minutes.
 
 ::: tabs
 ::: tab title:"Download"
@@ -237,11 +317,13 @@ go install github.com/ornadoc/ornadoc/cmd/orna@latest
 :::
 
 ::: button big href:/docs/getting-started.orna
-Get started
+Build your first document
 :::
 ::: button big secondary href:/docs/index.orna
 Read the docs
 :::
+
+Only want to read `.orna` files? [Get the Viewer app →](/viewer.orna) · [All downloads →](/download.orna)
 :::
 :::
 

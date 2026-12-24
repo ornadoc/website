@@ -1,0 +1,80 @@
+---
+name: ornadoc
+description: Write, check and build Ornadoc (.orna) documents - Markdown plus blocks for designed reports, PDFs, PowerPoint slide decks and web pages. Use when the user asks for an Ornadoc file, or for a report, proposal, slide deck or PDF in a project that has .orna files or the orna command.
+license: MIT
+---
+# Write Ornadoc documents
+
+1. If the project has `.orna` files or an `.ornarc`, read one first and match its style. Do not repeat settings that `.ornarc` already has.
+2. Write the document with the cheat sheet below. Use only facts and numbers from the user or their files. Point charts and tables at data files with `src:` instead of copying the numbers.
+3. Run `orna check file.orna`. It prints each mistake with its line. Fix them and run it again until it passes.
+4. Build what the user asked for: `orna build file.orna` (web page), `-o file.pdf`, or `-o file.pptx` for slides.
+
+For a page of a website folder, add `-root <site folder>` to `check` and `build`, so paths that start with `/` resolve.
+
+If `orna` is not installed, say so and point to https://ornadoc.com/docs/getting-started/. PDF export also needs Chrome, Chromium or Edge; `orna install-chrome` downloads a small one (over 100 MB, so ask first). Full reference: https://ornadoc.com/llms.txt
+
+## Cheat sheet
+
+````
+Ornadoc (.orna) = Markdown plus blocks. Build: orna build file.orna [-o file.pdf|file.pptx]. Check: orna check file.orna.
+
+Front matter:
+---
+title: Report title
+theme:
+  name: light
+  accent: "#4f46e5"
+vars:
+  client: Acme
+---
+Themes: light dark auto sepia ocean. Use a variable as {{client}}.
+
+Blocks start with ":::" plus a name and end with ":::". They nest.
+::: box tip title:"Title"      types: note info tip success warning danger
+::: card title:"Title"
+::: grid 3                     each child block becomes a column
+::: section background-color:#eef2ff padding:"24px"
+::: button href:/page.html
+::: figure src:img.png caption:"Text"
+::: details title:"Question"
+::: tabs  /  ::: tab title:"Name"
+::: steps                      (a numbered list inside)
+::: timeline                   (a bullet list inside)
+::: toc
+::: cover                      full first page in PDFs
+::: pagebreak
+
+Charts:
+::: chart bar title:"Revenue"  types: bar line area pie donut scatter
+labels: Q1, Q2, Q3, Q4
+2025: 12, 19, 24, 31
+:::
+::: chart line src:sales.csv title:"Sales"
+:::
+(long labels: add legend:bottom to list them in full under the chart)
+
+Tables readers can sort: a ```csv fence (or ```csv src:data.csv, ```excel src:book.xlsx).
+Inline: :badge[New]{success}  :kbd[Ctrl+S]  :mark[text]  :span[text]{color:#db2777}  :icon[rocket]
+Any block takes CSS properties as name:value; quote values with spaces.
+Animation: animate:fade|zoom|pop|blur|drop|expand|unfold|slide-up|slide-down|slide-left|slide-right|wipe-right|wipe-left|wipe-up|wipe-down|flip|rotate|roll|swing|skew|bounce|pulse|heartbeat|float|flash|shake|wobble|tada|jello|spin|draw  animate-duration:2s  animate-delay:.5s  animate-repeat:infinite|3
+(on a chart, animate:draw reveals the data point by point; PDFs show the final state)
+Slides: add "layout: slides" to the front matter and separate slides with "---".
+Slide size: pdf: size: "1080px 1350px" (default 1280x720; text scales with the slide).
+Spacing: padding, margin, margin-top, margin-right, margin-bottom, margin-left, gap.
+````
+
+## Common mistakes
+
+- **Raw HTML is removed**, and an HTML block loses its text too. `orna check` does not report it. Use blocks, `:span[...]` and CSS properties.
+- **Do not invent names.** An unknown block, option, property or front matter key is an error. Your own values go under `vars:`.
+- **Comments** in front matter and `.ornarc` go on their own line, starting with `#`. After a value (`name: light # note`) they work only in newer versions of `orna`.
+- **Close every block**, except the one-line ones: `figure`, `toc`, `include`, `pages`, `search`, `theme-toggle` and `pagebreak` have no closing `:::`. An extra one closes the block around them.
+- **`src:` and image paths** are relative to the document and cannot leave its folder (or the site root).
+- **Colors:** set a text `color` whenever you set a fixed `background-color`, or use theme variables such as `var(--surface-2)` and `var(--accent)`, which work in light and dark.
+- **Charts:** pie, donut and stacked charts take only positive numbers.
+- **Footnotes** must be defined in the same block that uses them.
+- **Inline labels** are plain text: no Markdown inside `:badge[...]`.
+- **Diagrams** in `mermaid` fences need a plugin: `orna plugin add https://github.com/ornadoc/plugin-mermaid`. Without it they show as code, and `orna check` does not check their syntax.
+- **PowerPoint keeps the content, not the design:** charts become tables, cards become text, and includes, SVG and remote images are left out. For an exact copy of the slides, build a PDF.
+- **Slides do not scroll.** Keep each one to a heading and a few short points, a chart or a grid, then look at the PDF for text that does not fit.

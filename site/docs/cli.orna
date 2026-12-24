@@ -61,7 +61,7 @@ ok   report.orna
 FAIL site/docs/api.orna: line 14: unknown property "colr"
 ```
 
-It exits with status 1 if anything fails, so you can run it in CI or a git hook. It finds unknown blocks and options, misspelled properties, unsafe values, broken chart data, invalid OpenAPI, missing files and include loops. It does not check Mermaid diagram syntax; Mermaid shows those errors in the page.
+It exits with status 1 if anything fails, so you can run it in CI or a git hook. It finds unknown blocks and options, misspelled properties and front matter keys, unsafe values, broken chart data, invalid OpenAPI, missing files and include loops. Missing images, and links to missing or draft pages of a site, are `warn` lines: they do not change the exit status. It does not check Mermaid diagram syntax; Mermaid shows those errors in the page.
 
 ## orna new
 

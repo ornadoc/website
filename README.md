@@ -38,6 +38,7 @@ cd website && ./build.sh
 | `ORNA_SITEMAP` | `../plugin-sitemap` | The sitemap plugin: a folder or a git URL |
 | `ORNA_MERMAID` | `../plugin-mermaid` | The mermaid plugin: a folder or a git URL |
 | `ORNA_FONTAWESOME` | `../plugin-fontawesome` | The fontawesome plugin: a folder or a git URL |
+| `ORNA_SKILLS` | `../skills` | The skills repo folder, for the AI skill. Without it, the copy in `site/skills/` is used |
 | `ORNA_GA` | `../plugin-google-analytics` | The google-analytics plugin: a folder or a git URL |
 
 ```sh
@@ -66,6 +67,9 @@ node --test test/*.test.mjs     # in a real Chrome: search, light/dark toggle, i
 | `site/templates/` | The templates gallery. Each template is one file that builds on its own with the `logo.svg` next to it |
 | `site/examples/` | Filled by `build.sh` from orna's `examples/` folder. Not kept in git |
 | `site/benchmarks.orna` | Timings from `benchmark/bench.sh` on three documents: `benchmark/sample.md.txt`, `large.md.txt` and `huge.md.txt` (script and documents are served as downloads) |
+| `site/compare.orna` | Ornadoc next to Markdown, MDX and AsciiDoc |
+| `site/skills/ornadoc/SKILL.md.txt` | The AI skill, copied by `build.sh` from the [skills](https://github.com/ornadoc/skills) repo when it is next to this one: change it there, then commit the copy here. Its cheat sheet is also the one on the AI guide: `build.sh` copies it there |
+| `site/img/`, `site/fonts/` | The home page pictures (pages of the example and template PDFs, as WebP) and its heading font (OFL) |
 | `site/download.orna` | Every download in one place. The buttons are in `_viewer-downloads.orna` and `_orna-downloads.orna`, shared with the Viewer and home pages |
 | `site/_nav.orna`, `site/_footer.orna` | Partials included on every page. Files starting with `_` are not published |
 
@@ -75,6 +79,7 @@ Links between pages point to `.orna` files (`/docs/data.orna`). The build turns 
 
 - **New page:** give it a `seo: url:` in its front matter. The [sitemap plugin](../plugin-sitemap) lists only pages that have one in `dist/sitemap.xml`.
 - **New template:** add the `.orna` file to `site/templates/` and a card to `templates/index.orna`. `build.sh` makes its PDF and its `.orna.txt` download.
+- **An example or template on the home page changed:** render its page again, for example `pdftoppm -r 200 -f 1 -l 1 -png -singlefile site/examples/proposal.pdf p && convert p.png -resize 640x -quality 82 site/img/proposal-cover.webp`.
 - **New orna release:** run `site/benchmark/bench.sh` again on an idle computer and update `benchmarks.orna`.
 - **Bigger benchmark documents:** `site/benchmark/make-docs.sh` writes `large.md.txt` and `huge.md.txt`. Change the script, not the files, then run the benchmark again.
 - **Chart data:** `docs/sales.csv` feeds the chart on the Data & charts page and is copied as is.

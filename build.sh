@@ -5,6 +5,7 @@
 #   ORNA_MERMAID=folder|git-url the mermaid plugin, for the diagrams (default ../plugin-mermaid)
 #   ORNA_SITEMAP=folder|git-url the sitemap plugin, for sitemap.xml (default ../plugin-sitemap)
 #   ORNA_FONTAWESOME=folder|git-url the fontawesome plugin, for the icons (default ../plugin-fontawesome)
+#   ORNA_SKILLS=/path/to/repo the skills repo, for the AI skill (default ../skills; without it, the copy in site/skills/ is used)
 #   ORNA_GA=folder|git-url the google-analytics plugin, for analytics and the cookie banner (default ../plugin-google-analytics)
 set -euo pipefail
 cd "$(dirname "$0")"
@@ -46,6 +47,18 @@ done | xargs -0 -n 1 -P 4 bash -c '"$0" build "$1" -o "${1%.orna}.pdf" >/dev/nul
 
 # The Page settings page shows the full .ornarc, as `orna config` prints it.
 { echo '```yaml'; "$orna" config; echo '```'; } > site/docs/_default-ornarc.orna
+
+# The AI skill comes from the skills repo. The copy kept in git here is for builds without that repo.
+skill="${ORNA_SKILLS:-../skills}/skills/ornadoc/SKILL.md"
+if [[ -f "$skill" ]]; then
+  cp "$skill" site/skills/ornadoc/SKILL.md.txt
+elif [[ -n "${ORNA_SKILLS:-}" ]]; then
+  echo "ORNA_SKILLS: $skill not found" >&2
+  exit 1
+fi
+
+# The AI guide shows the cheat sheet from the skill, so there is one copy of it.
+sed -n '/^````$/,/^````$/p' site/skills/ornadoc/SKILL.md.txt > site/docs/_cheat-sheet.orna
 
 # sitemap.xml for search engines comes from the sitemap plugin (../plugin-sitemap),
 # installed for this build only. It lists each page at its seo: url:, so the

@@ -46,7 +46,8 @@ Everything about the printed page goes under `pdf:` in the front matter:
 ```yaml
 title: Annual report 2026
 pdf:
-  size: A4                  # A4, A5, letter, legal, "A4 landscape", 210mm 297mm
+  # A4, A5, letter, legal, "A4 landscape" or 210mm 297mm
+  size: A4
   margin: 18mm 20mm
   header-left: "{title}"
   header-right: Confidential

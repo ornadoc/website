@@ -3,7 +3,7 @@
    are set in .ornarc. Pages carry no inline styles: blocks are picked by their id. */
 
 /* Full-width bands: they cancel the page padding (48px top, 32px sides). */
-#topbar, #hero, #ai, #download, #footer { margin-left: -32px; margin-right: -32px; border-radius: 0; }
+#topbar, #hero, #difference, #outputs, #examples, #workflow, #ecosystem, #download, #footer { margin-left: -32px; margin-right: -32px; border-radius: 0; }
 
 /* Header (_nav.orna): a brand bar that stays on screen. */
 #topbar { position: sticky; top: 0; z-index: 20; margin-top: -48px; margin-bottom: 0; padding: 10px 32px;
@@ -33,16 +33,14 @@ html { scroll-padding-top: 80px; }
 }
 
 /* Brand bands: white text, a white main button and see-through quiet buttons. */
-#hero, #download, #beta-hero { background: var(--brand-hero); color: var(--on-brand); text-align: center; }
+#download, #beta-hero { background: var(--brand-hero); color: var(--on-brand); text-align: center; }
 #download { background: var(--brand-bar); }
-#hero { padding: 96px 32px; margin-top: 0; margin-bottom: 56px; }
-#hero .orna-container { max-width: 860px; }
 #download { padding: 72px 32px; margin-top: 56px; margin-bottom: -64px; }
 #beta-hero { padding: 56px 40px; margin: 1.5em 0; border-radius: 22px; }
-:is(#hero, #download, #beta-hero) a:not(.orna-button) { color: inherit; display: inline-block; padding: 3px 0; } /* a 24px tap target */
+:is(#download, #beta-hero) a:not(.orna-button) { color: inherit; display: inline-block; padding: 3px 0; } /* a 24px tap target */
 #page-download :is(#read, #create, #write, #plugins) a:not(.orna-button) { display: inline-block; padding: 3px 0; }
-:is(#hero, #download, #beta-hero) a.orna-button { background: var(--on-brand); color: var(--brand); }
-:is(#hero, #download, #beta-hero) a.orna-button-secondary { background: var(--on-brand-glass); color: var(--on-brand); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .35); }
+:is(#download, #beta-hero) a.orna-button { background: var(--on-brand); color: var(--brand); }
+:is(#download, #beta-hero) a.orna-button-secondary { background: var(--on-brand-glass); color: var(--on-brand); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .35); }
 /* Cards on a brand band are back to the page colors. */
 #download .orna-card { color: var(--text); text-align: center; }
 #download .orna-card a:not(.orna-button) { color: var(--accent); }
@@ -57,13 +55,101 @@ a.orna-button { transition: filter .15s, transform .15s; }
 a.orna-button:hover { filter: brightness(.9); transform: translateY(-2px); }
 
 /* Quiet bands and panels in the page colors. */
-#ai { background: var(--surface-2); padding: 64px 32px; margin-top: 56px; margin-bottom: 56px; }
 #thanks { background: var(--surface-2); padding: 32px 28px; margin: 1.5em 0; border-radius: 18px; text-align: center; }
-#you-write, #page-docs-index .orna-card { background: var(--surface-2); }
+#page-docs-index .orna-card { background: var(--surface-2); }
+
+/* Home page. The font is served from this site; its relative path works from the home page only. */
+@font-face { font-family: "Bricolage Grotesque"; src: url(fonts/bricolage-grotesque.woff2) format("woff2"); font-weight: 200 800; font-display: swap; }
+#page-index { --soft: color-mix(in srgb, var(--accent) 8%, var(--page-bg)); --round: 24px; }
+#page-index :is(h1, h2), #examples h3, #bento > .orna-card > .orna-title, #workflow .orna-title { font-family: "Bricolage Grotesque", var(--font); letter-spacing: -.02em; }
+#page-index h2 { margin-top: 0; font-size: clamp(1.9rem, 4vw, 2.9rem); line-height: 1.1; text-wrap: balance; }
+:is(#difference, #outputs, #examples, #workflow, #ecosystem) { margin-top: 0; margin-bottom: 0; padding: 88px 32px; }
+:is(#outputs, #workflow) { background: var(--soft); }
+#page-index > .orna-section:not(#topbar, #footer) a:not(.orna-button) { display: inline-block; padding: 3px 0; } /* a 24px tap target */
+
+/* Header and hero: one blue-to-violet gradient behind both, with line art and a wavy bottom edge.
+   The hero reaches up under the menu: 300px is more than the menu and search box ever take. */
+#page-index { --hero-bg: linear-gradient(125deg, #3f66dc, #5b4bd6 55%, #7a3bbd); --mint: #7ee0cf; --terminal: #172b3a; }
+#page-index > #topbar { position: relative; background: linear-gradient(transparent, transparent); box-shadow: none; }
+#topbar + .orna-container { position: relative; z-index: 19; }
+#page-index #topbar li:first-child a { background: none; padding-left: 0; }
+#page-index > #topbar + .orna-container input { background: rgba(255, 255, 255, .16); border-color: rgba(255, 255, 255, .35); color: var(--on-brand); }
+#page-index > #topbar + .orna-container input::placeholder { color: var(--on-brand); opacity: .9; }
+#hero { position: relative; margin-top: -300px; margin-bottom: 0; padding: 330px 32px 130px; background: url(img/hero-lines.svg) center / cover, var(--hero-bg); color: var(--on-brand); }
+#hero::after { content: ""; position: absolute; inset: auto 0 -1px; height: 110px; background: var(--soft); mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 120' preserveAspectRatio='none'%3E%3Cpath d='M0 62C170 108 400 112 640 74S1080 0 1440 22V120H0Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat; }
+#hero > .orna-container { position: relative; z-index: 1; }
+#hero-grid { align-items: center; gap: 48px; grid-template-columns: minmax(0, 1fr) !important; } /* the grid block sets its columns inline */
+#hero-grid > .orna-section { min-width: 0; margin: 0; padding: 0; }
+#hero h1 { margin: 0 0 .5em; font-size: clamp(2.3rem, 4.2vw, 3.4rem); font-weight: 700; line-height: 1.08; text-wrap: balance; }
+#hero-text p { font-size: 1.1em; }
+#hero-text > p:last-child { font-size: .95em; margin-bottom: 0; }
+#hero a:not(.orna-button) { color: inherit; font-weight: 600; }
+#hero a.orna-button { background: var(--mint); color: #0f2f3a; }
+#hero a.orna-button-secondary { background: rgba(255, 255, 255, .2); color: var(--on-brand); box-shadow: none; }
+
+/* The terminal, with a light editor window in the middle. */
+#hero-grid > #terminal { padding: 26px 28px; border-radius: 8px; background: var(--terminal); box-shadow: 0 18px 40px rgba(15, 23, 42, .35); font: .9em/1.6 ui-monospace, Menlo, Consolas, monospace; }
+#terminal > p { margin: 0; color: #9db8c4; }
+#terminal > p::before { content: "> "; }
+#terminal pre { margin: 0 0 18px; padding: 0; border: 0; border-radius: 0; background: none; color: #ffffff; font-size: 1em; white-space: pre-wrap; }
+#terminal pre code { font-size: 1em; }
+#terminal > pre code::before { content: "$ "; color: var(--mint); }
+#terminal > pre:last-child { margin-bottom: 0; }
+#editor { margin: 0 0 18px; padding: 0; border-radius: 6px; overflow: hidden; background: #ffffff; color: #1f2933; }
+#editor > p { margin: 0; padding: 5px 14px; background: #e4ecf5; color: #46586b; font-size: .85em; }
+#editor pre { margin: 0; padding: 12px 14px; color: #1f2933; }
+
+@media (min-width: 992px) {
+  #hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr) !important; }
+  /* The search box sits in the menu row, left of the theme button. */
+  #page-index > #topbar + .orna-container { height: 0; }
+  #page-index > #topbar + .orna-container .orna-search { width: 220px; margin: 0 56px 0 auto; top: -58px; }
+}
+
+/* Before and after. */
+#difference .orna-card { min-width: 0; }
+#with-orna { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+
+/* The four outputs: a bento grid, with the most room for reports and the AI prompt. */
+#bento { gap: 20px; grid-template-columns: minmax(0, 1fr) !important; } /* the grid block sets its columns inline */
+#bento > .orna-card { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; padding: 32px; border: 0; border-radius: var(--round); overflow: hidden; }
+#bento > .orna-card > .orna-title { font-size: 1.7em; }
+#bento > .orna-card > p { margin: 0 0 .7em; }
+#bento > .orna-card > p:has(img) { margin: auto -32px -32px 0; padding-top: 20px; }
+#bento > .orna-card > p > img { display: block; border-radius: 14px 0 0 0; }
+#out-reports-art { width: 100%; margin: auto 0 -32px; padding: 20px 0 0; }
+#out-reports-art p { display: flex; gap: 16px; height: 300px; margin: 0; }
+#out-reports-art img { flex: 1; min-width: 0; height: 100%; object-fit: cover; object-position: left top; border-radius: 10px 10px 0 0; box-shadow: 0 8px 24px rgba(15, 23, 42, .18); }
+#bento > #out-decks { background: #1e1b4b; color: #ffffff; }
+#bento > #out-decks a { color: #c7d2fe; }
+#bento pre { width: 100%; padding: 24px; font-size: 1em; margin: auto 0 0; white-space: pre-wrap; }
+@media (min-width: 992px) {
+  #bento { grid-template-columns: repeat(12, minmax(0, 1fr)) !important; }
+  #out-reports, #out-ai { grid-column: span 7; }
+  #out-decks, #out-sites { grid-column: span 5; }
+}
+
+/* Example cards: a picture of the document, a round icon with the title, and one wide button. */
+#page-index #examples { padding-top: 40px; background: linear-gradient(var(--soft), var(--page-bg)); }
+#page-index #examples h2 { font: 700 .95rem/1.4 var(--font); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+#examples .orna-card { display: flex; flex-direction: column; padding: 0 22px 22px; border: 0; border-radius: 8px; overflow: hidden; box-shadow: 0 6px 20px rgba(15, 23, 42, .12); }
+#examples .orna-card > p:first-child { margin: 0 -22px; }
+#examples .orna-card img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; border-bottom: 1px solid var(--border); }
+#examples .orna-card:first-child img { object-position: center; } /* the cover has its title in the middle */
+#examples h3 { display: flex; align-items: center; gap: 14px; margin: 18px 0 .5em; font-size: 1.25em; }
+#examples h3 svg { box-sizing: border-box; flex: none; width: 44px; height: 44px; padding: 12px; border-radius: 50%; background: #3f66dc; color: #ffffff; } /* the fontawesome plugin draws icons as SVG */
+#examples .orna-card:nth-child(2) h3 svg { background: #be185d; }
+#examples .orna-card:nth-child(3) h3 svg { background: #b45309; }
+#examples .orna-buttons { display: block; margin: auto 0 0; }
+#examples .orna-buttons a { display: block; padding: 9px; border-radius: 99px; text-align: center; box-shadow: none; }
+
+#workflow .orna-card { min-width: 0; border-radius: 18px; }
+#workflow .orna-title { font-size: 1.5em; }
+#workflow pre { white-space: pre-wrap; }
 
 /* Long text stays readable on wide screens; tables, code, grids and bands use the whole container. */
 .orna-container > p, .orna-container > ul, .orna-container > ol, .orna-container > blockquote { max-width: 860px; }
-:is(#hero, #download, #beta-hero, #thanks) .orna-container > p { margin-inline: auto; }
+:is(#download, #beta-hero, #thanks) .orna-container > p { margin-inline: auto; }
 
 /* The docs bar (id:docbar in the _*nav.orna partials): one row to swipe on phones, so it does not push the page down. */
 @media (max-width: 600px) {

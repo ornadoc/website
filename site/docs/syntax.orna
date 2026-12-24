@@ -97,11 +97,13 @@ The front matter sets up the whole page:
 ```yaml
 title: Quarterly report
 theme:
-  name: dark             # light, dark, auto, sepia, ocean
+  # light, dark, auto, sepia or ocean
+  name: dark
   background: "#0b1120"
   max-width: 900px
   accent: "#f472b6"
-  --brand: "#db2777"     # your own variable, use it as var(--brand)
+  # your own variable, use it as var(--brand)
+  --brand: "#db2777"
 ```
 
 ::: details title:"Everything else is Markdown"

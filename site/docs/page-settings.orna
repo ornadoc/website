@@ -332,7 +332,7 @@ Test data - do not share.
 
 ## Shared settings (.ornarc)
 
-Optionally, keep your colors, fonts, variables, headers and page setup in one `.ornarc` file, and every document uses them. Without one, nothing changes: each document uses its own front matter and the defaults. It has the same `key: value` lines as the front matter, without the `---` lines. Lines starting with `#` are comments.
+Optionally, keep your colors, fonts, variables, headers and page setup in one `.ornarc` file, and every document uses them. Without one, nothing changes: each document uses its own front matter and the defaults. It has the same `key: value` lines as the front matter, without the `---` lines. A `#` with a space after it starts a comment, on its own line or after a value: `name: dark # for the talk`. To keep ` # ` in a value, quote it.
 
 ````
 # Acme brand: every document below this folder uses it

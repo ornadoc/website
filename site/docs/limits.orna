@@ -17,7 +17,7 @@ Ornadoc is built so that a document cannot attack the person who reads it, or th
 
 ::: grid 2
 ::: card title:"No scripts from documents"
-Raw HTML in a document is shown as text, not run. Links can only use `http`, `https`, `mailto` and `tel`, never `javascript:` or other schemes. Images embedded in Markdown as `data:image/...` are shown. Only Ornadoc's own blocks add scripts.
+Raw HTML in a document is removed, not run. Links can only use `http`, `https`, `mailto` and `tel`, never `javascript:` or other schemes. Images embedded in Markdown as `data:image/...` are shown. Only Ornadoc's own blocks add scripts.
 :::
 ::: card title:"No CSS tricks"
 Property values are checked: no `;`, braces, `url(...)` or `expression(...)`, so a value cannot add styles, load tracking images or break the page. Custom variable names in the front matter may only use letters, digits, `-` and `_`.

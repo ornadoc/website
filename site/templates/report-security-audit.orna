@@ -1,0 +1,112 @@
+---
+title: Security audit report
+theme:
+  max-width: 960px
+  name: light
+  accent: "#0f766e"
+  font-family: "Inter, system-ui, sans-serif"
+pdf:
+  size: A4
+  margin: 16mm 18mm
+  header-right: "Confidential"
+  footer-left: "{{client}} - security audit"
+  footer-right: "{page}"
+vars:
+  client: Example Corp
+  system: Customer portal
+  auditor: Your Company
+  period: February 8 - 19, 2027
+---
+::: cover background:"#0b1f24" color:"#e6fffb"
+![Ornadoc](logo-white.svg)
+
+:span[CONFIDENTIAL]{letter-spacing:5px color:#5eead4}
+
+# Security audit
+
+## {{client}} - {{system}}
+
+{{auditor}} · {{period}}
+:::
+
+# Summary
+
+We tested the {{system}} of {{client}} and found **9 issues**, one of them critical. The critical issue was fixed during the audit. We recommend fixing both high issues before the next release.
+
+::: grid 4
+::: card title:"Critical"
+:badge[1]{danger} fixed
+:::
+::: card title:"High"
+:badge[2]{danger} open
+:::
+::: card title:"Medium"
+:badge[3]{warning} open
+:::
+::: card title:"Low"
+:badge[3]{info} open
+:::
+:::
+
+::: chart bar title:"Findings by area" colors:"#0f766e"
+labels: Access, Sessions, Input, Config, Packages
+Findings: 3, 2, 1, 2, 1
+:::
+
+::: pagebreak
+
+# Scope and method
+
+| In scope | Not in scope |
+|----------|--------------|
+| Web application and its API | Mobile apps |
+| Sign-in, roles and permissions | Office network |
+| Cloud configuration | Social engineering |
+
+::: steps
+1. **Map** - list every page, endpoint and role.
+2. **Test** - automated scans, then manual tests with two accounts per role.
+3. **Confirm** - reproduce each issue and rate its severity.
+4. **Retest** - check the fixes.
+:::
+
+# Main findings
+
+| ID | Finding | Severity | Status |
+|----|---------|----------|--------|
+| F-1 | Invoices of other customers can be opened | :badge[Critical]{danger} | :badge[Fixed]{success} |
+| F-2 | Sessions stay valid after a password change | :badge[High]{danger} | :badge[Open]{warning} |
+| F-3 | Support role can edit permissions | :badge[High]{danger} | :badge[Open]{warning} |
+| F-4 | No limit on sign-in attempts | :badge[Medium]{warning} | :badge[Open]{warning} |
+
+::: pagebreak
+
+## F-1 Invoices of other customers can be opened
+
+:badge[Critical]{danger} :badge[Access control]{neutral} :badge[Fixed]{success}
+
+**What we found.** The invoice page checks that a user is signed in, but not that the invoice is theirs.
+
+**Impact.** Any customer could read the names, addresses and amounts on other customers' invoices.
+
+::: box tip title:"Recommendation"
+Check the owner of the invoice on the server for every request, and add a test that opens it from a second account.
+:::
+
+## F-2 Sessions stay valid after a password change
+
+:badge[High]{danger} :badge[Sessions]{neutral} :badge[Open]{warning}
+
+**What we found.** Changing the password does not sign out other devices.
+
+**Impact.** Someone with a stolen session keeps access after the owner reacts.
+
+::: box tip title:"Recommendation"
+End every other session when the password changes.
+:::
+
+## Next steps
+
+- [x] Fix F-1 and retest
+- [ ] Fix F-2 and F-3 before the next release
+- [ ] Plan the medium and low findings for next quarter

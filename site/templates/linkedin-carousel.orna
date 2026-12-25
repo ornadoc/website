@@ -1,0 +1,68 @@
+---
+title: LinkedIn carousel
+layout: slides
+theme:
+  name: dark
+  background: "linear-gradient(160deg, #0f172a 0%, #1e1b4b 100%)"
+  color: "#f8fafc"
+  accent: "#fbbf24"
+pdf:
+  size: "1080px 1350px"
+vars:
+  name: Your Name
+  topic: meetings
+---
+:span[CASE STUDY]{color:#fbbf24 letter-spacing:5px}
+
+# We cut our {{topic}} in half. Nobody missed them.
+
+### Here is what we changed, in 3 steps.
+
+**{{name}}** · Swipe →
+
+---
+
+## The problem
+
+# 14 hours
+
+### a week in {{topic}}, for each person on the team.
+
+::: box warning title:"The real cost"
+Most were status updates that nobody needed to hear live.
+:::
+
+---
+
+## What we did
+
+::: steps
+1. **Wrote updates down** - one short page, every Monday.
+2. **Asked for a decision** - no decision to make, no meeting.
+3. **Kept two days free** - Tuesday and Thursday have no calls.
+:::
+
+---
+
+## What happened
+
+::: grid 2
+::: card title:"Before"
+# 14 h
+:::
+::: card title:"After" border-color:"#fbbf24"
+# 6 h
+:::
+:::
+
+### Hours in {{topic}} per week, after three months.
+
+---
+
+::: center
+# Which meeting would you cancel first?
+
+### Tell me in the comments.
+
+Follow **{{name}}** for more.
+:::

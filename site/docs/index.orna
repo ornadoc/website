@@ -17,7 +17,7 @@ New here? [Get started](/docs/getting-started.orna) takes you from install to yo
 
 ::: grid 3
 ::: card title:":fa[rocket] Get started"
-Install, write and build your first document, preview it live, check it in CI.
+Install, write and build your first document, and preview it live.
 
 [Read →](/docs/getting-started.orna)
 :::
@@ -45,6 +45,11 @@ Themes, PDF page setup, covers, headers and footers, slide decks.
 Turn a folder of `.orna` files into a site with navigation and search.
 
 [Read →](/docs/sites.orna)
+:::
+::: card title:":fa[gears] Build in CI"
+Check documents in pull requests and attach a PDF to every release.
+
+[Read →](/docs/ci.orna)
 :::
 ::: card title:":fa[puzzle-piece] Plugins and extending"
 Add diagrams, icons and a sitemap with ready-made plugins, or write your own blocks and themes.

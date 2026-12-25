@@ -1,0 +1,81 @@
+---
+title: Incident postmortem
+theme:
+  max-width: 960px
+  name: light
+  accent: "#b91c1c"
+  font-family: "'Segoe UI', system-ui, sans-serif"
+pdf:
+  size: A4
+  margin: 14mm 16mm
+  footer-left: "{{incident}} · {{date}}"
+  footer-right: "{page} / {pages}"
+vars:
+  incident: INC-207
+  what: Checkout unavailable
+  date: March 4, 2027
+  lead: Your Name
+---
+![Ornadoc](logo.svg)
+
+# {{what}}
+
+:badge[SEV 1]{danger} :badge[Resolved]{success} **{{incident}}** · {{date}} · Incident lead: **{{lead}}**
+
+::: grid 3
+::: card title:"Duration"
+**47 minutes**
+:::
+::: card title:"Failed checkouts"
+**1,840**
+:::
+::: card title:"Time to detect"
+**6 minutes**
+:::
+:::
+
+## Summary
+
+A database migration locked the `orders` table at a busy hour. Checkout requests waited for the lock, used up every connection and failed. Stopping the migration brought checkout back. No orders were lost or charged twice.
+
+::: chart line title:"Failed checkouts (%)" colors:"#b91c1c" lines:"Alert: 5"
+labels: 14:00, 14:10, 14:20, 14:30, 14:40, 14:50, 15:00
+Failed: 0, 38, 92, 95, 90, 12, 0
+:::
+
+::: pagebreak
+
+## Timeline (UTC)
+
+::: timeline
+- **14:02** - The migration starts with the 3.18 release.
+- **14:08** - An alert fires: more than 5% of checkouts fail.
+- **14:15** - Incident opened, status page updated.
+- **14:31** - The table lock is found.
+- **14:43** - The migration is stopped.
+- **14:49** - Checkout is back to normal.
+:::
+
+## Root cause
+
+The migration added a column with a default value, which rewrote the whole table under a lock. It took 2 seconds in staging, where the table has 10,000 rows. Production has 48 million.
+
+::: grid 2
+::: card title:"What went well"
+- The alert fired within minutes
+- The status page was updated early
+:::
+::: card title:"What went wrong"
+- Staging data was too small to show the problem
+- Nobody knew how to stop a migration safely
+:::
+:::
+
+## Actions
+
+| Action | Owner | Due | Status |
+|--------|-------|-----|--------|
+| Block table-locking migrations in CI | Platform | Mar 11 | :badge[Done]{success} |
+| Set a 5 second lock timeout | Database | Mar 13 | :badge[In progress]{warning} |
+| Test migrations on production-size data | Platform | Mar 28 | :badge[To do]{neutral} |
+| Write a runbook for stopping migrations | Database | Mar 20 | :badge[To do]{neutral} |

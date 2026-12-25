@@ -1,0 +1,125 @@
+---
+title: API reference
+theme:
+  max-width: 960px
+  name: light
+  accent: "#0369a1"
+  font-family: "Inter, system-ui, sans-serif"
+pdf:
+  size: A4
+  margin: 16mm 18mm
+  header-right: "{{product}} API {{version}}"
+  footer-right: "{page} / {pages}"
+vars:
+  product: Bookshelf
+  version: v1
+  base: https://api.example.com/v1
+  support: api@example.com
+---
+![Ornadoc](logo.svg)
+
+# {{product}} API
+
+:badge[Stable]{success} Version **{{version}}** · Base URL: **{{base}}**
+
+Read and manage the books in a library. Requests and responses are JSON over HTTPS.
+
+## Quick start
+
+::: steps
+1. **Get a key** - create one under Settings > API keys.
+2. **Send it** - in the `Authorization` header of every request.
+3. **Read the answer** - `200` with JSON, or an [error](#errors).
+:::
+
+```bash
+curl https://api.example.com/v1/books?limit=2 \
+  -H "Authorization: Bearer YOUR_API_KEY"
+```
+
+::: box warning title:"Keep your key secret"
+Call the API from your server, never from a web page or a mobile app.
+:::
+
+## Errors
+
+| Status | Meaning | What to do |
+|--------|---------|------------|
+| `400` | The request is not valid | Read `message`, fix the request |
+| `401` | The key is missing or wrong | Check the `Authorization` header |
+| `404` | No such book | Check the ID |
+| `429` | Over 100 requests a minute | Wait for `Retry-After` seconds |
+
+## Endpoints
+
+```openapi
+# Put your own OpenAPI file (YAML or JSON) here in place of this one.
+openapi: 3.0.3
+info:
+  title: Endpoints
+  version: 1.0.0
+servers:
+  - url: https://api.example.com/v1
+tags:
+  - name: Books
+paths:
+  /books:
+    get:
+      tags: [Books]
+      summary: List books
+      parameters:
+        - {name: author, in: query, description: Only books by this author, schema: {type: string}}
+        - {name: limit, in: query, description: Books per page, schema: {type: integer, default: 20}}
+      responses:
+        "200":
+          description: A page of books
+          content:
+            application/json:
+              schema: {type: array, items: {$ref: "#/components/schemas/Book"}}
+    post:
+      tags: [Books]
+      summary: Add a book
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: "#/components/schemas/Book"}
+      responses:
+        "201": {description: The new book}
+        "400": {description: A field is missing or not valid}
+  /books/{id}:
+    get:
+      tags: [Books]
+      summary: Get one book
+      parameters:
+        - {name: id, in: path, required: true, schema: {type: string}}
+      responses:
+        "200": {description: The book}
+        "404": {description: No such book}
+    delete:
+      tags: [Books]
+      summary: Delete a book
+      parameters:
+        - {name: id, in: path, required: true, schema: {type: string}}
+      responses:
+        "204": {description: Deleted}
+components:
+  schemas:
+    Book:
+      type: object
+      required: [title, author]
+      properties:
+        id: {type: string, description: Set by the server}
+        title: {type: string}
+        author: {type: string}
+        year: {type: integer}
+```
+
+## Changes
+
+::: timeline
+- **1.0** - First stable version.
+- **0.9** - Added `author` to the book list.
+:::
+
+Questions? Write to {{support}}.

@@ -36,7 +36,7 @@ Yes. Everything Ornadoc builds stands on its own: a single HTML file, a PDF, a P
 ::: details id:ci title:"Does it work in CI or Docker, with no browser installed?"
 Yes, except PDF and PowerPoint. HTML pages, whole websites and `orna check` need no browser: diagrams and math run later, in the reader's browser. Only `-o file.pdf` and `-o file.pptx` need Chrome, Chromium or Edge, because the browser draws the pages. Without one, a PowerPoint deck has simpler, editable slides.
 
-- **GitHub Actions:** the Ubuntu runners already have Google Chrome, so PDF export works as it is.
+- **GitHub Actions:** the Ubuntu runners already have Google Chrome, so PDF export works as it is. [Workflows to copy](/docs/ci.orna).
 - **Docker or a slim image:** install a browser first, for example `apt-get install -y chromium`, or set `ORNA_CHROME` to its path.
 :::
 ::: details title:"How is it different from Pandoc, Quarto, Marp or Slidev?"
@@ -55,7 +55,7 @@ The folder with `orna` is not on your `PATH`, the list of folders your terminal 
 ::: details id:macos-blocked title:"macOS says `orna cannot be opened`"
 macOS blocks programs downloaded from the internet that are not from the App Store. Allow it once with `xattr -d com.apple.quarantine orna`, or open System Settings > Privacy & Security and click "Open Anyway".
 :::
-::: details title:"PDF export fails or says it cannot find Chrome"
+::: details id:chrome-root title:"PDF export fails or says it cannot find Chrome"
 PDF and PowerPoint export use Chrome, Chromium or Edge. Run `orna install-chrome` to download a small one, install one yourself, or point Ornadoc at it with `ORNA_CHROME`, for example `export ORNA_CHROME=/usr/bin/chromium`. HTML output does not need a browser.
 
 In Docker, or anywhere you run as root, Chrome refuses to start without its `--no-sandbox` option and the export fails with "chrome print failed". Point `ORNA_CHROME` at a small script that adds it:

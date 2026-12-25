@@ -29,7 +29,7 @@ git clone https://github.com/ornadoc/website
 cd website && ./build.sh
 ```
 
-`build.sh` builds `orna` from source, copies orna's examples into `site/examples/`, renders each template's PDF, installs the sitemap, mermaid, fontawesome and google-analytics plugins for this build only, runs `orna check site`, and writes `dist/`.
+`build.sh` builds `orna` from source, copies orna's examples into `site/examples/`, installs the mermaid, sitemap, fontawesome and google-analytics plugins for this build only, renders each template's PDF, runs `orna check site`, and writes `dist/`.
 
 | Variable | Default | Use |
 |----------|---------|-----|
@@ -78,7 +78,7 @@ Links between pages point to `.orna` files (`/docs/data.orna`). The build turns 
 ## Common changes
 
 - **New page:** give it a `seo: url:` in its front matter. The [sitemap plugin](../plugin-sitemap) lists only pages that have one in `dist/sitemap.xml`.
-- **New template:** add the `.orna` file to `site/templates/` and a card to `templates/index.orna`. `build.sh` makes its PDF and its `.orna.txt` download.
+- **New template:** add the `.orna` file to `site/templates/`, then a card under its category in `templates/index.orna`, a link in the index at the top of that page, and a picture of its first page: `pdftoppm -r 100 -f 1 -l 1 -png -singlefile site/templates/NAME.pdf p && convert p.png -resize 640x -gravity north -crop 640x360+0+0 +repage -quality 82 site/img/templates/NAME.webp` (`-gravity center` for a cover). `build.sh` makes its PDF and its `.orna.txt` download. Name it `report-*` unless it is a slide deck: the phone test skips decks.
 - **An example or template on the home page changed:** render its page again, for example `pdftoppm -r 200 -f 1 -l 1 -png -singlefile site/examples/proposal.pdf p && convert p.png -resize 640x -quality 82 site/img/proposal-cover.webp`.
 - **New orna release:** run `site/benchmark/bench.sh` again on an idle computer and update `benchmarks.orna`.
 - **Bigger benchmark documents:** `site/benchmark/make-docs.sh` writes `large.md.txt` and `huge.md.txt`. Change the script, not the files, then run the benchmark again.

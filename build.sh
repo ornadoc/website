@@ -37,6 +37,11 @@ else
   echo "warning: no examples at $src/examples, the Templates and showcase pages will be broken" >&2
 fi
 
+# Plugins are installed for this build only. Mermaid comes first: the template PDFs below have diagrams.
+export ORNA_PLUGINS="$PWD/.bin/plugins"
+rm -rf "$ORNA_PLUGINS"
+"$orna" plugin add "${ORNA_MERMAID:-../plugin-mermaid}" >/dev/null
+
 # The Templates page offers each template's PDF and its source as a download.
 # Four at a time: each PDF starts its own Chrome.
 for t in site/templates/*.orna; do
@@ -60,14 +65,10 @@ fi
 # The AI guide shows the cheat sheet from the skill, so there is one copy of it.
 sed -n '/^````$/,/^````$/p' site/skills/ornadoc/SKILL.md.txt > site/docs/_cheat-sheet.orna
 
-# sitemap.xml for search engines comes from the sitemap plugin (../plugin-sitemap),
-# installed for this build only. It lists each page at its seo: url:, so the
+# sitemap.xml for search engines comes from the sitemap plugin (../plugin-sitemap).
+# It lists each page at its seo: url:, so the
 # sample documents in examples/, which have none, are left out.
-export ORNA_PLUGINS="$PWD/.bin/plugins"
-rm -rf "$ORNA_PLUGINS"
 "$orna" plugin add "${ORNA_SITEMAP:-../plugin-sitemap}" >/dev/null
-# Diagrams in the docs and examples need the mermaid plugin.
-"$orna" plugin add "${ORNA_MERMAID:-../plugin-mermaid}" >/dev/null
 # The :fa[...] icons in the cards and docs need the fontawesome plugin.
 "$orna" plugin add "${ORNA_FONTAWESOME:-../plugin-fontawesome}" >/dev/null
 # Google Analytics and the cookie banner: settings under plugins: in site/.ornarc.

@@ -1,0 +1,182 @@
+---
+title: Build documents in CI - Ornadoc
+seo:
+  description: Check and build Ornadoc documents in GitHub Actions - catch mistakes in pull requests, attach a PDF to every release, write release notes from Git and publish a website.
+  url: https://ornadoc.com/docs/ci/
+---
+::: include file:/_nav.orna
+
+::: container
+::: include file:/docs/_docnav.orna
+
+# Build documents in CI
+
+Keep a document next to your code and let CI build it: mistakes are caught in the pull request, and every release gets a fresh PDF. The examples are for GitHub Actions. `orna` is one program with no other dependencies, so other CI systems [work the same way](#other-ci-systems).
+
+::: toc depth:2 title:"On this page"
+
+## Check every pull request
+
+`orna check` finds unknown blocks, misspelled properties, broken chart data, invalid OpenAPI and missing files, and names the line. It exits with status 1, so the pull request fails. It needs no browser.
+
+Save this as `.github/workflows/docs.yml`, and change `docs/` to your folder or file:
+
+```yaml
+name: Documents
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Install orna
+        run: |
+          curl -fsSL https://github.com/ornadoc/ornadoc/releases/latest/download/orna_linux_amd64.tar.gz -o orna.tar.gz
+          sudo tar -xzf orna.tar.gz -C /usr/local/bin --strip-components=1 --wildcards '*/orna'
+
+      - name: Check the documents
+        run: orna check docs/
+```
+
+::: box tip title:"Pin the version"
+`latest` always gets the newest release. For builds that never change on their own, name a version: in the address, change `latest/download` to `download/v0.1.1`.
+:::
+
+## Attach a PDF to every release
+
+When you publish a release on GitHub, this builds the PDF and adds it to the release's files. GitHub's Ubuntu runners already have Google Chrome, which PDF export needs. Save it as `.github/workflows/release-pdf.yml`:
+
+```yaml
+name: Release PDF
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+jobs:
+  pdf:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Install orna
+        run: |
+          curl -fsSL https://github.com/ornadoc/ornadoc/releases/latest/download/orna_linux_amd64.tar.gz -o orna.tar.gz
+          sudo tar -xzf orna.tar.gz -C /usr/local/bin --strip-components=1 --wildcards '*/orna'
+
+      - name: Build the PDF
+        run: orna build docs/manual.orna -o manual.pdf
+
+      - name: Add it to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: gh release upload "$TAG" manual.pdf --clobber
+```
+
+A release made by another workflow with the default `GITHUB_TOKEN` does not start this one: that is a GitHub rule. In that case, add the install, build and upload steps to the workflow that makes the release.
+
+## Diagrams and other plugins
+
+Plugins are not part of `orna`, so CI has to install the ones your documents use. Add a step after *Install orna*:
+
+```yaml
+      - name: Install plugins
+        run: orna plugin add https://github.com/ornadoc/plugin-mermaid
+```
+
+Without it nothing fails: a [Mermaid](/plugins/mermaid.orna) diagram shows as a code block.
+
+## Release notes from Git
+
+A document can be written by a script. This lists the commits since the previous tag and builds them as a PDF:
+
+```bash
+previous=$(git describe --tags --abbrev=0 HEAD^)
+{
+  echo "# Changes since $previous"
+  echo
+  echo '```'
+  git log --no-merges --pretty='%h  %s' "$previous"..HEAD
+  echo '```'
+} > notes.orna
+orna build notes.orna -o release-notes.pdf
+```
+
+In GitHub Actions, give the checkout step the full history first, or there are no older tags to compare with:
+
+```yaml
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+```
+
+The commits sit in a code block on purpose: whatever a commit message contains, it is shown as text.
+
+## Publish a website
+
+A [folder of pages](/docs/sites.orna) can go to GitHub Pages on every push to `main`. In the repository, set Settings > Pages > Source to *GitHub Actions* once, then save this as `.github/workflows/pages.yml`:
+
+```yaml
+name: Website
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Install orna
+        run: |
+          curl -fsSL https://github.com/ornadoc/ornadoc/releases/latest/download/orna_linux_amd64.tar.gz -o orna.tar.gz
+          sudo tar -xzf orna.tar.gz -C /usr/local/bin --strip-components=1 --wildcards '*/orna'
+
+      - name: Build the site
+        run: |
+          orna check site
+          orna build site -o dist
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+      - uses: actions/deploy-pages@v4
+```
+
+## Other CI systems
+
+GitLab CI, Jenkins and the rest need the same three commands: download `orna`, run `orna check`, run `orna build`. On an ARM machine, download `orna_linux_arm64.tar.gz`.
+
+Two things differ from GitHub's runners when you build a PDF or PowerPoint file:
+
+- **There may be no browser.** Install one, for example with `apt-get install -y chromium`, or run [`orna install-chrome`](/docs/cli.orna#orna-install-chrome).
+- **Jobs in a container run as root**, and Chrome refuses to start as root. The [FAQ has the fix](/docs/faq.orna#chrome-root).
+
+HTML pages, websites and `orna check` need neither.
+
+Need a document to start from? The [developer templates](/templates/index.orna#developer) include a technical spec, an API reference and a postmortem.
+
+:::
+
+::: include file:/_footer.orna

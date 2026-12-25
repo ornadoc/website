@@ -1,7 +1,7 @@
 ---
 title: Templates - Ornadoc
 seo:
-  description: Free Ornadoc templates for slide decks, PDF reports and web pages - pitch decks, sales proposals, invoices, resumes and more. Preview, download the PDF or copy the source.
+  description: Free Ornadoc templates by purpose - technical specs, API docs, pitch decks, proposals, reports, invoices, meeting minutes, resumes and more. Preview, download the PDF or copy the source.
   url: https://ornadoc.com/templates/
   robots: index, follow
 ---
@@ -11,363 +11,138 @@ seo:
 
 # Templates
 
-Twenty slide decks, PDF reports and web pages to start from. Preview one, take its source and replace the text with yours. The colors, fonts and backgrounds are a few lines at the top of each file.
+Finished documents to start from. Pick what you need, take its source and replace the text with yours. [How to use one](#how-to-use-a-template)
 
-**Jump to:** [🎞️ Presentations](#presentations) · [📄 Reports & PDFs](#reports-and-pdfs) · [🌐 Web pages](#web-pages) · [How to use one](#how-to-use-a-template)
-
-::: box tip title:"Make it yours in a minute"
-Most templates keep the names, dates and other values you change in `vars:` at the top, and their look in `theme:`. Change `accent`, `background` or `font-family`, and swap `logo.svg` for your own logo.
+::: grid 3 id:tpl-index
+::: card title:":fa[code] Developer"
+- [Technical spec / RFC](#tpl-report-tech-spec)
+- [API reference](#tpl-report-api-reference)
+- [Incident postmortem](#tpl-report-postmortem)
+- [Security audit report](#tpl-report-security-audit)
+- [White paper](#tpl-report-whitepaper)
+- [Tech talk](#tpl-terminal-talk)
 :::
-
-## Presentations
-
-Present in the browser with the arrow keys, export one slide per PDF page (16:9, or any [size](/docs/reports.orna#slides) such as a portrait LinkedIn carousel), or open them in PowerPoint with `-o deck.pptx`.
-
-### Business
-
-::: grid 3
-::: card
-::: section id:tpl-aurora-pitch
-**Aurora**
+::: card title:":fa[bullhorn] Sales & marketing"
+- [Investor pitch, short](#tpl-aurora-pitch)
+- [Investor pitch, full](#tpl-pitch)
+- [Client proposal](#tpl-proposal)
+- [Product launch](#tpl-ember-launch)
+- [Landing page](#tpl-product-page)
 :::
-An investor pitch: title, problem and answer, traction chart. 3 slides.
-
-:badge[pitch]{neutral} :badge[dark]{neutral} :badge[gradient]{neutral} :badge[chart]{neutral}
-
-::: button new-tab href:/templates/aurora-pitch.orna
-Preview
+::: card title:":fa[chart-column] Reports & finance"
+- [Quarterly business review](#tpl-boardroom-qbr)
+- [Quarterly report](#tpl-demo)
+- [Annual report](#tpl-report-annual)
+- [Monthly sales review](#tpl-sales-review)
+- [Invoice](#tpl-report-invoice)
 :::
-::: button new-tab secondary href:/templates/aurora-pitch.pdf
-PDF
+::: card title:":fa[list-check] Team & projects"
+- [Meeting minutes](#tpl-report-minutes)
+- [Weekly status report](#tpl-report-status)
+- [Product roadmap](#tpl-blueprint-roadmap)
+- [Sprint retrospective](#tpl-sorbet-retro)
 :::
-::: button new-tab secondary href:/templates/aurora-pitch.orna.txt
-Source
+::: card title:":fa[graduation-cap] Teaching & events"
+- [Lecture](#tpl-chalk-lecture)
+- [Conference opener](#tpl-lagoon-keynote)
+- [One-idea slide](#tpl-paper-minimal)
+- [Research paper](#tpl-report-paper)
 :::
-:::
-::: card
-::: section id:tpl-boardroom-qbr
-**Boardroom**
-:::
-A quarterly business review with KPI cards, a regional chart and next steps. 3 slides.
-
-:badge[report]{neutral} :badge[light]{neutral} :badge[serif]{neutral} :badge[kpi]{neutral}
-
-::: button new-tab href:/templates/boardroom-qbr.orna
-Preview
-:::
-::: button new-tab secondary href:/templates/boardroom-qbr.pdf
-PDF
-:::
-::: button new-tab secondary href:/templates/boardroom-qbr.orna.txt
-Source
-:::
-:::
-::: card
-::: section id:tpl-acme-pitch
-**Acme Analytics**
-:::
-A full investor pitch: problem, product, market, numbers and the ask. 7 slides.
-
-:badge[pitch]{neutral} :badge[dark]{neutral} :badge[chart]{neutral}
-
-::: button new-tab href:/examples/pitch.orna
-Preview
-:::
-::: button new-tab secondary href:/examples/pitch.pdf
-PDF
-:::
-::: button secondary href:/showcase/pitch.orna
-Source & details
-:::
+::: card title:":fa[user] Personal & social"
+- [Resume](#tpl-report-resume)
+- [LinkedIn carousel](#tpl-linkedin-carousel)
 :::
 :::
 
-### Product
+## Developer
+
+Specs, API docs and reports for engineering teams.
 
 ::: grid 3
-::: card
-::: section id:tpl-ember-launch
-**EMBER**
-:::
-A bold product launch with big type and three feature cards. 2 slides.
+::: card id:tpl-report-tech-spec
+![First page of the technical spec / RFC template](/img/templates/report-tech-spec.webp)
 
-:badge[launch]{neutral} :badge[dark]{neutral} :badge[bold]{neutral}
+### Technical spec / RFC
 
-::: button new-tab href:/templates/ember-launch.orna
+:badge[PDF]{danger} :badge[4 pages]{neutral}
+
+Problem, design, alternatives, risks and rollout, with architecture, sequence, data model and Gantt diagrams. Needs the [mermaid plugin](/plugins/mermaid.orna).
+
+::: button new-tab href:/templates/report-tech-spec.orna
 Preview
 :::
-::: button new-tab secondary href:/templates/ember-launch.pdf
+::: button new-tab secondary href:/templates/report-tech-spec.pdf
 PDF
 :::
-::: button new-tab secondary href:/templates/ember-launch.orna.txt
+::: button new-tab secondary href:/templates/report-tech-spec.orna.txt
 Source
 :::
 :::
-::: card
-::: section id:tpl-blueprint-roadmap
-**Blueprint**
-:::
-A roadmap in Now, Next and Later columns with a quarterly timeline. 2 slides.
+::: card id:tpl-report-api-reference
+![First page of the API reference template](/img/templates/report-api-reference.webp)
 
-:badge[roadmap]{neutral} :badge[dark]{neutral} :badge[timeline]{neutral}
+### API reference
 
-::: button new-tab href:/templates/blueprint-roadmap.orna
+:badge[PDF]{danger} :badge[4 pages]{neutral}
+
+Quick start, errors and every endpoint, drawn from an OpenAPI description. Paste yours in.
+
+::: button new-tab href:/templates/report-api-reference.orna
 Preview
 :::
-::: button new-tab secondary href:/templates/blueprint-roadmap.pdf
+::: button new-tab secondary href:/templates/report-api-reference.pdf
 PDF
 :::
-::: button new-tab secondary href:/templates/blueprint-roadmap.orna.txt
+::: button new-tab secondary href:/templates/report-api-reference.orna.txt
 Source
 :::
 :::
-:::
+::: card id:tpl-report-postmortem
+![First page of the incident postmortem template](/img/templates/report-postmortem.webp)
 
-### Tech, education & events
+### Incident postmortem
 
-::: grid 3
-::: card
-::: section id:tpl-terminal-talk
-**$ terminal**
-:::
-A tech talk in monospace with code, a tip and a before-after table. 3 slides.
+:badge[PDF]{danger} :badge[2 pages]{neutral}
 
-:badge[talk]{neutral} :badge[code]{neutral} :badge[monospace]{neutral} :badge[dark]{neutral}
+Impact in numbers, a timeline, the root cause and the actions that follow.
 
-::: button new-tab href:/templates/terminal-talk.orna
+::: button new-tab href:/templates/report-postmortem.orna
 Preview
 :::
-::: button new-tab secondary href:/templates/terminal-talk.pdf
+::: button new-tab secondary href:/templates/report-postmortem.pdf
 PDF
 :::
-::: button new-tab secondary href:/templates/terminal-talk.orna.txt
+::: button new-tab secondary href:/templates/report-postmortem.orna.txt
 Source
 :::
 :::
-::: card
-::: section id:tpl-chalk-lecture
-**Chalk**
-:::
-A lecture on warm paper: numbered ideas, a formula and homework. 2 slides.
+::: card id:tpl-report-security-audit
+![First page of the security audit report template](/img/templates/report-security-audit.webp)
 
-:badge[education]{neutral} :badge[sepia]{neutral} :badge[serif]{neutral} :badge[math]{neutral}
+### Security audit report
 
-::: button new-tab href:/templates/chalk-lecture.orna
+:badge[PDF]{danger} :badge[4 pages]{neutral}
+
+A cover, findings by severity and area, then each issue with its impact and fix.
+
+::: button new-tab href:/templates/report-security-audit.orna
 Preview
 :::
-::: button new-tab secondary href:/templates/chalk-lecture.pdf
+::: button new-tab secondary href:/templates/report-security-audit.pdf
 PDF
 :::
-::: button new-tab secondary href:/templates/chalk-lecture.orna.txt
+::: button new-tab secondary href:/templates/report-security-audit.orna.txt
 Source
 :::
 :::
-::: card
-::: section id:tpl-lagoon-keynote
-**Lagoon**
-:::
-A conference opener with the event, the city and a timed agenda. 2 slides.
+::: card id:tpl-report-whitepaper
+![First page of the white paper template](/img/templates/report-whitepaper.webp)
 
-:badge[event]{neutral} :badge[ocean]{neutral} :badge[agenda]{neutral}
+### White paper
 
-::: button new-tab href:/templates/lagoon-keynote.orna
-Preview
-:::
-::: button new-tab secondary href:/templates/lagoon-keynote.pdf
-PDF
-:::
-::: button new-tab secondary href:/templates/lagoon-keynote.orna.txt
-Source
-:::
-:::
-:::
+:badge[PDF]{danger} :badge[3 pages]{neutral}
 
-### Team & personal
-
-::: grid 3
-::: card
-::: section id:tpl-sorbet-retro
-**🍧 Sorbet**
-:::
-A sprint retrospective in pastel cards: went well, was hard, we try. 2 slides.
-
-:badge[team]{neutral} :badge[pastel]{neutral} :badge[cards]{neutral}
-
-::: button new-tab href:/templates/sorbet-retro.orna
-Preview
-:::
-::: button new-tab secondary href:/templates/sorbet-retro.pdf
-PDF
-:::
-::: button new-tab secondary href:/templates/sorbet-retro.orna.txt
-Source
-:::
-:::
-::: card
-::: section id:tpl-paper-minimal
-**Paper.**
-:::
-One idea per slide: huge type, white space and one red line. 1 slide.
-
-:badge[minimal]{neutral} :badge[light]{neutral} :badge[typography]{neutral}
-
-::: button new-tab href:/templates/paper-minimal.orna
-Preview
-:::
-::: button new-tab secondary href:/templates/paper-minimal.pdf
-PDF
-:::
-::: button new-tab secondary href:/templates/paper-minimal.orna.txt
-Source
-:::
-:::
-:::
-
-## Reports and PDFs
-
-Pages for print: paper size, margins, headers, footers and page numbers are set in `pdf:`. Open the HTML to read on screen, or build the PDF.
-
-### Business & finance
-
-::: grid 3
-::: card
-::: section id:tpl-report-annual
-**Annual report**
-:::
-A cover page, a letter with KPI cards and a chart, then the highlights of the year. 3 pages.
-
-:badge[report]{neutral} :badge[cover]{neutral} :badge[chart]{neutral} :badge[A4]{neutral}
-
-::: button new-tab href:/templates/report-annual.orna
-Preview
-:::
-::: button new-tab secondary href:/templates/report-annual.pdf
-PDF
-:::
-::: button new-tab secondary href:/templates/report-annual.orna.txt
-Source
-:::
-:::
-::: card
-::: section id:tpl-report-invoice
-**INVOICE**
-:::
-An invoice with line items, totals and payment details in the footer. 1 page.
-
-:badge[finance]{neutral} :badge[minimal]{neutral} :badge[table]{neutral} :badge[A4]{neutral}
-
-::: button new-tab href:/templates/report-invoice.orna
-Preview
-:::
-::: button new-tab secondary href:/templates/report-invoice.pdf
-PDF
-:::
-::: button new-tab secondary href:/templates/report-invoice.orna.txt
-Source
-:::
-:::
-::: card
-::: section id:tpl-report-status
-**Status: on track**
-:::
-A weekly project status with traffic-light badges, risks and a checklist. 1 page.
-
-:badge[project]{neutral} :badge[badges]{neutral} :badge[table]{neutral} :badge[A4]{neutral}
-
-::: button new-tab href:/templates/report-status.orna
-Preview
-:::
-::: button new-tab secondary href:/templates/report-status.pdf
-PDF
-:::
-::: button new-tab secondary href:/templates/report-status.orna.txt
-Source
-:::
-:::
-::: card
-::: section id:tpl-sales-proposal
-**Proposal**
-:::
-A client proposal with a cover, plan, pricing table and signature boxes. The client, price and dates are variables. 5 pages.
-
-:badge[sales]{neutral} :badge[cover]{neutral} :badge[variables]{neutral} :badge[A4]{neutral}
-
-::: button new-tab href:/examples/proposal.orna
-Preview
-:::
-::: button new-tab secondary href:/examples/proposal.pdf
-PDF
-:::
-::: button secondary href:/showcase/proposal.orna
-Source & details
-:::
-:::
-::: card
-::: section id:tpl-sales-review
-**Sales review**
-:::
-The month in KPI cards, charts and a sortable deals table, all read from CSV files. Landscape.
-
-:badge[sales]{neutral} :badge[CSV data]{neutral} :badge[chart]{neutral} :badge[A4]{neutral}
-
-::: button new-tab href:/examples/sales-review.orna
-Preview
-:::
-::: button new-tab secondary href:/examples/sales-review.pdf
-PDF
-:::
-::: button secondary href:/showcase/sales-review.orna
-Source & details
-:::
-:::
-::: card
-::: section id:tpl-quarterly-report
-**Quarterly report**
-:::
-The long one: it uses nearly every block, with a cover, contents, charts and formulas. 10 pages.
-
-:badge[report]{neutral} :badge[cover]{neutral} :badge[toc]{neutral} :badge[A4]{neutral}
-
-::: button new-tab href:/examples/demo.orna
-Preview
-:::
-::: button new-tab secondary href:/examples/demo.pdf
-PDF
-:::
-::: button secondary href:/showcase/demo.orna
-Source & details
-:::
-:::
-:::
-
-### Personal & technical
-
-::: grid 3
-::: card
-::: section id:tpl-report-resume
-**Alex Morgan**
-:::
-A one-page resume with an experience timeline and skill tags. 1 page.
-
-:badge[resume]{neutral} :badge[serif]{neutral} :badge[timeline]{neutral} :badge[A4]{neutral}
-
-::: button new-tab href:/templates/report-resume.orna
-Preview
-:::
-::: button new-tab secondary href:/templates/report-resume.pdf
-PDF
-:::
-::: button new-tab secondary href:/templates/report-resume.orna.txt
-Source
-:::
-:::
-::: card
-::: section id:tpl-report-whitepaper
-**White paper**
-:::
-A technical paper with a dark cover, contents, method steps and a chart with a target line. 3 pages.
-
-:badge[paper]{neutral} :badge[cover]{neutral} :badge[toc]{neutral} :badge[letter]{neutral}
+A dark cover, contents, method steps and a chart with a target line.
 
 ::: button new-tab href:/templates/report-whitepaper.orna
 Preview
@@ -379,38 +154,116 @@ PDF
 Source
 :::
 :::
-::: card
-::: section id:tpl-report-paper
-**Theorem & proof**
-:::
-An academic paper that proves the Basel problem: abstract, numbered equations, a lemma, a chart and references. 4 pages.
+::: card id:tpl-terminal-talk
+![First slide of the tech talk template](/img/templates/terminal-talk.webp)
 
-:badge[paper]{neutral} :badge[math]{neutral} :badge[serif]{neutral} :badge[A4]{neutral}
+### Tech talk
 
-::: button new-tab href:/templates/report-paper.orna
+:badge[Slides]{warning} :badge[3 slides]{neutral}
+
+A monospace deck with code, a tip and a before-after table.
+
+::: button new-tab href:/templates/terminal-talk.orna
 Preview
 :::
-::: button new-tab secondary href:/templates/report-paper.pdf
+::: button new-tab secondary href:/templates/terminal-talk.pdf
 PDF
 :::
-::: button new-tab secondary href:/templates/report-paper.orna.txt
+::: button new-tab secondary href:/templates/terminal-talk.orna.txt
 Source
 :::
 :::
 :::
 
-## Web pages
+## Sales & marketing
 
-Made to be read in the browser. They print to PDF too.
+Win investors and clients, launch a product.
 
 ::: grid 3
-::: card
-::: section id:tpl-product-page
-**Know your sales**
-:::
-A product landing page with features, results, plans, a comparison and an FAQ.
+::: card id:tpl-aurora-pitch
+![First slide of the investor pitch, short template](/img/templates/aurora-pitch.webp)
 
-:badge[landing page]{neutral} :badge[light]{neutral} :badge[pricing]{neutral}
+### Investor pitch, short
+
+:badge[Slides]{warning} :badge[3 slides]{neutral}
+
+Title, problem and answer, and a traction chart on a dark gradient.
+
+::: button new-tab href:/templates/aurora-pitch.orna
+Preview
+:::
+::: button new-tab secondary href:/templates/aurora-pitch.pdf
+PDF
+:::
+::: button new-tab secondary href:/templates/aurora-pitch.orna.txt
+Source
+:::
+:::
+::: card id:tpl-pitch
+![First slide of the investor pitch, full template](/img/templates/pitch.webp)
+
+### Investor pitch, full
+
+:badge[Slides]{warning} :badge[7 slides]{neutral}
+
+Problem, product, market, numbers and the ask.
+
+::: button new-tab href:/examples/pitch.orna
+Preview
+:::
+::: button new-tab secondary href:/examples/pitch.pdf
+PDF
+:::
+::: button secondary href:/showcase/pitch.orna
+Source & details
+:::
+:::
+::: card id:tpl-proposal
+![First page of the client proposal template](/img/templates/proposal.webp)
+
+### Client proposal
+
+:badge[PDF]{danger} :badge[5 pages]{neutral}
+
+A cover, plan, pricing table and signature boxes. The client, price and dates are variables.
+
+::: button new-tab href:/examples/proposal.orna
+Preview
+:::
+::: button new-tab secondary href:/examples/proposal.pdf
+PDF
+:::
+::: button secondary href:/showcase/proposal.orna
+Source & details
+:::
+:::
+::: card id:tpl-ember-launch
+![First slide of the product launch template](/img/templates/ember-launch.webp)
+
+### Product launch
+
+:badge[Slides]{warning} :badge[2 slides]{neutral}
+
+Big type on black and three feature cards.
+
+::: button new-tab href:/templates/ember-launch.orna
+Preview
+:::
+::: button new-tab secondary href:/templates/ember-launch.pdf
+PDF
+:::
+::: button new-tab secondary href:/templates/ember-launch.orna.txt
+Source
+:::
+:::
+::: card id:tpl-product-page
+![First page of the landing page template](/img/templates/product-page.webp)
+
+### Landing page
+
+:badge[Web page]{info}
+
+Features, results, plans, a comparison and an FAQ.
 
 ::: button new-tab href:/examples/product-page.orna
 Preview
@@ -424,15 +277,330 @@ Source & details
 :::
 :::
 
+## Reports & finance
+
+Show how the business is doing, and get paid.
+
+::: grid 3
+::: card id:tpl-boardroom-qbr
+![First slide of the quarterly business review template](/img/templates/boardroom-qbr.webp)
+
+### Quarterly business review
+
+:badge[Slides]{warning} :badge[3 slides]{neutral}
+
+KPI cards, a regional chart and next steps.
+
+::: button new-tab href:/templates/boardroom-qbr.orna
+Preview
+:::
+::: button new-tab secondary href:/templates/boardroom-qbr.pdf
+PDF
+:::
+::: button new-tab secondary href:/templates/boardroom-qbr.orna.txt
+Source
+:::
+:::
+::: card id:tpl-demo
+![First page of the quarterly report template](/img/templates/demo.webp)
+
+### Quarterly report
+
+:badge[PDF]{danger} :badge[11 pages]{neutral}
+
+The long one: a cover, contents, charts and formulas. It uses nearly every block.
+
+::: button new-tab href:/examples/demo.orna
+Preview
+:::
+::: button new-tab secondary href:/examples/demo.pdf
+PDF
+:::
+::: button secondary href:/showcase/demo.orna
+Source & details
+:::
+:::
+::: card id:tpl-report-annual
+![First page of the annual report template](/img/templates/report-annual.webp)
+
+### Annual report
+
+:badge[PDF]{danger} :badge[3 pages]{neutral}
+
+A cover, a letter with KPI cards and a chart, then the highlights of the year.
+
+::: button new-tab href:/templates/report-annual.orna
+Preview
+:::
+::: button new-tab secondary href:/templates/report-annual.pdf
+PDF
+:::
+::: button new-tab secondary href:/templates/report-annual.orna.txt
+Source
+:::
+:::
+::: card id:tpl-sales-review
+![First page of the monthly sales review template](/img/templates/sales-review.webp)
+
+### Monthly sales review
+
+:badge[PDF]{danger} :badge[landscape]{neutral}
+
+KPI cards, charts and a sortable deals table, all read from CSV files.
+
+::: button new-tab href:/examples/sales-review.orna
+Preview
+:::
+::: button new-tab secondary href:/examples/sales-review.pdf
+PDF
+:::
+::: button secondary href:/showcase/sales-review.orna
+Source & details
+:::
+:::
+::: card id:tpl-report-invoice
+![First page of the invoice template](/img/templates/report-invoice.webp)
+
+### Invoice
+
+:badge[PDF]{danger} :badge[1 page]{neutral}
+
+Line items, totals and payment details in the footer.
+
+::: button new-tab href:/templates/report-invoice.orna
+Preview
+:::
+::: button new-tab secondary href:/templates/report-invoice.pdf
+PDF
+:::
+::: button new-tab secondary href:/templates/report-invoice.orna.txt
+Source
+:::
+:::
+:::
+
+## Team & projects
+
+Keep everyone up to date.
+
+::: grid 3
+::: card id:tpl-report-minutes
+![First page of the meeting minutes template](/img/templates/report-minutes.webp)
+
+### Meeting minutes
+
+:badge[PDF]{danger} :badge[1 page]{neutral}
+
+Decisions first, then action items with owners and dates, and the discussion.
+
+::: button new-tab href:/templates/report-minutes.orna
+Preview
+:::
+::: button new-tab secondary href:/templates/report-minutes.pdf
+PDF
+:::
+::: button new-tab secondary href:/templates/report-minutes.orna.txt
+Source
+:::
+:::
+::: card id:tpl-report-status
+![First page of the weekly status report template](/img/templates/report-status.webp)
+
+### Weekly status report
+
+:badge[PDF]{danger} :badge[1 page]{neutral}
+
+Traffic-light badges, risks, decisions needed and a checklist.
+
+::: button new-tab href:/templates/report-status.orna
+Preview
+:::
+::: button new-tab secondary href:/templates/report-status.pdf
+PDF
+:::
+::: button new-tab secondary href:/templates/report-status.orna.txt
+Source
+:::
+:::
+::: card id:tpl-blueprint-roadmap
+![First slide of the product roadmap template](/img/templates/blueprint-roadmap.webp)
+
+### Product roadmap
+
+:badge[Slides]{warning} :badge[2 slides]{neutral}
+
+Now, Next and Later columns with a quarterly timeline.
+
+::: button new-tab href:/templates/blueprint-roadmap.orna
+Preview
+:::
+::: button new-tab secondary href:/templates/blueprint-roadmap.pdf
+PDF
+:::
+::: button new-tab secondary href:/templates/blueprint-roadmap.orna.txt
+Source
+:::
+:::
+::: card id:tpl-sorbet-retro
+![First slide of the sprint retrospective template](/img/templates/sorbet-retro.webp)
+
+### Sprint retrospective
+
+:badge[Slides]{warning} :badge[2 slides]{neutral}
+
+Pastel cards: went well, was hard, we try.
+
+::: button new-tab href:/templates/sorbet-retro.orna
+Preview
+:::
+::: button new-tab secondary href:/templates/sorbet-retro.pdf
+PDF
+:::
+::: button new-tab secondary href:/templates/sorbet-retro.orna.txt
+Source
+:::
+:::
+:::
+
+## Teaching & events
+
+Teach a class, speak on a stage, publish research.
+
+::: grid 3
+::: card id:tpl-chalk-lecture
+![First slide of the lecture template](/img/templates/chalk-lecture.webp)
+
+### Lecture
+
+:badge[Slides]{warning} :badge[2 slides]{neutral}
+
+Numbered ideas, a formula and homework on warm paper.
+
+::: button new-tab href:/templates/chalk-lecture.orna
+Preview
+:::
+::: button new-tab secondary href:/templates/chalk-lecture.pdf
+PDF
+:::
+::: button new-tab secondary href:/templates/chalk-lecture.orna.txt
+Source
+:::
+:::
+::: card id:tpl-lagoon-keynote
+![First slide of the conference opener template](/img/templates/lagoon-keynote.webp)
+
+### Conference opener
+
+:badge[Slides]{warning} :badge[2 slides]{neutral}
+
+The event, the city and a timed agenda.
+
+::: button new-tab href:/templates/lagoon-keynote.orna
+Preview
+:::
+::: button new-tab secondary href:/templates/lagoon-keynote.pdf
+PDF
+:::
+::: button new-tab secondary href:/templates/lagoon-keynote.orna.txt
+Source
+:::
+:::
+::: card id:tpl-paper-minimal
+![First slide of the one-idea slide template](/img/templates/paper-minimal.webp)
+
+### One-idea slide
+
+:badge[Slides]{warning} :badge[1 slide]{neutral}
+
+Huge type, white space and one red line.
+
+::: button new-tab href:/templates/paper-minimal.orna
+Preview
+:::
+::: button new-tab secondary href:/templates/paper-minimal.pdf
+PDF
+:::
+::: button new-tab secondary href:/templates/paper-minimal.orna.txt
+Source
+:::
+:::
+::: card id:tpl-report-paper
+![First page of the research paper template](/img/templates/report-paper.webp)
+
+### Research paper
+
+:badge[PDF]{danger} :badge[4 pages]{neutral}
+
+Abstract, numbered equations, a lemma, a chart and references.
+
+::: button new-tab href:/templates/report-paper.orna
+Preview
+:::
+::: button new-tab secondary href:/templates/report-paper.pdf
+PDF
+:::
+::: button new-tab secondary href:/templates/report-paper.orna.txt
+Source
+:::
+:::
+:::
+
+## Personal & social
+
+Present yourself and your ideas.
+
+::: grid 3
+::: card id:tpl-report-resume
+![First page of the resume template](/img/templates/report-resume.webp)
+
+### Resume
+
+:badge[PDF]{danger} :badge[1 page]{neutral}
+
+One page with an experience timeline and skill tags.
+
+::: button new-tab href:/templates/report-resume.orna
+Preview
+:::
+::: button new-tab secondary href:/templates/report-resume.pdf
+PDF
+:::
+::: button new-tab secondary href:/templates/report-resume.orna.txt
+Source
+:::
+:::
+::: card id:tpl-linkedin-carousel
+![First slide of the LinkedIn carousel template](/img/templates/linkedin-carousel.webp)
+
+### LinkedIn carousel
+
+:badge[Slides]{warning} :badge[5 slides, portrait]{neutral}
+
+A hook, the problem, steps, the result and a question. Upload the PDF to LinkedIn as a document.
+
+::: button new-tab href:/templates/linkedin-carousel.orna
+Preview
+:::
+::: button new-tab secondary href:/templates/linkedin-carousel.pdf
+PDF
+:::
+::: button new-tab secondary href:/templates/linkedin-carousel.orna.txt
+Source
+:::
+:::
+:::
+
 ## How to use a template
 
 ::: steps
 1. **Get the source** - click *Source*, save it as `deck.orna`, and save [logo.svg](/templates/logo.svg) or [logo-white.svg](/templates/logo-white.svg) next to it, or point the image at your own logo. Templates with a *Source & details* button have a page of their own, with the source and any data files to save next to it.
-2. **Edit** - change the `vars:` and the text. Preview live with `orna preview deck.orna`. Starting from scratch? `orna new deck -type slides` (or `-type report`) writes a smaller starter.
+2. **Edit** - change the `vars:` and the text, and set your colors and font under `theme:`. Preview live with `orna preview deck.orna`. Starting from scratch? `orna new deck -type slides` (or `-type report`) writes a smaller starter.
 3. **Build** - `orna build deck.orna -o deck.pdf`, or `-o deck.html`, or `-o deck.pptx` for slides.
 :::
 
-Made something you like? Themes and blocks can be shared as a [plugin](/dev/plugins.orna).
+The badge on each template is what it is made for, not a limit: every one also builds as a web page and as a PDF. Slides are presented in the browser with the arrow keys and can be [any size](/docs/reports.orna#slides). Reports set their paper, margins, headers and footers under `pdf:`.
+
+Building the same document every week or on every release? Let [CI build it](/docs/ci.orna). Made something you like? Themes and blocks can be shared as a [plugin](/dev/plugins.orna).
 
 :::
 

@@ -1,0 +1,51 @@
+---
+title: Meeting minutes
+theme:
+  max-width: 960px
+  name: light
+  accent: "#1d4ed8"
+  font-family: "'Segoe UI', system-ui, sans-serif"
+pdf:
+  size: A4
+  margin: 14mm 16mm
+  footer-left: "{{meeting}} · {{date}}"
+  footer-right: "{page} / {pages}"
+vars:
+  meeting: Product weekly
+  date: March 9, 2027
+  time: 10:00 - 10:45
+  place: Room 2 and video call
+  notes: Your Name
+---
+![Ornadoc](logo.svg)
+
+# {{meeting}}
+
+**{{date}}**, {{time}} · {{place}} · Notes: **{{notes}}**
+
+**Present:** Ana, Ben, Chloe, David · **Absent:** Emma · **Next meeting:** March 16
+
+::: box success title:"Decisions"
+1. The beta opens on **March 22** for 50 customers.
+2. Dark mode moves to the next release.
+:::
+
+## Action items
+
+| What | Who | By |
+|------|-----|----|
+| Send the beta invitations | Ana | Mar 15 |
+| Fix the sign-up form on phones | Ben | Mar 17 |
+| Write the help page for exports | Chloe | Mar 19 |
+
+## Discussion
+
+**Beta launch.** Two blocking bugs are left, both with a fix in review. Support asked for a week's notice, so the date moved from March 15 to March 22.
+
+**Customer feedback.** Five of eight customers we called asked for scheduled exports. Chloe will estimate the work.
+
+## From last time
+
+- [x] Choose the beta customers
+- [x] Update the pricing page
+- [ ] Book the user interviews

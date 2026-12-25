@@ -1,0 +1,129 @@
+---
+title: Technical specification
+# The diagrams need the mermaid plugin: orna plugin add https://github.com/ornadoc/plugin-mermaid
+theme:
+  max-width: 960px
+  name: light
+  accent: "#4338ca"
+  font-family: "Inter, system-ui, sans-serif"
+pdf:
+  size: A4
+  margin: 16mm 18mm
+  header-right: "{{id}}"
+  footer-left: "{{feature}}"
+  footer-right: "{page} / {pages}"
+vars:
+  id: RFC-014
+  feature: Webhook delivery service
+  author: Your Name
+  reviewers: Backend, Security
+  updated: March 12, 2027
+---
+![Ornadoc](logo.svg)
+
+# {{feature}}
+
+:badge[In review]{warning} **{{id}}** · Author: **{{author}}** · Reviewers: **{{reviewers}}** · Updated {{updated}}
+
+::: box info title:"Summary"
+Move webhook delivery out of the API into its own service with a queue. A slow customer endpoint can no longer slow down the API, and failed deliveries are retried for 24 hours.
+:::
+
+## Problem
+
+Webhooks are sent inside the API request. When a customer's server is slow, our API is slow too, and a delivery that fails is lost.
+
+| Today | Target |
+|-------|--------|
+| 2.1% of deliveries lost | Under 0.01% |
+| p95 API latency 840 ms | Under 200 ms |
+| No delivery history | 30 days, searchable |
+
+::: grid 2
+::: card title:"Goals"
+- Deliver every event at least once
+- Keep the API fast when an endpoint is down
+- Let customers see and replay deliveries
+:::
+::: card title:"Not in scope"
+- Exactly-once delivery
+- New event types
+- Changes to the payload format
+:::
+:::
+
+## Design
+
+```mermaid title:"Architecture"
+flowchart LR
+  API[API] --> Q[(Queue)]
+  Q --> W[Delivery worker]
+  W --> C[Customer endpoint]
+  W --> DB[(Delivery log)]
+  W -- retry --> Q
+```
+
+```mermaid title:"A failed delivery"
+sequenceDiagram
+  API->>Queue: event
+  Queue->>Worker: event
+  Worker->>Customer: POST, signed
+  Customer-->>Worker: 503
+  Worker->>Queue: retry in 30 s
+```
+
+### Data model
+
+```mermaid
+erDiagram
+  direction LR
+  ENDPOINT ||--o{ DELIVERY : receives
+  EVENT ||--o{ DELIVERY : creates
+  DELIVERY ||--|{ ATTEMPT : has
+```
+
+### Interface
+
+```json
+{
+  "id": "evt_1042",
+  "type": "invoice.paid",
+  "attempt": 2,
+  "created": "2027-03-12T09:30:00Z"
+}
+```
+
+## Alternatives
+
+| Option | For | Against | Decision |
+|--------|-----|---------|----------|
+| Own worker and queue | Full control, uses our stack | We run it | :badge[Chosen]{success} |
+| Hosted webhook service | Fast to start | Cost, customer data leaves us | :badge[Rejected]{neutral} |
+| Retry inside the API | Smallest change | API stays slow | :badge[Rejected]{neutral} |
+
+## Risks
+
+::: box warning title:"Duplicate deliveries"
+At-least-once delivery means a customer can get the same event twice. Every event carries a stable `id`, and the docs explain how to ignore repeats.
+:::
+
+## Rollout
+
+```mermaid
+gantt
+  dateFormat YYYY-MM-DD
+  axisFormat %b %d
+  tickInterval 1week
+  section Build
+  Queue and worker   :a, 2027-03-22, 14d
+  Delivery log       :b, after a, 7d
+  section Release
+  10% of customers   :c, after b, 7d
+  Everyone           :d, after c, 7d
+```
+
+## Open questions
+
+- [ ] How long do we keep payloads in the log?
+- [ ] Do we disable an endpoint after days of failures?
+- [x] Do we sign requests? Yes, with HMAC-SHA256

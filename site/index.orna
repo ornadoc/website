@@ -72,8 +72,8 @@ orna build review.orna -o review.pdf
 
 Five pages with a cover, a plan, pricing and signatures. See the [PDF](/examples/proposal.pdf) or the [web page](/examples/proposal.orna).
 
-::: button secondary href:/showcase/proposal.orna#source
-View the source
+::: button secondary href:/showcase/proposal.orna
+See template
 :::
 :::
 ::: card
@@ -83,8 +83,8 @@ View the source
 
 KPI cards, charts and a sortable table from CSV files. See the [PDF](/examples/sales-review.pdf) or the [web page](/examples/sales-review.orna).
 
-::: button secondary href:/showcase/sales-review.orna#source
-View the source
+::: button secondary href:/showcase/sales-review.orna
+See template
 :::
 :::
 ::: card
@@ -94,8 +94,8 @@ View the source
 
 Seven slides. [Present them](/examples/pitch.orna) in the browser, or open them [in PowerPoint](/examples/pitch.pptx).
 
-::: button secondary href:/showcase/pitch.orna#source
-View the source
+::: button secondary href:/showcase/pitch.orna
+See template
 :::
 :::
 :::

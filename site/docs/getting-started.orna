@@ -106,7 +106,7 @@ Each preview takes the first free port from 4321, so you can preview several doc
 orna check hello.orna docs/
 ```
 
-`check` renders everything and reports each problem with its line, for example `line 12: unknown property "colr"`. It exits with status 1 when anything fails, so it fits in CI.
+`check` renders everything and reports each problem with its line, for example `line 12: unknown property "colr"`. It exits with status 1 when anything fails, so it fits [in CI](/docs/ci.orna).
 
 ::: box info title:"Already have Markdown?"
 Rename `README.md` to `README.orna` - or don't: Ornadoc renders `.md` files too. Everything you add is optional.
@@ -121,7 +121,7 @@ Blocks, styles and variables in ten minutes.
 [Basics →](/docs/syntax.orna)
 :::
 ::: card title:":fa[clipboard] Start from a template"
-Twenty finished decks, reports and pages to copy.
+Finished specs, decks, reports and pages to copy.
 
 [Templates →](/templates/index.orna)
 :::

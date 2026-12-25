@@ -12,7 +12,7 @@ seo:
 ::: section id:hero-text
 # Write in Markdown. Ship a designed document.
 
-One text file becomes a print-ready PDF, a PowerPoint deck or a web page. A folder of them becomes a website. Free, open source and [in public beta](/beta.orna).
+One text file becomes a print-ready PDF, a PowerPoint deck or a web page. A folder of them becomes a website. Free, open source and [in public beta](#beta).
 
 ::: button big href:/docs/getting-started.orna
 Get started
@@ -21,7 +21,8 @@ Get started
 Explore examples
 :::
 
-Linux, macOS and Windows · Works offline · No account
+Linux, macOS and Windows · Works offline · No account  
+Nothing to install: [try the live editor →](https://editor.ornadoc.com)
 :::
 ::: section id:terminal
 Start a report
@@ -91,7 +92,7 @@ View the source
 
 ### :fa[rocket] Pitch to investors
 
-Seven slides. [Present them](/examples/pitch.orna) in the browser, or finish them [in PowerPoint](/examples/pitch.pptx).
+Seven slides. [Present them](/examples/pitch.orna) in the browser, or open them [in PowerPoint](/examples/pitch.pptx).
 
 ::: button secondary href:/showcase/pitch.orna#source
 View the source
@@ -184,7 +185,7 @@ Proposals, invoices, white papers. Set the paper size, cover, headers and page n
 :::
 :::
 ::: card id:out-decks title:"Slide decks"
-Present in the browser, export a PDF that keeps the design, or a PowerPoint file with text and tables you can edit.
+Present in the browser, export a PDF that keeps the design, or a PowerPoint file with the same look, or with text and tables you can edit.
 
 [Slides guide →](/docs/reports.orna#slides)
 
@@ -273,6 +274,21 @@ MIT licensed and in public beta. Bug reports, ideas and pull requests are welcom
 :::
 :::
 
+::: section id:beta
+::: container
+## Help us test the beta
+
+Ornadoc works, and we use it every day, but names and options may still change before 1.0. Try it on a real document and tell us what breaks, looks wrong or confuses you.
+
+::: button href:https://github.com/ornadoc/ornadoc/issues/new
+Report a bug
+:::
+::: button secondary href:/beta.orna
+What to test
+:::
+:::
+:::
+
 ::: container
 ## Questions
 
@@ -286,7 +302,7 @@ Yes. Ornadoc is open source under the MIT license, for personal and commercial u
 No. Ornadoc runs on your machine and needs no internet. The pages it builds load nothing from the internet unless your document links to it.
 :::
 ::: details title:"Do I have to install anything else?"
-Only for PDFs: Ornadoc prints them with Chrome, Chromium or Edge, and you probably have one already. Web pages, websites and PowerPoint files need nothing else.
+Only for PDFs and PowerPoint files: Ornadoc draws them with Chrome, Chromium or Edge, and you probably have one already. Web pages and websites need nothing else.
 :::
 ::: details title:"I already have Markdown files. Do they work?"
 Yes. Ornadoc builds `.md` files as they are. Add blocks only where you want them.

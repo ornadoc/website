@@ -80,5 +80,5 @@ Spacing: padding, margin, margin-top, margin-right, margin-bottom, margin-left, 
 - **Footnotes** must be defined in the same block that uses them. For text outside blocks, the notes can go at the end of the document.
 - **Inline labels** are plain text: no Markdown inside `:badge[...]`.
 - **Diagrams** in `mermaid` fences need a plugin: `orna plugin add https://github.com/ornadoc/plugin-mermaid`. Without it they show as code, and `orna check` does not check their syntax.
-- **PowerPoint keeps the content, not the design:** charts become tables, cards become text, an `excel` fence becomes a short placeholder (a `csv` fence stays a table), `pdf: size` is ignored, and includes, SVG and remote images are left out. For an exact copy of the slides, build a PDF.
+- **PowerPoint slides are exact pictures of the HTML** (needs Chrome), so their text cannot be edited. When the user wants to edit it, add `-editable`: this keeps the content, not the design. Cards become text, an `excel` fence becomes a short placeholder (a `csv` fence stays a table), `pdf: size` is ignored, and includes, SVG and remote images are left out.
 - **Slides do not scroll.** Keep each one to a heading and a few short points, a chart or a grid, then look at the PDF for text that does not fit.

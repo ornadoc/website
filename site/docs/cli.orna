@@ -12,7 +12,7 @@ seo:
 # Command line
 
 ```
-orna build   <doc.orna | doc.md | - | folder>  [-o out] [-base dir] [-root dir]
+orna build   <doc.orna | doc.md | - | folder>  [-o out] [-base dir] [-root dir] [-editable]
 orna check   [-root dir] <doc | folder>...
 orna preview <doc | folder> [-addr 127.0.0.1:4321-4340] [-interval 250ms] [-root dir]
 orna new     <file> [-type doc | slides | report]
@@ -37,7 +37,8 @@ Renders a document to HTML or PDF, or a folder to a website.
 | `orna build doc.orna` | `doc.html` next to it |
 | `orna build doc.orna -o out/report.html` | HTML at that path |
 | `orna build doc.orna -o report.pdf` | A PDF (needs Chrome or Chromium) |
-| `orna build deck.orna -o deck.pptx` | An editable [PowerPoint file](/docs/reports.orna#powerpoint-and-google-slides) of a slide deck. Google Slides opens it too |
+| `orna build deck.orna -o deck.pptx` | A [PowerPoint file](/docs/reports.orna#powerpoint-and-google-slides) of a slide deck that looks exactly like the HTML (needs Chrome or Chromium). Google Slides opens it too |
+| `orna build deck.orna -o deck.pptx -editable` | The same deck as text and tables you can edit, with a simpler look |
 | `orna build README.md` | Plain Markdown works too |
 | `cat doc.orna \| orna build -` | HTML on standard output |
 | `orna build site/ -o public/` | A [website](/docs/sites.orna) (default output folder: `dist`) |
@@ -47,6 +48,7 @@ Renders a document to HTML or PDF, or a folder to a website.
 |------|---------|
 | `-o` | Output file (`.html`, `.htm`, `.pdf`, or `.pptx` for a slide deck) or, for a folder, the output folder |
 | `-base dir` | With `-` (standard input): the folder that includes, images and `src:` files are read from. Without it, a document from standard input cannot read files |
+| `-editable` | With a `.pptx` output: text and tables to edit in PowerPoint, instead of pictures of the slides |
 | `-root dir` | Where paths starting with `/` begin, such as `::: include file:/_nav.orna`. Default: the document's folder. Use it to build one page of a site on its own |
 
 The output is one self-contained HTML file: styles and scripts are inside it, and only the blocks a page uses add their CSS and JavaScript. Images stay as files next to it.

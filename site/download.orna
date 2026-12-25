@@ -16,6 +16,7 @@ Everything here is free and open source. Pick what you want to do:
 |-------------|-----|
 | Read an `.orna` file someone sent you | [The Viewer app](#read) |
 | Turn text into web pages, PDFs and slides | [The `orna` program](#create) |
+| Try Ornadoc without installing anything | [The live editor](https://editor.ornadoc.com) |
 | Write with a live preview beside your text | [The VS Code extension](#write) |
 | Add diagrams, icons or website extras | [A plugin](#plugins) |
 
@@ -32,7 +33,7 @@ Windows and macOS show a warning the first time. [Here is how to allow the app â
 ::: section id:create
 ## Create: the `orna` program
 
-One program for the terminal. It turns a text file into a web page, a PDF or a PowerPoint deck, and a folder of them into a website. Only PDF export needs something more: Chrome, Chromium or Edge.
+One program for the terminal. It turns a text file into a web page, a PDF or a PowerPoint deck, and a folder of them into a website. Only PDF and PowerPoint export need something more: Chrome, Chromium or Edge.
 
 ::: include file:/_orna-downloads.orna
 

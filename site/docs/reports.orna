@@ -134,7 +134,7 @@ pdf:
 # Ornadoc 1.0
 ````
 
-Any [paper size](/docs/page-settings.orna#pdf-pages) works too, like `"A4 landscape"`. The PowerPoint export stays 16:9.
+Any [paper size](/docs/page-settings.orna#pdf-pages) works too, like `"A4 landscape"`. The PowerPoint export keeps that size, except with `-editable`, which is always 16:9.
 
 To bring blocks in with an effect or draw a chart point by point, add `animate:` - each slide replays its animations when you open it, and the PDF shows the final state. See [Animation](/docs/animation.orna) and the [animated slides example](/showcase/animations.orna).
 
@@ -142,19 +142,22 @@ To see a whole deck with its source, open the [slide deck example](/showcase/sli
 
 ## PowerPoint and Google Slides
 
-`orna build deck.orna -o deck.pptx` exports the deck as a PowerPoint file you can edit. Google Slides (File > Import slides, or open the file from Drive) and Keynote open it too.
+`orna build deck.orna -o deck.pptx` exports a PowerPoint file whose slides look exactly like the HTML: each one is a sharp picture drawn with Chrome, at the deck's own size, with emoji, cards, charts, diagrams and math. Web links can be clicked, and the slide's text is the picture's description, for screen readers. Google Slides (File > Import slides, or open the file from Drive) and Keynote open it too. It takes a second or two per slide.
 
-| In Ornadoc | In PowerPoint |
+To change the text in PowerPoint, add `-editable`. The look is then simpler. Without Chrome you get this version too, with a warning:
+
+| In Ornadoc | In PowerPoint, with `-editable` |
 |----------|---------------|
 | First `#` or `##` heading | The slide title (a `#` heading makes a centered title slide) |
 | Paragraphs, lists, quotes, code | Editable text, with bold, italic, code and links kept |
-| Tables, ```` ```csv ````, `::: chart` | Editable tables (a chart becomes its data table) |
+| Tables, ```` ```csv ```` | Editable tables |
+| `::: chart`, ```` ```mermaid ```` (with the [mermaid plugin](https://github.com/ornadoc/plugin-mermaid)) | Pictures, as in the deck |
 | Local `.png`, `.jpg`, `.gif` images | Pictures |
 | `theme:` - `name`, `background-color`, `color`, `accent`, `background-image` | Slide colors and background |
 | Cards, boxes, grids | Their text, one after another |
-| Mermaid, math | Their source, as code text |
+| Math | Its source, as code text |
 
-It doesn't need Chrome. The look of cards, charts and diagrams is not kept: export to PDF for an exact copy. Excel and OpenAPI blocks, includes, SVG and remote images are left out, tables show their first 15 rows and 8 columns, and text that doesn't fit is made smaller.
+Charts and diagrams are drawn with Chrome. Without it, a chart becomes its data table and a diagram its source; the rest never needs Chrome. The look of cards is not kept. Excel and OpenAPI blocks, includes, SVG and remote images are left out, tables show their first 15 rows and 8 columns, and text that doesn't fit is made smaller.
 
 ## Next
 

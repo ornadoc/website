@@ -12,7 +12,7 @@ seo:
 
 # :fa[rocket] Pitch deck
 
-A 7-slide investor pitch with a dark theme. Write the deck as text, present it in the browser, send it as a PDF, or open it in PowerPoint or Google Slides to polish the design.
+A 7-slide investor pitch with a dark theme. Write the deck as text, present it in the browser, send it as a PDF, or open it in PowerPoint or Google Slides.
 
 ::: button new-tab href:/examples/pitch.orna
 Present
@@ -31,7 +31,7 @@ Source as a file
 
 - `layout: slides` and `---` between slides
 - Problem and pricing as cards, a traction chart, a diagram of how the product works
-- Exports to PDF and to an editable PowerPoint file
+- Exports to PDF and to PowerPoint, exactly as it looks or with text you can edit
 
 ## Source
 

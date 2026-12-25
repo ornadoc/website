@@ -3,13 +3,13 @@
    are set in .ornarc. Pages carry no inline styles: blocks are picked by their id. */
 
 /* Full-width bands: they cancel the page padding (48px top, 32px sides). */
-#topbar, #hero, #difference, #outputs, #examples, #workflow, #ecosystem, #download, #footer { margin-left: -32px; margin-right: -32px; border-radius: 0; }
+#topbar, #hero, #difference, #outputs, #examples, #workflow, #ecosystem, #beta, #download, #footer { margin-left: -32px; margin-right: -32px; border-radius: 0; }
 
 /* Header (_nav.orna): a brand bar with the search box in it. */
 #topbar { position: relative; z-index: 20; margin-top: -48px; margin-bottom: 0; padding: 10px 32px;
   background: var(--ink); color: var(--on-brand); box-shadow: 0 4px 16px rgba(15, 23, 42, .18); }
 #topbar .orna-nav { background: transparent; padding: 0; margin: 0; }
-:is(#topbar, #beta-hero) .orna-badge { background: var(--highlight); color: var(--ink); }
+#beta-hero .orna-badge { background: var(--highlight); color: var(--ink); }
 html { scroll-padding-top: 16px; }
 /* The search box (the container after the bar) belongs to the header: see-through white on ink. */
 #topbar li:first-child a { background: none; padding-left: 0; }
@@ -39,9 +39,8 @@ html { scroll-padding-top: 16px; }
 }
 @media (max-width: 480px) {
   #topbar { padding-inline: 20px; }
-  #topbar li:not(:first-child) a { font-size: .9em; padding-inline: 5px; }
-  #topbar li:nth-child(2) { margin-left: -5px; }
-  #topbar .orna-badge { display: none; }
+  #topbar li:not(:first-child) a { font-size: .85em; padding-inline: 4px; }
+  #topbar li:nth-child(2) { margin-left: -4px; }
 }
 
 /* Brand bands: white text, an amber main button and see-through quiet buttons. Elsewhere links and buttons use --accent. */
@@ -78,8 +77,9 @@ a.orna-button:hover { filter: brightness(.9); transform: translateY(-2px); }
 #page-index { --soft: color-mix(in srgb, var(--accent) 8%, var(--page-bg)); --round: 24px; }
 #page-index :is(h1, h2), #examples h3, #bento > .orna-card > .orna-title, #workflow .orna-title { font-family: "Bricolage Grotesque", var(--font); letter-spacing: -.02em; }
 #page-index h2 { margin-top: 0; font-size: clamp(1.9rem, 4vw, 2.9rem); line-height: 1.1; text-wrap: balance; }
-:is(#difference, #outputs, #examples, #workflow, #ecosystem) { margin-top: 0; margin-bottom: 0; padding: 88px 32px; }
-:is(#outputs, #workflow) { background: var(--soft); }
+:is(#difference, #outputs, #examples, #workflow, #ecosystem, #beta) { margin-top: 0; margin-bottom: 0; padding: 88px 32px; }
+:is(#outputs, #workflow, #beta) { background: var(--soft); }
+#beta + .orna-container { padding-top: 88px; }
 #page-index > .orna-section:not(#topbar, #footer) a:not(.orna-button) { display: inline-block; padding: 3px 0; } /* a 24px tap target */
 
 /* Header and hero: the logo ink behind both, with line art and a wavy bottom edge.

@@ -12,7 +12,7 @@ seo:
 # Command line
 
 ```
-orna build   <doc.orna | doc.md | - | folder>  [-o out] [-base dir] [-root dir] [-editable]
+orna build   <doc.orna | doc.md | - | folder>  [-o out] [-format html | pdf | pptx] [-strict] [-json] [-base dir] [-root dir] [-editable]
 orna check   [-root dir] <doc | folder>...
 orna preview <doc | folder> [-addr 127.0.0.1:4321-4340] [-interval 250ms] [-root dir]
 orna new     <file> [-type doc | slides | report]
@@ -42,16 +42,42 @@ Renders a document to HTML or PDF, or a folder to a website.
 | `orna build README.md` | Plain Markdown works too |
 | `cat doc.orna \| orna build -` | HTML on standard output |
 | `orna build site/ -o public/` | A [website](/docs/sites.orna) (default output folder: `dist`) |
+| `orna build docs/ --strict --output public/` | The website, or an error and no files if there is any warning |
 | `orna build doc.orna -config brand.ornarc` | Use [shared settings](/docs/page-settings.orna#shared-settings-ornarc) from that file. Works with `check` and `preview` too |
 
 | Flag | Meaning |
 |------|---------|
-| `-o` | Output file (`.html`, `.htm`, `.pdf`, or `.pptx` for a slide deck) or, for a folder, the output folder |
+| `-o`, `-output` | Output file (`.html`, `.htm`, `.pdf`, or `.pptx` for a slide deck) or, for a folder, the output folder |
+| `-format` | `html`, `pdf` or `pptx`. Without it, the extension of `-o` decides, else `html`. A folder is always `html` |
+| `-strict` | Fail on warnings, such as broken links and missing images, and write nothing |
+| `-json` | Print a [report](#build-report) on standard output |
 | `-base dir` | With `-` (standard input): the folder that includes, images and `src:` files are read from. Without it, a document from standard input cannot read files |
 | `-editable` | With a `.pptx` output: text and tables to edit in PowerPoint, instead of pictures of the slides |
 | `-root dir` | Where paths starting with `/` begin, such as `::: include file:/_nav.orna`. Default: the document's folder. Use it to build one page of a site on its own |
 
+Every flag also works with two dashes: `--strict`.
+
 The output is one self-contained HTML file: styles and scripts are inside it, and only the blocks a page uses add their CSS and JavaScript. Images stay as files next to it.
+
+### Build report
+
+`-json` prints what the build did, for scripts and CI. The messages for people stay on standard error, and the exit status is the same as without it:
+
+```
+$ orna build docs/ --strict --json
+{
+  "success": false,
+  "files": 0,
+  "warnings": [
+    "index.orna: link to setup.orna#instal, but that page has no heading or id with that name"
+  ],
+  "errors": [
+    "1 warning in a strict build: nothing was written"
+  ]
+}
+```
+
+`files` counts the pages and the copied files written. Wrong usage, such as an unknown flag, exits with status 2 and prints no report.
 
 ## orna check
 
@@ -63,7 +89,7 @@ ok   report.orna
 FAIL site/docs/api.orna: line 14: unknown property "colr"
 ```
 
-It exits with status 1 if anything fails, so you can run it [in CI](/docs/ci.orna) or a git hook. It finds unknown blocks and options, misspelled properties and front matter keys, unsafe values, broken chart data, invalid OpenAPI, missing files and include loops. Missing images, and links to missing or draft pages of a site, are `warn` lines: they do not change the exit status. It does not check Mermaid diagram syntax; Mermaid shows those errors in the page.
+It exits with status 1 if anything fails, so you can run it [in CI](/docs/ci.orna) or a git hook. It finds unknown blocks and options, misspelled properties and front matter keys, unsafe values, broken chart data, invalid OpenAPI, missing files and include loops. Missing images, links to a `#heading` or `id:` that does not exist, and links to missing or draft pages of a site, are `warn` lines: they do not change the exit status. To fail on broken links or anchors, set [`lint:`](/docs/page-settings.orna#checks) to `error`; to fail on every warning, build with [`-strict`](#orna-build). It does not check Mermaid diagram syntax; Mermaid shows those errors in the page.
 
 ## orna new
 

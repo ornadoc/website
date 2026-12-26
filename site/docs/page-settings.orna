@@ -27,7 +27,7 @@ vars:
 ---
 ```
 
-`title` and `layout` stand on their own. Everything else sits in a group, indented by two spaces under its name: `theme:` for the look, `pdf:` for PDF pages, `vars:` for your own values, `seo:` for search and link previews, and `card:` for the page's card in a [`::: pages`](/docs/blocks.orna#pages) list. Because your values have their own group, a variable can have any name, even `theme` or `title`.
+`title` and `layout` stand on their own. Everything else sits in a group, indented by two spaces under its name: `theme:` for the look, `pdf:` for PDF pages, `vars:` for your own values, `seo:` for search and link previews, `card:` for the page's card in a [`::: pages`](/docs/blocks.orna#pages) list, and `lint:` for [checks](#checks). Because your values have their own group, a variable can have any name, even `theme` or `title`.
 
 Settings that many documents share belong in a [shared settings file](#shared-settings-ornarc), not in each document.
 
@@ -57,6 +57,24 @@ draft: true
 - **`orna preview`** and single-file builds show the page as usual, with a **Draft** badge in the top-right corner.
 
 Links from published pages to a draft are broken in the built site until you publish it: remove the line (or set `draft: false`) when it is ready. `draft` takes only `true` or `false`.
+
+## Checks
+
+`orna check` and `orna build` warn about broken links and go on. To make them fail instead, for example in CI, set `error` under `lint:`, usually in the [shared settings file](#shared-settings-ornarc):
+
+````
+# .ornarc at the top of the site
+lint:
+  broken-links: error
+  broken-anchors: warn
+````
+
+| Key under `lint:` | What it covers |
+|-----|---------|
+| `broken-links` | Links to pages of the site that do not exist or are drafts |
+| `broken-anchors` | Links to a `#heading` or `id:` that does not exist, on the same page or another page of the site |
+
+Both take `warn` (the default) or `error`. With an error, `orna build` writes nothing. A draft's own broken links are always warnings, and `orna preview` shows the page either way. To fail on every warning, missing images too, build with [`-strict`](/docs/cli.orna#orna-build).
 
 ## Search and link previews
 

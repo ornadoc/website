@@ -72,7 +72,7 @@ Math needs text right after the opening `$`, and no digit right after the closin
 
 Everything from Markdown and GitHub Markdown works inline: **bold**, *italic*, ~~strikethrough~~, `code`, [links](https://example.com), automatic links like https://example.com, footnotes[^1], and "smart quotes" -- with dashes.
 
-[^1]: Footnotes go at the bottom of the page. Define them in the same block where you use them.
+[^1]: Footnotes go at the bottom of the page. Define them there, or in the block where you use them.
 
 :::
 

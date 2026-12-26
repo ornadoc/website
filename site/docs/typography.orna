@@ -234,7 +234,7 @@ Below the line.
 
 ## Footnotes
 
-The notes are listed at the end of the page.
+The notes are listed at the end of the page, slide or block that defines them. Text inside a block can use the notes of the page around it, and a note used twice keeps its number.
 
 ::: grid 2
 ````markdown

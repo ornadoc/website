@@ -50,7 +50,7 @@ Images from the web (`https://...`) are downloaded while the PDF is made. If you
 
 ## Known limits
 
-- Footnotes and reference links must be defined in the same block where they are used.
+- Reference links must be defined in the same block where they are used. Footnotes can also be defined outside it, at the end of the page or slide.
 - Pie, donut and stacked charts accept only positive numbers.
 - Icons are emoji; inline element labels are plain text (no Markdown inside `:badge[...]`).
 - The table of contents in PDFs has no page numbers.

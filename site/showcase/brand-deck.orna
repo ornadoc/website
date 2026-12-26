@@ -1,0 +1,52 @@
+---
+title: Branded deck - Ornadoc templates
+seo:
+  description: A slide deck with the same header and footer on every slide except the cover - logo, title, company line and slide number. Full source included.
+  url: https://ornadoc.com/showcase/brand-deck/
+---
+::: include file:/_nav.orna
+
+::: container
+
+[← All templates](/templates/index.orna)
+
+# :fa[palette] Branded deck
+
+A 6-slide brand guide with your logo, title and company line on every slide except the cover. You write them once, not on each slide.
+
+::: button new-tab href:/templates/brand-deck/index.orna
+Present
+:::
+::: button new-tab secondary href:/templates/brand-deck.pdf
+PDF
+:::
+
+## What it shows
+
+- The same header and footer on every slide after the first, from one `custom.css`
+- Slide numbers in the footer
+- A cover with its own background
+
+## Use it
+
+Save these three files in a folder of their own, because `custom.css` styles every document next to it:
+
+- [brand-deck.orna](/templates/brand-deck.orna.txt) - the slides (save it without `.txt`)
+- [custom.css](/templates/brand-deck/custom.css) - the header, footer and cover
+- [logo.svg](/templates/brand-deck/logo.svg) - replace it with your logo
+
+Change the two `content:` texts in `custom.css` to your own. Variables from `vars:` do not work there. Then build it:
+
+```
+orna build brand-deck.orna -o brand-deck.pdf
+```
+
+The header and footer are in the web page, the PDF and the PowerPoint file, but not in a PowerPoint file made with `-editable`.
+
+## Source
+
+::: include file:/templates/brand-deck/_src.orna
+
+:::
+
+::: include file:/_footer.orna

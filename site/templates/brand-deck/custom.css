@@ -1,0 +1,22 @@
+/* The same header and footer on every slide except the first.
+   Applies to the documents in this folder. "~" skips the first slide. */
+.orna-deck{counter-reset:slide}
+.orna-slide{counter-increment:slide}
+.orna-slide ~ .orna-slide{padding-top:104px;padding-bottom:80px}
+
+.orna-slide ~ .orna-slide::before,
+.orna-slide ~ .orna-slide::after{position:absolute;left:0;right:0;padding:0 48px;color:var(--muted);font-size:18px}
+
+/* Header: logo on the left, text on the right */
+.orna-slide ~ .orna-slide::before{content:"Brand guidelines 2027";top:0;height:72px;line-height:72px;text-align:right;
+  background:url(logo.svg) 48px center/auto 36px no-repeat;border-bottom:3px solid var(--accent)}
+
+/* Footer: company line and slide number */
+.orna-slide ~ .orna-slide::after{content:"Acme Corp  ·  Confidential  ·  " counter(slide);bottom:0;height:48px;line-height:48px;
+  white-space:pre;background:var(--surface-2)}
+
+/* The cover */
+.orna-slide:first-of-type{background:linear-gradient(135deg,#134e4a,#0f766e);color:#fff}
+
+/* The footer has the slide number, so hide the one shown on screen */
+.orna-deck-n{display:none}

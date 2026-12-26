@@ -32,4 +32,4 @@
 
 ## Templates
 
-- [Templates](https://ornadoc.com/templates/): 20 decks, PDF reports and web pages to start from, each with its .orna source
+- [Templates](https://ornadoc.com/templates/): 27 decks, PDF reports and web pages to start from, each with its .orna source

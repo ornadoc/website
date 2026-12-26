@@ -1,0 +1,82 @@
+---
+title: Acme - Brand guidelines
+layout: slides
+theme:
+  accent: #0f766e
+---
+# Acme brand guidelines
+
+### How we look, sound and show up
+
+Version 2027.1
+
+---
+
+## Who we are
+
+We make sales data simple enough for everyone in the store.
+
+::: grid 3
+::: card title:"Clear"
+Plain words and one idea at a time.
+:::
+::: card title:"Warm"
+We talk like a helpful colleague.
+:::
+::: card title:"Reliable"
+We show real numbers and say when we are unsure.
+:::
+:::
+
+---
+
+## Logo
+
+::: grid 2
+::: box background-color:#ffffff border:"1px solid #cbd5e1" text-align:center padding:"100px 24px"
+![Acme logo](logo.svg)
+:::
+::: card title:"Rules"
+- Leave free space as tall as the "A" on every side
+- Never smaller than 24 px high
+- Do not stretch, rotate or recolor it
+:::
+:::
+
+---
+
+## Colors
+
+::: grid 3
+::: box background-color:#0f766e color:#ffffff
+**Teal**
+
+#0f766e - headings, links, buttons
+:::
+::: box background-color:#134e4a color:#ffffff
+**Deep teal**
+
+#134e4a - covers, dark areas
+:::
+::: box background-color:#f59e0b color:#1f2933
+**Amber**
+
+#f59e0b - small highlights only
+:::
+:::
+
+---
+
+## Voice
+
+| Instead of | Write |
+|---|---|
+| Leverage our solution | Use Acme |
+| An error has occurred | We could not save your report. Try again. |
+| Best-in-class insights | See yesterday's sales by 8 am |
+
+---
+
+## Questions?
+
+Ask the brand team before you publish something new: **brand@acme.example**

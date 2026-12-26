@@ -26,6 +26,7 @@ Finished documents to start from. Pick what you need, take its source and replac
 - [Investor pitch, short](#tpl-aurora-pitch)
 - [Investor pitch, full](#tpl-pitch)
 - [Client proposal](#tpl-proposal)
+- [Branded deck](#tpl-brand-deck)
 - [Product launch](#tpl-ember-launch)
 - [Landing page](#tpl-product-page)
 :::
@@ -234,6 +235,25 @@ Preview
 PDF
 :::
 ::: button secondary href:/showcase/proposal.orna
+Source & details
+:::
+:::
+::: card id:tpl-brand-deck
+![First slide of the branded deck template](/img/templates/brand-deck.webp)
+
+### Branded deck
+
+:badge[Slides]{warning} :badge[6 slides]{neutral}
+
+Your logo, header and footer on every slide except the cover.
+
+::: button new-tab href:/templates/brand-deck/index.orna
+Preview
+:::
+::: button new-tab secondary href:/templates/brand-deck.pdf
+PDF
+:::
+::: button secondary href:/showcase/brand-deck.orna
 Source & details
 :::
 :::

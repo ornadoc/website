@@ -43,12 +43,18 @@ rm -rf "$ORNA_PLUGINS"
 "$orna" plugin add "${ORNA_MERMAID:-../plugin-mermaid}" >/dev/null
 
 # The Templates page offers each template's PDF and its source as a download.
+# A template with its own custom.css is a folder: NAME/index.orna gives NAME.pdf and NAME.orna.txt.
 # Four at a time: each PDF starts its own Chrome.
-for t in site/templates/*.orna; do
-  [[ "$(basename "$t")" == index.orna ]] && continue
-  cp "$t" "$t.txt"
-  printf '%s\0' "$t"
-done | xargs -0 -n 1 -P 4 bash -c '"$0" build "$1" -o "${1%.orna}.pdf" >/dev/null' "$orna"
+for t in site/templates/*.orna site/templates/*/index.orna; do
+  [[ "$t" == site/templates/index.orna ]] && continue
+  name="${t%.orna}"; name="${name%/index}"
+  cp "$t" "$name.orna.txt"
+  printf '%s\0' "$t" "$name.pdf"
+done | xargs -0 -n 2 -P 4 bash -c '"$0" build "$1" -o "$2" >/dev/null' "$orna"
+
+# The source of the branded deck, shown on its showcase page.
+d=site/templates/brand-deck
+{ echo '`````markdown'; cat "$d/index.orna"; echo '`````'; printf '\n**custom.css**\n\n```css\n'; cat "$d/custom.css"; echo '```'; } > "$d/_src.orna"
 
 # The Page settings page shows the full .ornarc, as `orna config` prints it.
 { echo '```yaml'; "$orna" config; echo '```'; } > site/docs/_default-ornarc.orna

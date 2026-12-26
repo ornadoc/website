@@ -12,7 +12,7 @@ seo:
 # Command line
 
 ```
-orna build   <doc.orna | doc.md | - | folder>  [-o out] [-format html | pdf | pptx] [-strict] [-json] [-base dir] [-root dir] [-editable]
+orna build   <doc.orna | doc.md | - | folder>  [-o out] [-format html | pdf | pptx] [-strict] [-json] [-rebuild-all] [-base dir] [-root dir] [-editable]
 orna check   [-root dir] <doc | folder>...
 orna preview <doc | folder> [-addr 127.0.0.1:4321-4340] [-interval 250ms] [-root dir]
 orna new     <file> [-type doc | slides | report]
@@ -51,6 +51,7 @@ Renders a document to HTML or PDF, or a folder to a website.
 | `-format` | `html`, `pdf` or `pptx`. Without it, the extension of `-o` decides, else `html`. A folder is always `html` |
 | `-strict` | Fail on warnings, such as broken links and missing images, and write nothing |
 | `-json` | Print a [report](#build-report) on standard output |
+| `-rebuild-all` | With a folder: render every page, not only the ones that [changed since the last build](/docs/sites.orna#rebuilding) |
 | `-base dir` | With `-` (standard input): the folder that includes, images and `src:` files are read from. Without it, a document from standard input cannot read files |
 | `-editable` | With a `.pptx` output: text and tables to edit in PowerPoint, instead of pictures of the slides |
 | `-root dir` | Where paths starting with `/` begin, such as `::: include file:/_nav.orna`. Default: the document's folder. Use it to build one page of a site on its own |
@@ -77,7 +78,7 @@ $ orna build docs/ --strict --json
 }
 ```
 
-`files` counts the pages and the copied files written. Wrong usage, such as an unknown flag, exits with status 2 and prints no report.
+`files` counts the pages and the copied files of the site, also the ones an [incremental build](/docs/sites.orna#rebuilding) found unchanged. Wrong usage, such as an unknown flag, exits with status 2 and prints no report.
 
 ## orna check
 

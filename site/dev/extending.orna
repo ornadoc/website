@@ -54,6 +54,8 @@ func init() {
 
 Now `::: quote author:Ada` works everywhere, and `orna check` knows about it. The CSS is only added to pages that use the block.
 
+Read files with `ctx.ReadFile`, so an [incremental build](/docs/sites.orna#rebuilding) knows when to render the page again. If the block's output depends on anything else, such as the time or the files in a folder, call `ctx.NoCache()`: its pages then render in every build.
+
 ## A new property
 
 ```go

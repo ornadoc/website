@@ -75,7 +75,6 @@ sed -n '/^````$/,/^````$/p' site/skills/ornadoc/SKILL.md.txt > site/docs/_cheat-
 "$orna" plugin add "${ORNA_GA:-../plugin-google-analytics}" >/dev/null
 
 "$orna" check site
-rm -rf dist
 "$orna" build site -o dist
 
 echo "serve dist/ (python3 -m http.server -d dist), or run: $orna preview site"

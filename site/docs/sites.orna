@@ -123,6 +123,26 @@ To see a real one, open [a page that does not exist](https://ornadoc.com/no-such
 
 `orna build` lists the files it wrote in `.orna-files` in the output folder. The next build removes the ones that no longer belong: deleted pages, renamed pages and drafts. Files you added there yourself stay.
 
+Builds are incremental. A page renders again only when something it is made from changed:
+
+- its own file, or a file it includes or reads, such as a CSV or Excel file
+- the `.ornarc`, `custom.css`, the installed plugins or the version of `orna`
+- the address of a page it links to, or whether an image it shows exists
+- its file in the output folder, if you edited or deleted it
+
+Pages with a [`::: pages`](/docs/blocks.orna#pages) list, or with a plugin block that runs a program, render every time. Links and anchors are checked on every page in every build. The result is the same as that of a full build, and `orna build` says how many pages were unchanged.
+
+To render every page once, add [`-rebuild-all`](/docs/cli.orna#orna-build). To always do so, turn it off in the `.ornarc`:
+
+```yaml
+build:
+  incremental-build: false
+```
+
+`orna preview` works the same way for the search box: after an edit, it reads only the pages that changed again.
+
+What the last build knew is kept in your user cache folder (`~/.cache/orna` on Linux, `~/Library/Caches/orna` on macOS, `%LocalAppData%\orna` on Windows), not in the output folder. You can delete it at any time: the next build then renders every page. What belongs to a site you have not built for 30 days is deleted for you.
+
 ## Next
 
 [Plugins →](/plugins/index.orna) - add your own blocks and themes.

@@ -76,6 +76,14 @@ lint:
 
 Both take `warn` (the default) or `error`. With an error, `orna build` writes nothing. A draft's own broken links are always warnings, and `orna preview` shows the page either way. To fail on every warning, missing images too, build with [`-strict`](/docs/cli.orna#orna-build).
 
+## Builds
+
+Under `build:` in the [shared settings file](#shared-settings-ornarc) of a website:
+
+| Key under `build:` | What it does |
+|-----|---------|
+| `incremental-build` | `true` (the default): `orna build` and the search box of `orna preview` render only the [pages that changed](/docs/sites.orna#rebuilding). `false`: they render every page |
+
 ## Search and link previews
 
 Put these under `seo:`, indented, so search engines show a good summary and links shared in Slack, LinkedIn or X get a preview card. All are optional; leave out `seo:` and the page has only its title.

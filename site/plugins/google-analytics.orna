@@ -62,6 +62,16 @@ We use cookies from Google Analytics to see which pages are read. [Privacy polic
 
 The banner uses the site's theme colors and is not printed.
 
+### Let visitors change their answer
+
+A link to `#cookie-settings`, on any page, shows the banner again. If a visitor who accepted now declines, Google Analytics stops on that page and its cookies are deleted. Put it where every page has it, such as the footer, and give a block there the same id, so `orna check` finds the link's target:
+
+```markdown
+::: section id:cookie-settings
+[Cookies](#cookie-settings)
+:::
+```
+
 :::
 
 ::: include file:/_footer.orna

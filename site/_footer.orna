@@ -36,14 +36,15 @@
 [Command line](/docs/cli.orna)  
 [Safety & limits](/docs/limits.orna)
 :::
-::: section
+::: section id:cookie-settings
 **Project**
 
 [:fa[brands github] Ornadoc on GitHub](https://github.com/ornadoc/ornadoc)  
 [FAQ & troubleshooting](/docs/faq.orna)  
 [Beta testers](/beta.orna)  
 [Report an issue](https://github.com/ornadoc/ornadoc/issues)  
-[Report a security issue](https://github.com/ornadoc/ornadoc/security/advisories/new)
+[Report a security issue](https://github.com/ornadoc/ornadoc/security/advisories/new)  
+[Cookies](#cookie-settings)
 
 This website is written entirely in Ornadoc - every page is a `.orna` file, built with `orna build site`.
 :::

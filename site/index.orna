@@ -14,15 +14,18 @@ seo:
 
 One text file becomes a print-ready PDF, a PowerPoint deck or a web page. A folder of them becomes a website. Free, open source and [in public beta](#beta).
 
-::: button big href:/docs/getting-started.orna
+::: button href:/docs/getting-started.orna
 Get started
 :::
-::: button big secondary href:#examples
+::: button secondary href:#examples
 Explore examples
+:::
+::: button secondary href:https://editor.ornadoc.com
+Open editor
 :::
 
 Linux, macOS and Windows · Works offline · No account  
-Nothing to install: [try the live editor →](https://editor.ornadoc.com)
+The editor runs in your browser, with nothing to install.
 :::
 ::: section id:terminal
 Start a report

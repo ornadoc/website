@@ -94,6 +94,8 @@ a.orna-button:hover { filter: brightness(.9); transform: translateY(-2px); }
 #hero h1 { margin: 0 0 .5em; font-size: clamp(2.3rem, 4.2vw, 3.4rem); font-weight: 700; line-height: 1.08; text-wrap: balance; }
 #hero-text p { font-size: 1.1em; }
 #hero-text > p:last-child { font-size: .95em; margin-bottom: 0; }
+#hero-text .orna-buttons { margin-right: 6px; font-size: 1em; } /* three buttons fit on one row at 1280px */
+#hero-text a.orna-button { padding-inline: 16px; }
 #hero a:not(.orna-button) { color: inherit; font-weight: 600; }
 
 /* The terminal, with a light editor window in the middle. */

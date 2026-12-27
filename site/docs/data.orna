@@ -92,6 +92,33 @@ labels: Jan, Feb, Mar
 Income: 3200, 5600, 4800
 :::
 
+### Colors
+
+`colors` takes your colors in order, one per series (per slice on pie and donut):
+
+```
+::: chart line colors:"#0ea5e9,#f97316"
+labels: Jan, Feb, Mar
+Web: 120, 150, 170
+Mobile: 80, 95, 130
+:::
+```
+
+Put a name before a color to give it to one series, bar, point or slice. Here March stands out and the other bars are gray:
+
+```
+::: chart bar colors:"#cbd5e1, Mar: #7c3aed"
+Jan: 3200
+Feb: 5600
+Mar: 4800
+:::
+```
+
+- Without a plain color, the rest keep the default colors: `colors:"Mar: #7c3aed"`.
+- Name as many as you like: `colors:"Web: #0ea5e9, Mobile: #f97316"`.
+- In a chart with several series, name a series. Single bars and points can be named only when there is one series.
+- A name with a comma in it can't be used here.
+
 ### Long labels
 
 Labels that don't fit are shortened. Add `legend:bottom` to list them in full under the chart instead:

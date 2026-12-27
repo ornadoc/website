@@ -55,6 +55,7 @@ labels: Q1, Q2, Q3, Q4
 (CSV: first row is the header, first column the labels, then plain numbers: 1200, not "1,200")
 ::: chart bar stacked          same data lines as bar
 ::: chart scatter              data as x y pairs: Series A: 1 2, 3 4
+(colors:"#0ea5e9,#f97316" colors the series in order; colors:"#cbd5e1, Q3: #7c3aed" highlights one bar, point, slice or series by name)
 (long labels: add legend:bottom to list them in full under the chart)
 
 Tables readers can sort: a ```csv fence (or ```csv src:data.csv, ```excel src:book.xlsx).

@@ -252,7 +252,7 @@ Charts drawn as SVG - sharp in PDFs, no JavaScript. See [Data & charts](/docs/da
 | second word | `stacked`, for bar and area charts |
 | `title` | Title above the chart |
 | `src` | Read the data from a CSV file |
-| `colors` | Your colors, comma separated: `colors:"#0ea5e9,#f97316"` |
+| `colors` | Your colors, comma separated: `colors:"#0ea5e9,#f97316"`. Name a series, bar or slice to color only that one: `colors:"Mar: #f97316"`. See [colors](/docs/data.orna#colors) |
 | `lines` | Marker lines at set values: `lines:"Target: 5000, Floor: 2000"` (not on pie and donut) |
 | `stats` | Computed lines: `stats:"average, median"` - also `min`, `max` (not on pie and donut). See [targets and averages](/docs/data.orna#targets-averages-and-medians) |
 | `line-color` | Color of the `lines:` marker lines: `line-color:#ef4444` |

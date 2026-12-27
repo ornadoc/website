@@ -248,13 +248,22 @@ Charts drawn as SVG - sharp in PDFs, no JavaScript. See [Data & charts](/docs/da
 
 | Option | Meaning |
 |--------|---------|
-| first word | `bar` (default), `line`, `area`, `pie`, `donut` or `scatter` |
-| second word | `stacked`, for bar and area charts |
+| first word | `bar` (default), `line`, `area`, `pie`, `donut`, `scatter`, `waterfall`, `funnel` or `heatmap` |
+| next words | `stacked`, for bar and area charts, and `horizontal`, for bar charts |
 | `title` | Title above the chart |
-| `src` | Read the data from a CSV file |
+| `src` | Read the data from a CSV or Excel (`.xlsx`) file, or a name under [`data:`](/docs/data.orna#calculated-numbers). See [charts from a file](/docs/data.orna#charts-from-a-file) |
+| `columns` | Which columns of the file to draw, labels first: `columns:"Month, Revenue"` |
+| `where` | Which rows of the file to use: `where:"Stage = Won and Value > 1000"` |
+| `group` | One bar for all rows with the same label: `sum`, `count`, `average`, `median`, `min` or `max` |
+| `sheet` | Which sheet of an Excel file (default: the first) |
+| `delimiter` | The separator of a CSV file: one character like `;`, or `tab` (default `,`) |
+| `format` | How to write the values: `format:"$0,0"` for $1,200, `"$0.0a"` for $1.2M. See [number formats](/docs/data.orna#number-formats) |
 | `colors` | Your colors, comma separated: `colors:"#0ea5e9,#f97316"`. Name a series, bar or slice to color only that one: `colors:"Mar: #f97316"`. See [colors](/docs/data.orna#colors) |
-| `lines` | Marker lines at set values: `lines:"Target: 5000, Floor: 2000"` (not on pie and donut) |
-| `stats` | Computed lines: `stats:"average, median"` - also `min`, `max` (not on pie and donut). See [targets and averages](/docs/data.orna#targets-averages-and-medians) |
+| `line-series` | Series to draw as a line over the bars: `line-series:"Goal"` |
+| `right-axis`, `right-format` | A series with its own scale at the right, and its number format. See [bars with a line](/docs/data.orna#bars-with-a-line) |
+| `total` | The bars of a [waterfall](/docs/data.orna#waterfall) that show a total |
+| `lines` | Marker lines at set values: `lines:"Target: 5000, Floor: 2000"` (not on pie, donut, funnel and heatmap) |
+| `stats` | Computed lines: `stats:"average, median"` - also `min`, `max` (on bar, line, area and scatter). See [targets and averages](/docs/data.orna#targets-averages-and-medians) |
 | `line-color` | Color of the `lines:` marker lines: `line-color:#ef4444` |
 | `label-color` | Text color of the marker and stat line labels |
 | `label-position` | Where those labels sit: `left`, `center` or `right` (default) |

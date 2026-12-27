@@ -22,7 +22,9 @@ A table readers can sort (click a header) and search (type in the box). Numbers 
 | Option | Meaning |
 |--------|---------|
 | `title` | Title above the table |
-| `src` | Read the rows from a CSV file instead of the block |
+| `src` | Read the rows from a file instead of the block, or from a name under [`data:`](/docs/data.orna#calculated-numbers) |
+| `where`, `columns`, `group` | Which rows and columns to show, and one row for all with the same first cell. See [charts from a file](/docs/data.orna#charts-from-a-file) |
+| `total`, `subtotal`, `format`, `highlight` | Sums, number formats and colored cells. See [totals, formats and colors](/docs/data.orna#totals-formats-and-colors) |
 | `delimiter` | The separator: one character like `;`, or `tab` (default `,`) |
 | `search:false` | No search box |
 | `sort:false` | Headers are not clickable |
@@ -49,7 +51,7 @@ The same table, from cells copied out of Excel, LibreOffice or Google Sheets (th
 
 | Option | Meaning |
 |--------|---------|
-| `title`, `search:false`, `sort:false` | As for `csv` |
+| `title`, `search:false`, `sort:false`, `where`, `columns`, `group`, `total`, `subtotal`, `format`, `highlight` | As for `csv` |
 | `src` | An `.xlsx` workbook next to the document |
 | `sheet` | Which sheet (default: the first) |
 
@@ -58,7 +60,7 @@ The same table, from cells copied out of Excel, LibreOffice or Google Sheets (th
 ```
 ````
 
-Cells show their values; formulas show their last calculated result.
+Cells show their values; formulas show their last calculated result. Dates show as `2026-12-22`, which sorts correctly, and percents as `45%`. Currency and thousands formats of the workbook are not shown: a cell with $1,200 shows as 1200, unless you set `format`.
 
 ## mermaid
 

@@ -280,6 +280,8 @@ vars:
 Prepared for {{client}} - {{theme}}.
 ````
 
+To work out values from your files, such as a total or this month's growth, see [calculated numbers](/docs/data.orna#calculated-numbers).
+
 A key outside a group that Ornadoc does not know is an error that says where it belongs, so a typo never turns silently into a variable.
 
 ## Custom CSS, page ids and classes
@@ -349,12 +351,12 @@ Test data - do not share.
 - {{ . }}{{ end }}
 ````
 
-- Logic: `if`, `else if`, `else`, `with`, `range`, `and`, `or`, `not`, `eq`, `ne`, `len`. For names with `-`, use `index . "valid-until"`.
+- Logic: `if`, `else if`, `else`, `with`, `range`, `and`, `or`, `not`, `eq`, `ne`, `gt`, `ge`, `lt`, `le`, `len`. The last ones but `len` compare numbers: `{{ if ge .won .goal }}`. For names with `-`, use `index . "valid-until"`.
 - Functions: `default`, `empty`, `upper`, `lower`, `trim`, `contains`, `hasPrefix`, `hasSuffix`, `replace`, `split`, `join`.
 - `true` and `false` are real booleans, so `draft: false` is false. A missing value is empty.
 - Code blocks and inline code are not run, so you can still show Helm or Go templates. `{{name}}` keeps working.
 - Included files run with the page's values.
-- Limits, so a document can't slow a build down: templates can't read files or the environment; `range` works only over `split` (1,000 items each, 10,000 on a page, two levels deep); range bodies hold 10,000 characters in all; functions read at most 100 MB per page; the output is capped at 10 MB; and `printf`, `print`, `html`, `js`, `lt`, `gt`, `define` and `template` are not available.
+- Limits, so a document can't slow a build down: templates can't read files or the environment; `range` works only over `split` (1,000 items each, 10,000 on a page, two levels deep); range bodies hold 10,000 characters in all; functions read at most 100 MB per page; the output is capped at 10 MB; and `printf`, `print`, `html`, `js`, `define` and `template` are not available.
 
 ## Shared settings (.ornarc)
 

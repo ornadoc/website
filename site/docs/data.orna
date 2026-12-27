@@ -11,7 +11,7 @@ seo:
 
 # Data & charts
 
-Type a few numbers or point at a CSV file to get a chart. Tables read Excel files too, and readers can sort and search them.
+Type a few numbers or point at a CSV or Excel file to get a chart. Tables read the same files, and readers can sort and search them.
 
 ::: toc depth:2
 
@@ -57,7 +57,74 @@ Team B: 1 4, 2 2, 3 1.5, 4 2.5
 :::
 :::
 
-Types: `bar`, `line`, `area`, `pie`, `donut`, `scatter`. Add `stacked` to bar and area charts. Negative numbers work in bar, line and area charts.
+Types: `bar`, `line`, `area`, `pie`, `donut`, `scatter`, `waterfall`, `funnel`, `heatmap`. Add `stacked` to bar and area charts, and `horizontal` to bar charts. Negative numbers work in bar, line, area, waterfall and heatmap charts.
+
+### Horizontal bars
+
+Each label gets a row, so long names fit and the chart grows with them:
+
+```
+::: chart bar horizontal format:"$0,0"
+Globex Retail: 146400
+Initech: 98000
+Umbrella Health: 84500
+:::
+```
+
+Add `stacked` for stacked rows. `lines` and `stats` become upright lines.
+
+### Bars with a line
+
+`line-series` draws a series as a line over the bars. `right-axis` does too, and gives it a scale of its own at the right, written with `right-format`:
+
+```
+::: chart bar right-axis:"Margin" format:"$0a" right-format:"0%"
+labels: Q1, Q2, Q3, Q4
+Sales: 820000, 940000, 1100000, 1200000
+Margin: 26, 31, 36, 40
+:::
+```
+
+Use a right axis with care: where the line crosses the bars depends on the two scales, not on the data. Two charts side by side are often clearer. On a `line` chart, `right-axis` works too.
+
+### Waterfall
+
+Shows how changes lead from one total to another. Name the totals in `total`. Leave out the value of a total to have it calculated; if you write it, it must match the changes:
+
+```
+::: chart waterfall total:"2025, 2026" format:"$0a"
+2025: 820000
+New customers: 410000
+Lost customers: -190000
+2026:
+:::
+```
+
+Change the colors with `colors:"up: #0d9488, down: #ea580c, total: #334155"`.
+
+### Funnel
+
+The steps of a process, with how much of the first step is left:
+
+```
+::: chart funnel format:"0,0"
+Visits: 12400
+Trials: 3100
+Paid: 310
+:::
+```
+
+### Heatmap
+
+A row for each series. The higher the value, the stronger the color, which you can set with one color in `colors`:
+
+```
+::: chart heatmap
+labels: Mon, Tue, Wed
+Morning: 12, 18, 25
+Evening: 15, 21, 9
+:::
+```
 
 ### Targets, averages and medians
 
@@ -119,6 +186,46 @@ Mar: 4800
 - In a chart with several series, name a series. Single bars and points can be named only when there is one series.
 - A name with a comma in it can't be used here.
 
+### Number formats
+
+`format` sets how the values on the axis, the marker and stat lines and the tooltips are written:
+
+```
+::: chart bar format:"$0.0a" lines:"Target: 1250000"
+Jan: 980000
+Feb: 1340000
+:::
+```
+
+Write a `0` where the number goes, and any text around it:
+
+| Format | 1234567 shows as |
+|--------|------------------|
+| `0,0` | 1,234,567 |
+| `$0,0.00` | $1,234,567.00 |
+| `$0.0a` | $1.2M |
+| `0,0 kg` | 1,234,567 kg |
+
+- `,0` groups thousands, `.0` or `.00` sets the decimals, and `a` shortens to `k`, `M`, `B` (billion) or `T` (trillion).
+- Start with `+` to sign every number: `+0.0%` writes +6.9% and -2.0%.
+- `0.0%` adds the sign and does not multiply: 45.67 shows as 45.7%.
+- The axis and `lines:` get more decimals when rounding would show a wrong number: with `0a`, 1500000 is 1.5M, not 2M. Tooltips have the full number.
+- On scatter charts it is for the vertical values.
+- Thousands are always grouped with a comma, and decimals start with a point.
+
+### Missing values
+
+Leave a value empty, or write `-` or `n/a`, when there is no number yet:
+
+```
+::: chart line title:"Sales so far"
+labels: Jan, Feb, Mar, Apr
+2026: 120, 150, , 170
+:::
+```
+
+A line or area breaks there and a bar is missing. It is not a zero, so `stats:` leaves it out. Only pie, donut and stacked charts, which can't have a gap, count it as 0.
+
 ### Long labels
 
 Labels that don't fit are shortened. Add `legend:bottom` to list them in full under the chart instead:
@@ -153,9 +260,9 @@ Sales: 120, 190, 240, 310
 :::
 ````
 
-### Charts from a CSV file
+### Charts from a file
 
-The first column becomes the labels, every other column a series:
+`src` reads a CSV or Excel (`.xlsx`) file. The first row is the header. The first column becomes the labels, every other column a series:
 
 ```
 ::: chart line src:sales.csv title:"Sales"
@@ -164,6 +271,37 @@ The first column becomes the labels, every other column a series:
 
 ::: chart line src:sales.csv title:"Sales"
 :::
+
+Choose the columns to draw with `columns`, labels first, and the Excel sheet with `sheet`:
+
+```
+::: chart bar src:deals.xlsx sheet:"2026" columns:"Customer, Value" format:"$0,0"
+:::
+```
+
+A column with a comma in its name can't be chosen: rename it in the file.
+
+`where` keeps only some rows, and `group` makes one bar of all rows with the same label. This adds up the open deals of each region:
+
+```
+::: chart bar src:deals.csv where:"Stage != Won and Value > 1000" columns:"Region, Value" group:sum
+:::
+```
+
+- `where` compares a column with `=`, `!=`, `<`, `<=`, `>` or `>=`. Join tests with `and`. Capitals do not matter, dates are written `2026-12-31`, and `Closed = ` finds empty cells. `{{name}}` variables work in it.
+- `group` is `sum`, `count`, `average`, `median`, `min` or `max`.
+
+You can use files as they are exported:
+
+- **Money and percents:** `$1,200,000`, `1 200 €`, `-$5`, `(1,500)` for a negative number, and `45%`, which is 45. The currencies are $, €, £, ¥ and ₹.
+- **Decimal commas:** `1.200,50` works too. One number such as `2,5` is enough to know that the file uses them. Files with `delimiter:;` are read that way unless their numbers show a decimal point.
+- **Empty cells** are [missing values](#missing-values). Empty rows and columns are left out.
+- **Columns of words**, such as a region, are left out unless you name them in `columns`. Anything else that is not a number is an error that names its row and column, so a typo can't change your chart unnoticed.
+- **Excel dates and percents** are read as `2026-12-22` and `45%`.
+
+A CSV file with only numbers like `1,234` is read as one thousand two hundred thirty-four. If they are decimals, add `delimiter:;` or write them with a point.
+
+In numbers you type in the document, a comma starts the next value: write `$1200`, not `$1,200`.
 
 ## Tables you can sort and search
 
@@ -186,6 +324,71 @@ Chen,Product,2023
 ```
 
 Click a header to sort, type to filter. Also: ```` ```csv src:data.csv ````, ```` ```excel src:book.xlsx sheet:Sales ````, and `delimiter:;` for European CSV files.
+
+### Totals, formats and colors
+
+```` ```csv ```` and ```` ```excel ```` tables take the same `where`, `columns` and `group` as charts, and more:
+
+````
+```csv src:deals.csv columns:"Customer, Region, Stage, Value" subtotal:Region total:Value format:"Value: $0,0" highlight:"Stage = Won: green; Stage = Lost: red"
+```
+````
+
+| Option | Meaning |
+|--------|---------|
+| `total` | A last row with sums: `total:"Value; Margin: average"`. Any function of `group` works |
+| `subtotal` | Puts the rows with the same value in this column together, with a sum after each group. Needs `total`. Such a table can't be sorted or searched |
+| `format` | [Number formats](#number-formats): one for all columns of numbers, `format:"0,0"`, or by column, `format:"Value: $0,0; Margin: 0.0%"` |
+| `highlight` | Colors a cell when a test holds: `highlight:"Margin < 0: red; Margin >= 30: green"`. `red`, `green` and `orange` are readable in light and dark; any other CSS color works too |
+
+Columns of numbers are aligned to the right. A total is hidden while a reader searches, because it is the total of all rows.
+
+## Calculated numbers
+
+Name your files under `data:` and write formulas under `calc:` in the front matter. Each result is a variable:
+
+````
+---
+data:
+  deals: deals.csv
+  months:
+    src: book.xlsx
+    sheet: "2026"
+vars:
+  goal: 560000
+calc:
+  won: sum(deals.Value where Stage = Won) | $0,0
+  share: won / goal * 100 | 0%
+  growth: change(months.Revenue) | +0.0%
+  month: last(months.Month)
+---
+We closed **{{won}}** in {{month}}, {{share}} of our goal ({{growth}}).
+
+{{ if ge .won .goal }}Ahead of target.{{ else }}Behind target.{{ end }}
+
+::: chart line src:months lines:"Goal: {{goal}}"
+:::
+````
+
+Put next month's numbers in the files, and the text, the charts and the tables follow.
+
+| Function | Result |
+|----------|--------|
+| `sum`, `average`, `median`, `min`, `max` | Of a column: `average(deals.Value)` |
+| `count` | Rows, `count(deals where Stage = Won)`, or cells with a value, `count(deals.Value)` |
+| `first`, `last`, `previous` | The first, the last or the one but last value of a column. Text works too |
+| `change` | From the previous to the last value, in percent |
+
+- Any function can end with `where`, with the same tests as [charts](#charts-from-a-file).
+- Calculate with `+`, `-`, `*`, `/` and parentheses, using numbers, other formulas and numbers from `vars:`. Put spaces around a minus sign, because names can have a `-`.
+- After `|` comes the [number format](#number-formats). Without one, results have at most two decimals.
+- Names under `data:` also work as `src:` in charts and tables.
+- A division by zero, or an average of no rows, shows `n/a`.
+- Conditions compare the exact number, not the text: `{{ if gt .growth 0 }}`. See [conditions](/docs/page-settings.orna#conditions-and-loops).
+- Lines of a chart get the plain number too, so a format with commas is fine there.
+- `data:` and `calc:` also work in a shared `.ornarc`. Start the file name with `/` there, so that every page finds it.
+
+A file is read once and kept while Ornadoc runs, however many charts, tables and formulas use it.
 
 ## Diagrams
 

@@ -51,12 +51,14 @@ Images from the web (`https://...`) are downloaded while the PDF is made. If you
 ## Known limits
 
 - Reference links must be defined in the same block where they are used. Footnotes can also be defined outside it, at the end of the page or slide.
-- Pie, donut and stacked charts accept only positive numbers.
+- Pie, donut, funnel and stacked charts accept only positive numbers.
 - Icons are emoji; inline element labels are plain text (no Markdown inside `:badge[...]`).
 - The table of contents in PDFs has no page numbers.
 - In PDFs a gradient page background fills only the area inside the margins. Use `margin: 0` for edge to edge, or a background image.
 - In an included file, relative paths (images, CSV) are read from the folder of the page that includes it.
-- Excel dates show as numbers, and number formats are ignored.
+- From Excel number formats, only dates, times and percents are kept: $1,200 shows as 1200. Use [`format`](/docs/data.orna#number-formats) in charts and tables.
+- Formulas under `calc:` read at most 20 million cells per page. Dates cannot be grouped by month.
+- `::: pages` cards show a `{{name}}` from `calc:` in another page's title as typed.
 - Pages with a diagram are about 3.5 MB and pages with math about 2 MB, because the libraries are inside the page to work offline. In a website they are shared files the browser caches.
 
 :::

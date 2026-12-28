@@ -39,7 +39,7 @@ calc:
   won: sum(deals.Value where Stage = Won) | $0,0
   share: won / goal * 100 | 0%   # goal is a number under vars:
   growth: change(months.Revenue) | +0.0%
-Then {{won}} in text, titles and chart lines:, and {{ if ge .won .goal }}...{{ end }}. Functions: sum count average median min max first last previous change.
+Then {{won}} in text, titles and chart lines:, and {{ if ge .won .goal }}...{{ end }}. Functions: sum count average median min max first last previous change, and on any formula roundup(won / goal, 2) rounddown(won, -3).
 
 Blocks start with ":::" plus a name and end with ":::". They nest.
 ::: box tip title:"Title"      types: note info tip success warning danger

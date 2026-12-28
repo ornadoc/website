@@ -14,6 +14,9 @@ calc:
   average: average(deals.Value) | $0,0
   month: last(signups.Month)
   growth: change(signups.Web) | +0.0%
+  up: roundup(won / goal * 100, 2)
+  down: rounddown(won / goal * 100, 2)
+  thousands: roundup(won, -3) | $0,0
 ---
 ::: include file:/_nav.orna
 
@@ -463,10 +466,14 @@ Put next month's numbers in the files, and the text, the charts and the tables f
 | `count` | Rows, `count(deals where Stage = Won)`, or cells with a value, `count(deals.Value)` |
 | `first`, `last`, `previous` | The first, the last or the one but last value of a column. Text works too |
 | `change` | From the previous to the last value, in percent |
+| `roundup` | Rounds up to the number of decimals after the comma: `roundup(won / goal * 100, 2)` is {{up}} |
+| `rounddown` | Rounds down: `rounddown(won / goal * 100, 2)` is {{down}} |
 
-- Any function can end with `where`, with the same tests as [charts](#charts-from-a-file).
+- The functions from `sum` to `change` can end with `where`, with the same tests as [charts](#charts-from-a-file).
 - Calculate with `+`, `-`, `*`, `/` and parentheses, using numbers, other formulas and numbers from `vars:`. Put spaces around a minus sign, because names can have a `-`.
-- After `|` comes the [number format](#number-formats). Without one, results have at most two decimals.
+- `roundup` and `rounddown` take any formula, also `roundup(sum(deals.Value), 1)`. Without a comma they round to a whole number, and `-3` rounds to thousands: `roundup(won, -3)` is {{thousands}}. As in Excel, `roundup` goes away from zero and `rounddown` towards it, so -2.1 becomes -3 and -2.
+- Rounding changes the number itself, also for other formulas and conditions. A number format only changes how it looks.
+- After `|` comes the [number format](#number-formats). Without one, results have at most two decimals, or as many as `roundup` and `rounddown` ask for.
 - Names under `data:` also work as `src:` in charts and tables.
 - Results are exact decimal numbers, so cents never get lost in a large total. Halves round up, as in Excel: 2.5 as `0` shows 3.
 - A division by zero, or an average of no rows, shows `n/a`.

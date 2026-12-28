@@ -1,8 +1,19 @@
 ---
 title: Data & charts - Ornadoc
 seo:
-  description: Turn CSV files into charts, sortable tables, diagrams and math in Markdown with Ornadoc - bar, line, area, pie, donut and scatter charts.
+  description: Turn CSV files into charts, sortable tables, diagrams and math in Markdown with Ornadoc - bar, line, area, pie, donut, scatter, waterfall, funnel and heatmap charts.
   url: https://ornadoc.com/docs/data/
+data:
+  deals: deals.csv
+  signups: sales.csv
+vars:
+  goal: 120000
+calc:
+  won: sum(deals.Value where Stage = Won) | $0,0
+  share: won / goal * 100 | 0%
+  average: average(deals.Value) | $0,0
+  month: last(signups.Month)
+  growth: change(signups.Web) | +0.0%
 ---
 ::: include file:/_nav.orna
 
@@ -71,6 +82,12 @@ Umbrella Health: 84500
 :::
 ```
 
+::: chart bar horizontal format:"$0,0"
+Globex Retail: 146400
+Initech: 98000
+Umbrella Health: 84500
+:::
+
 Add `stacked` for stacked rows. `lines` and `stats` become upright lines.
 
 ### Bars with a line
@@ -85,6 +102,12 @@ Margin: 26, 31, 36, 40
 :::
 ```
 
+::: chart bar right-axis:"Margin" format:"$0a" right-format:"0%"
+labels: Q1, Q2, Q3, Q4
+Sales: 820000, 940000, 1100000, 1200000
+Margin: 26, 31, 36, 40
+:::
+
 Use a right axis with care: where the line crosses the bars depends on the two scales, not on the data. Two charts side by side are often clearer. On a `line` chart, `right-axis` works too.
 
 ### Waterfall
@@ -94,11 +117,18 @@ Shows how changes lead from one total to another. Name the totals in `total`. Le
 ```
 ::: chart waterfall total:"2025, 2026" format:"$0a"
 2025: 820000
-New customers: 410000
-Lost customers: -190000
+New: 410000
+Lost: -190000
 2026:
 :::
 ```
+
+::: chart waterfall total:"2025, 2026" format:"$0a"
+2025: 820000
+New: 410000
+Lost: -190000
+2026:
+:::
 
 Change the colors with `colors:"up: #0d9488, down: #ea580c, total: #334155"`.
 
@@ -114,6 +144,12 @@ Paid: 310
 :::
 ```
 
+::: chart funnel format:"0,0"
+Visits: 12400
+Trials: 3100
+Paid: 310
+:::
+
 ### Heatmap
 
 A row for each series. The higher the value, the stronger the color, which you can set with one color in `colors`:
@@ -125,6 +161,12 @@ Morning: 12, 18, 25
 Evening: 15, 21, 9
 :::
 ```
+
+::: chart heatmap
+labels: Mon, Tue, Wed
+Morning: 12, 18, 25
+Evening: 15, 21, 9
+:::
 
 ### Targets, averages and medians
 
@@ -171,6 +213,12 @@ Mobile: 80, 95, 130
 :::
 ```
 
+::: chart line colors:"#0ea5e9,#f97316"
+labels: Jan, Feb, Mar
+Web: 120, 150, 170
+Mobile: 80, 95, 130
+:::
+
 Put a name before a color to give it to one series, bar, point or slice. Here March stands out and the other bars are gray:
 
 ```
@@ -180,6 +228,12 @@ Feb: 5600
 Mar: 4800
 :::
 ```
+
+::: chart bar colors:"#cbd5e1, Mar: #7c3aed"
+Jan: 3200
+Feb: 5600
+Mar: 4800
+:::
 
 - Without a plain color, the rest keep the default colors: `colors:"Mar: #7c3aed"`.
 - Name as many as you like: `colors:"Web: #0ea5e9, Mobile: #f97316"`.
@@ -196,6 +250,11 @@ Jan: 980000
 Feb: 1340000
 :::
 ```
+
+::: chart bar format:"$0.0a" lines:"Target: 1250000"
+Jan: 980000
+Feb: 1340000
+:::
 
 Write a `0` where the number goes, and any text around it:
 
@@ -224,7 +283,12 @@ labels: Jan, Feb, Mar, Apr
 :::
 ```
 
-A line or area breaks there and a bar is missing. It is not a zero, so `stats:` leaves it out. Only pie, donut and stacked charts, which can't have a gap, count it as 0.
+::: chart line title:"Sales so far"
+labels: Jan, Feb, Mar, Apr
+2026: 120, 150, , 170
+:::
+
+A line or area breaks there and a bar is missing. It is not a zero, so `stats:` leaves it out. Only pie, donut, funnel and stacked charts, which can't have a gap, count it as 0.
 
 ### Long labels
 
@@ -281,12 +345,15 @@ Choose the columns to draw with `columns`, labels first, and the Excel sheet wit
 
 A column with a comma in its name can't be chosen: rename it in the file.
 
-`where` keeps only some rows, and `group` makes one bar of all rows with the same label. This adds up the open deals of each region:
+`where` keeps only some rows, and `group` makes one bar of all rows with the same label. This adds up the open deals of each region in [deals.csv](/docs/deals.csv):
 
 ```
-::: chart bar src:deals.csv where:"Stage != Won and Value > 1000" columns:"Region, Value" group:sum
+::: chart bar src:deals.csv where:"Stage != Won and Stage != Lost" columns:"Region, Value" group:sum format:"$0a"
 :::
 ```
+
+::: chart bar src:deals.csv where:"Stage != Won and Stage != Lost" columns:"Region, Value" group:sum format:"$0a"
+:::
 
 - `where` compares a column with `=`, `!=`, `<`, `<=`, `>` or `>=`. Join tests with `and`. Capitals do not matter, dates are written `2026-12-31`, and `Closed = ` finds empty cells. `{{name}}` variables work in it.
 - `group` is `sum`, `count`, `average`, `median`, `min` or `max`.
@@ -334,6 +401,9 @@ Click a header to sort, type to filter. Also: ```` ```csv src:data.csv ````, ```
 ```
 ````
 
+```csv src:deals.csv columns:"Customer, Region, Stage, Value" subtotal:Region total:Value format:"Value: $0,0" highlight:"Stage = Won: green; Stage = Lost: red"
+```
+
 | Option | Meaning |
 |--------|---------|
 | `total` | A last row with sums: `total:"Value; Margin: average"`. Any function of `group` works |
@@ -351,24 +421,39 @@ Name your files under `data:` and write formulas under `calc:` in the front matt
 ---
 data:
   deals: deals.csv
-  months:
-    src: book.xlsx
-    sheet: "2026"
+  signups: sales.csv
 vars:
-  goal: 560000
+  goal: 120000
 calc:
   won: sum(deals.Value where Stage = Won) | $0,0
   share: won / goal * 100 | 0%
-  growth: change(months.Revenue) | +0.0%
-  month: last(months.Month)
+  average: average(deals.Value) | $0,0
+  month: last(signups.Month)
+  growth: change(signups.Web) | +0.0%
 ---
-We closed **{{won}}** in {{month}}, {{share}} of our goal ({{growth}}).
+We won **{{won}}**, {{share}} of our goal. Web signups in {{month}}: {{growth}}.
 
 {{ if ge .won .goal }}Ahead of target.{{ else }}Behind target.{{ end }}
 
-::: chart line src:months lines:"Goal: {{goal}}"
+::: chart bar horizontal src:deals columns:"Customer, Value" format:"$0,0" lines:"Average: {{average}}"
 :::
 ````
+
+We won **{{won}}**, {{share}} of our goal. Web signups in {{month}}: {{growth}}.
+
+{{ if ge .won .goal }}Ahead of target.{{ else }}Behind target.{{ end }}
+
+::: chart bar horizontal src:deals columns:"Customer, Value" format:"$0,0" lines:"Average: {{average}}"
+:::
+
+For one sheet of an Excel file, write `src` and `sheet` under the name:
+
+```
+data:
+  months:
+    src: book.xlsx
+    sheet: "2026"
+```
 
 Put next month's numbers in the files, and the text, the charts and the tables follow.
 
@@ -383,7 +468,9 @@ Put next month's numbers in the files, and the text, the charts and the tables f
 - Calculate with `+`, `-`, `*`, `/` and parentheses, using numbers, other formulas and numbers from `vars:`. Put spaces around a minus sign, because names can have a `-`.
 - After `|` comes the [number format](#number-formats). Without one, results have at most two decimals.
 - Names under `data:` also work as `src:` in charts and tables.
+- Results are exact decimal numbers, so cents never get lost in a large total. Halves round up, as in Excel: 2.5 as `0` shows 3.
 - A division by zero, or an average of no rows, shows `n/a`.
+- A missing file, a cell that is not a number (`#DIV/0!`), or two columns with the same name is an error that stops the build, so a report never shows a wrong number unnoticed.
 - Conditions compare the exact number, not the text: `{{ if gt .growth 0 }}`. See [conditions](/docs/page-settings.orna#conditions-and-loops).
 - Lines of a chart get the plain number too, so a format with commas is fine there.
 - `data:` and `calc:` also work in a shared `.ornarc`. Start the file name with `/` there, so that every page finds it.

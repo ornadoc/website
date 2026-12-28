@@ -224,7 +224,10 @@ On a `::: chart`, any entrance also reveals the data in order, and `animate-dura
 | Chart | What appears in order |
 |-------|----------------------|
 | `line`, `area` | The line draws from left to right and each point pops in; the area fills in at the end |
-| `bar` | Each group of bars grows from the axis |
+| `bar` | Each group of bars grows from the axis; a line over the bars draws along |
+| `waterfall` | Each bar grows, from left to right |
+| `funnel` | One step after another, from top to bottom |
+| `heatmap` | One column after another |
 | `pie`, `donut` | One slice after another |
 | `scatter` | The first point of every series, then the second, and so on |
 

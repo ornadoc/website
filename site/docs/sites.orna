@@ -127,7 +127,7 @@ Builds are incremental. A page renders again only when something it is made from
 
 - its own file, or a file it includes or reads, such as a CSV or Excel file
 - the `.ornarc`, `custom.css`, the installed plugins or the version of `orna`
-- the address of a page it links to, or whether an image it shows exists
+- the address of a page it links to, or an image it shows
 - its file in the output folder, if you edited or deleted it
 
 Pages with a [`::: pages`](/docs/blocks.orna#pages) list, or with a plugin block that runs a program, render every time. Links and anchors are checked on every page in every build. The result is the same as that of a full build, and `orna build` says how many pages were unchanged.
@@ -142,6 +142,32 @@ build:
 `orna preview` works the same way for the search box: after an edit, it reads only the pages that changed again.
 
 What the last build knew is kept in your user cache folder (`~/.cache/orna` on Linux, `~/Library/Caches/orna` on macOS, `%LocalAppData%\orna` on Windows), not in the output folder. You can delete it at any time: the next build then renders every page. What belongs to a site you have not built for 30 days is deleted for you.
+
+## Browser caches
+
+Browsers keep images, fonts, styles and scripts for a while, so visitors could see old ones after you publish. To prevent that, `orna build` and `orna preview` add a hash of the file's content to its address: `logo.svg` becomes `logo.svg?v=1a2b3c4d`. When the file changes, so does its address, and browsers load the new one without a hard reload. Files that did not change stay in the browser's cache.
+
+This covers the files in your site folder that a page, its `custom.css` or a plugin's `head` tags use. Not covered are:
+
+- files on other websites
+- addresses that already have a `?`
+- files that a separate `.css` file refers to
+- the link preview picture (`seo: image:`)
+
+Choose what gets a hash in the `.ornarc` of the site's top folder:
+
+```yaml
+build:
+  asset-hash: images, fonts, js   # everything but css
+```
+
+| `asset-hash` | What gets a hash |
+|-----|---------|
+| `true` | Everything (the default) |
+| `false` | Nothing: all addresses stay as they are |
+| `images`, `fonts`, `css`, `js` | Only the kinds you list, with commas between them |
+
+`js` includes the scripts of blocks and plugins. The CSS of Ornadoc and your `custom.css` are part of each page, so they are always up to date; `css` is for separate files, such as one a plugin adds.
 
 ## Plugins for websites
 

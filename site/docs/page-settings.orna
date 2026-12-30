@@ -83,6 +83,7 @@ Under `build:` in the [shared settings file](#shared-settings-ornarc) of a websi
 | Key under `build:` | What it does |
 |-----|---------|
 | `incremental-build` | `true` (the default): `orna build` and the search box of `orna preview` render only the [pages that changed](/docs/sites.orna#rebuilding). `false`: they render every page |
+| `asset-hash` | `true` (the default): the addresses of images, fonts, styles and scripts end in [a hash of their content](/docs/sites.orna#browser-caches). `false`: they stay as they are. Or list the kinds that get one, such as `images, fonts`: `images`, `fonts`, `css` and `js` |
 
 ## Search and link previews
 
@@ -391,7 +392,7 @@ A document's own front matter wins, key by key: it can change `accent` under `th
 
 ### Full example
 
-Every setting, with its default value. Commented lines (`#`) show the settings that are off or set by the theme. Get your own copy to edit with:
+Every setting, with its default value. Commented lines (`#`) show the settings that are off, set by the theme or different for slides. Get your own copy to edit with:
 
 ```
 orna config -o .ornarc

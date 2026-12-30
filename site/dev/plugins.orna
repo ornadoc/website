@@ -92,7 +92,7 @@ fences:
     js: [mermaid.min.js, init.js]   # init.js draws every ".mermaid pre"
 ```
 
-The fence becomes `<div class="mermaid"><pre>…</pre></div>`, with the `title` option above the `<pre>`. Blocks can have `js` too. Scripts are inlined in a page; in a website and in `orna preview` they are separate files under `_orna/` that the browser caches.
+The fence becomes `<div class="mermaid"><pre>…</pre></div>`, with the `title` option above the `<pre>`. Blocks can have `js` too. Scripts are inlined in a page; in a website and in `orna preview` they are separate files under `_orna/` that the browser caches. Their links end in a hash of the content (`?v=1a2b3c4d`), so visitors get the new script when it changes, unless the site turns [`asset-hash`](/docs/sites.orna#browser-caches) off.
 
 The [Mermaid diagrams plugin](/plugins/mermaid.orna) is a fence with only `js`: see [its source](https://github.com/ornadoc/plugin-mermaid).
 

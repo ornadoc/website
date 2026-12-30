@@ -46,11 +46,34 @@ Pandoc converts between many formats and leaves the design to you. Quarto is bui
 ## Fixes for common problems
 
 ::: details title:"`orna: command not found`"
-The folder with `orna` is not on your `PATH`, the list of folders your terminal looks in.
+The folder with `orna` is not on your `PATH`, the list of folders your terminal looks in. Open a new terminal first: one that was open during the install may not know the new folder yet. The [install command](/docs/getting-started.orna#install) takes care of this for you. If you downloaded `orna` yourself:
 
 - **macOS and Linux:** move it with `sudo mv orna /usr/local/bin/`, then open a new terminal.
 - **Windows:** put `orna.exe` in a folder such as `C:\Tools`, search Start for "environment variables", edit `Path` and add that folder, then open a new terminal.
 - **Installed with `go install`:** add Go's bin folder, usually `$HOME/go/bin`, to your `PATH`.
+:::
+::: details id:uninstall title:"How do I update, move or uninstall `orna`?"
+**Update:** run the [install command](/docs/getting-started.orna#install) again.
+
+**Uninstall:** on macOS and Linux:
+
+```bash
+curl -fsSL https://ornadoc.com/uninstall.sh | sh
+```
+
+On Windows, in PowerShell:
+
+```powershell
+irm https://ornadoc.com/uninstall.ps1 | iex
+```
+
+This removes the `orna` that the install command added, and on Windows its folder from your `PATH`. Your documents stay, and so do your plugins, which the Viewer app uses too: the script shows where they are and how to delete them.
+
+**Another folder:** `orna` goes to `/usr/local/bin`, or `%LOCALAPPDATA%\Programs\orna` on Windows. Set `ORNA_INSTALL_DIR` to choose another one, for example when you cannot use `sudo`. Set it for the uninstall too.
+
+```bash
+curl -fsSL https://ornadoc.com/install.sh | ORNA_INSTALL_DIR="$HOME/.local/bin" sh
+```
 :::
 ::: details id:macos-blocked title:"macOS says `orna cannot be opened`"
 macOS blocks programs downloaded from the internet that are not from the App Store. Allow it once with `xattr -d com.apple.quarantine orna`, or open System Settings > Privacy & Security and click "Open Anyway".

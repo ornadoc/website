@@ -321,6 +321,9 @@ Yes. Ornadoc builds `.md` files as they are. Add blocks only where you want them
 Install `orna` and build your first document in a few minutes.
 
 ::: tabs
+::: tab title:"Terminal"
+::: include file:/_orna-install.orna
+:::
 ::: tab title:"Download"
 One file, the latest version. Unpack it and put `orna` on your `PATH` ([step by step](/docs/getting-started.orna#install)).
 

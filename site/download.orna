@@ -35,6 +35,12 @@ Windows and macOS show a warning the first time. [Here is how to allow the app �
 
 One program for the terminal. It turns a text file into a web page, a PDF or a PowerPoint deck, and a folder of them into a website. Only PDF and PowerPoint export need something more: Chrome, Chromium or Edge.
 
+### With one command
+
+::: include file:/_orna-install.orna
+
+### Or download it yourself
+
 ::: include file:/_orna-downloads.orna
 
 Unpack the file and put `orna` on your `PATH`: [step by step →](/docs/getting-started.orna#install) · [All versions and checksums](https://github.com/ornadoc/ornadoc/releases)

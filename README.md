@@ -54,7 +54,7 @@ Run the tests after a build:
 
 ```sh
 test/linkcheck.sh               # every link and #anchor points somewhere
-node --test test/*.test.mjs     # in a real Chrome: search, light/dark toggle, icons, QR codes, phone layout,
+node --test test/*.test.mjs     # in a real Chrome: search, light/dark toggle, icons, QR codes, install scripts, phone layout,
                                 # contrast, tap-target and alt-text audit at 390, 768, 1280px
 ```
 
@@ -73,6 +73,7 @@ node --test test/*.test.mjs     # in a real Chrome: search, light/dark toggle, i
 | `site/skills/ornadoc/SKILL.md.txt` | The AI skill, copied by `build.sh` from the [skills](https://github.com/ornadoc/skills) repo when it is next to this one: change it there, then commit the copy here. Its cheat sheet is also the one on the AI guide: `build.sh` copies it there |
 | `site/img/`, `site/fonts/` | The home page pictures (pages of the example and template PDFs, as WebP) and its heading font (OFL) |
 | `site/download.orna` | Every download in one place. The buttons are in `_viewer-downloads.orna` and `_orna-downloads.orna`, shared with the Viewer and home pages |
+| `site/install.sh`, `site/uninstall.sh`, `site/install.ps1`, `site/uninstall.ps1` | The install commands, served as `https://ornadoc.com/install.sh` and so on. `test/install.test.mjs` tests the shell ones without a network; `.github/workflows/install.yml` runs all four for real on Linux, macOS and Windows. Wait for it to pass before publishing a change to them |
 | `site/_nav.orna`, `site/_footer.orna` | Partials included on every page. Files starting with `_` are not published |
 
 Links between pages point to `.orna` files (`/docs/data.orna`). The build turns them into relative clean links (`../data/`).

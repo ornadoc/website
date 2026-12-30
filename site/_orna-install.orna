@@ -1,0 +1,13 @@
+**macOS and Linux:**
+
+```bash
+curl -fsSL https://ornadoc.com/install.sh | sh
+```
+
+**Windows**, in PowerShell:
+
+```powershell
+irm https://ornadoc.com/install.ps1 | iex
+```
+
+This downloads the latest version, checks it and puts `orna` where your terminal finds it. macOS and Linux may ask for your password. Run it again to update. [Options and uninstall](/docs/faq.orna#uninstall) · Read the scripts first: [install.sh](/install.sh), [install.ps1](/install.ps1)

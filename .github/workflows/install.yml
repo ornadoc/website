@@ -1,0 +1,81 @@
+# Runs the install and uninstall scripts of site/ for real, on every system they
+# are for: they download the newest release, so this also shows when a release breaks them.
+name: Install scripts
+
+on:
+  push:
+    branches: [main]
+    paths: ["site/*install.*", ".github/workflows/install.yml"]
+  pull_request:
+    paths: ["site/*install.*", ".github/workflows/install.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  unix:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+
+      - name: Install, update and uninstall
+        run: |
+          sh < site/install.sh
+          test "$(command -v orna)" = /usr/local/bin/orna
+          orna version
+          sh < site/install.sh
+          sh < site/uninstall.sh
+          test ! -e /usr/local/bin/orna
+
+      - name: In a folder without sudo
+        run: |
+          export ORNA_INSTALL_DIR="$HOME/orna test"
+          sh < site/install.sh
+          "$ORNA_INSTALL_DIR/orna" version
+          sh < site/uninstall.sh
+          test ! -e "$ORNA_INSTALL_DIR/orna"
+
+  windows:
+    strategy:
+      fail-fast: false
+      matrix:
+        shell: [powershell, pwsh] # Windows PowerShell 5.1, which every Windows has, and PowerShell 7
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+
+      - name: Install, update and uninstall
+        shell: pwsh
+        run: |
+          @'
+          $ErrorActionPreference = 'Stop'
+          function UserPath { (Get-Item HKCU:\Environment).GetValue('Path', '', 'DoNotExpandEnvironmentNames') }
+          function Check($ok, $what) { if (-not $ok) { throw "failed: $what. PATH: $(UserPath)" } }
+          $dir = "$env:LOCALAPPDATA\Programs\orna"
+          $before = '%USERPROFILE%\keep;C:\Other Tools'
+          Set-ItemProperty HKCU:\Environment Path $before -Type ExpandString
+
+          Get-Content -Raw site\install.ps1 | Invoke-Expression
+          Check ((Get-Command orna).Source -eq "$dir\orna.exe") 'orna is found in this terminal'
+          orna version
+          Check ((UserPath) -eq "$before;$dir") 'the folder is added and the rest of PATH is as it was'
+
+          Get-Content -Raw site\install.ps1 | Invoke-Expression
+          Check ((UserPath) -eq "$before;$dir") 'a second install does not add it again'
+
+          Get-Content -Raw site\uninstall.ps1 | Invoke-Expression
+          Check (-not (Test-Path $dir)) 'the program and its folder are gone'
+          Check ((UserPath) -eq $before) 'PATH is as it was before'
+          Check ((Get-Item HKCU:\Environment).GetValueKind('Path') -eq 'ExpandString') 'PATH still expands variables'
+          '@ | Set-Content test.ps1
+          ${{ matrix.shell }} -NoProfile -ExecutionPolicy Bypass -File test.ps1
+          exit $LASTEXITCODE

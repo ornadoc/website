@@ -55,7 +55,7 @@ code --install-extension ornadoc.ornadoc
 ::: section id:plugins
 ## Extend: official plugins
 
-Plugins add what not everyone needs. In the Viewer, install the two for documents with one click in **File > Plugins**. With `orna`, run the command on the card.
+Plugins add what not everyone needs. In the Viewer, install Mermaid diagrams and Font Awesome icons with one click in **File > Plugins**. With `orna`, run the command on the card.
 
 ### For documents
 
@@ -77,6 +77,24 @@ orna plugin add https://github.com/ornadoc/plugin-fontawesome
 ```
 
 [How to use it →](/plugins/fontawesome.orna)
+:::
+::: card title:":fa[qrcode] QR codes"
+QR codes from a link or any text, for posters, slides and invoices. Works offline and in PDFs.
+
+```bash
+orna plugin add https://github.com/ornadoc/plugin-qrcode
+```
+
+[How to use it →](/plugins/qrcode.orna)
+:::
+::: card title:":fa[quote-left] Citations"
+Cites sources from a BibTeX file and lists them at the end of the page. Works in PDFs.
+
+```bash
+orna plugin add https://github.com/ornadoc/plugin-citations
+```
+
+[How to use it →](/plugins/citations.orna)
 :::
 :::
 
@@ -100,6 +118,42 @@ orna plugin add https://github.com/ornadoc/plugin-google-analytics
 ```
 
 [How to use it →](/plugins/google-analytics.orna)
+:::
+::: card title:":fa[rss] Feed"
+Lets people follow your blog or changelog in a feed reader.
+
+```bash
+orna plugin add https://github.com/ornadoc/plugin-feed
+```
+
+[How to use it →](/plugins/feed.orna)
+:::
+::: card title:":fa[route] Redirects"
+Keeps old links working after you move or rename pages, on any host.
+
+```bash
+orna plugin add https://github.com/ornadoc/plugin-redirects
+```
+
+[How to use it →](/plugins/redirects.orna)
+:::
+::: card title:":fa[copy] Copy button"
+Adds a Copy button to every code block.
+
+```bash
+orna plugin add https://github.com/ornadoc/plugin-code-copy
+```
+
+[How to use it →](/plugins/code-copy.orna)
+:::
+::: card title:":fa[comments] Comments"
+Reader comments, stored in your GitHub Discussions and loaded after a click.
+
+```bash
+orna plugin add https://github.com/ornadoc/plugin-comments
+```
+
+[How to use it →](/plugins/comments.orna)
 :::
 :::
 

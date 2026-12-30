@@ -29,7 +29,7 @@ Property values are checked: no `;`, braces, `url(...)` or `expression(...)`, so
 Excel files are size-checked before unzipping, YAML aliases are limited, and a table may have at most a million cells. Includes stop at 16 levels and 1,000 per page, and loops are reported.
 :::
 ::: card title:"Offline by default"
-Math is drawn by a library inside Ornadoc, and diagrams by one inside the mermaid plugin. Pages do not load anything from the internet unless the document links to it.
+Math is drawn by a library inside Ornadoc, and diagrams by one inside the mermaid plugin. Pages do not load anything from the internet unless the document links to it, or the site uses a plugin made for that, such as [comments](/plugins/comments.orna) or [Google Analytics](/plugins/google-analytics.orna).
 :::
 ::: card title:"Local preview"
 `orna preview` only answers requests made to your own machine, checks the `Host` header against DNS rebinding, and never serves hidden files or files a symlink points to outside the folder.

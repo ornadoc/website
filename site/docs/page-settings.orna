@@ -137,7 +137,7 @@ website:
 | `noindex` | Keeps some pages out of search results: a comma-separated list of folders (`examples/`), pages (`about.orna`) or patterns (`drafts/*.orna`), from the site's top folder. See [Hide pages from search](#hide-pages-from-search) |
 | `clean-urls` | `true`: pages get addresses like `/about/` instead of `/about.html`. See [Page addresses](#page-addresses) |
 
-`url` has no website default: every page has its own address. The [sitemap plugin](/plugins/sitemap.orna) reads `url` under `website:` as the site's address, for pages without their own.
+`url` has no website default: every page has its own address. The [sitemap plugin](/plugins/sitemap.orna) and the [feed plugin](/plugins/feed.orna) read `url` under `website:` as the site's address, for pages without their own.
 
 ### Hide pages from search
 

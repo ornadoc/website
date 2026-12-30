@@ -1,0 +1,68 @@
+---
+title: Feed plugin - Ornadoc
+seo:
+  description: Write an Atom feed of your newest posts, feed.xml, every time you build an Ornadoc website, so readers can follow it in a feed reader.
+  url: https://ornadoc.com/plugins/feed/
+---
+::: include file:/_nav.orna
+
+::: container
+::: include file:/plugins/_pluginnav.orna
+
+# :fa[rss] Feed
+
+Writes `feed.xml`, a feed of your newest posts, into every [website](/docs/sites.orna) you build, so people can follow your blog or changelog in a feed reader.
+
+## Install
+
+```bash
+orna plugin add https://github.com/ornadoc/plugin-feed
+orna build site/ -o dist/     # also writes dist/feed.xml
+```
+
+It needs `bash`, `find`, `awk`, `sed` and `sort`. On Windows, run `orna` from Git Bash or WSL. [Source and issues on GitHub](https://github.com/ornadoc/plugin-feed).
+
+## Set the site's address
+
+Feeds need full addresses. Set the site's address once in `.ornarc`; without it, no feed is written:
+
+```yaml
+website:
+  name: Acme blog
+  url: https://example.com
+```
+
+## Give your posts a date
+
+Every page with a date is in the feed. Start the file name with it, as for [`::: pages`](/docs/blocks.orna#pages):
+
+```text
+blog/2026-11-04-we-launched.orna
+```
+
+Or put it in the page's front matter, which wins over the file name:
+
+```yaml
+---
+title: We launched
+vars:
+  date: 2026-11-04
+card:
+  description: Three months of work, one big day.
+---
+```
+
+| In the feed | Comes from |
+|-------------|------------|
+| Title | The page's `title`, else its first `#` heading, else its file name |
+| Summary | `description` under `card:`, else under `seo:` |
+| Address | `url` under `seo:`, else the site's address plus the page's path |
+| Feed title, text and author | `name`, `description` and `author` under `website:` |
+
+The feed has the 20 newest pages, with their summaries and not their full text. Drafts, pages with `robots: noindex` and partials (`_nav.orna`) are left out. So is a page whose `date` is not written like `2026-11-04`; the build output names it.
+
+Every page links to the feed in its `<head>`, so feed readers find it from any address. For a link people can see, write `[Feed](/feed.xml)`. The format is Atom, which feed readers open just like RSS.
+
+:::
+
+::: include file:/_footer.orna

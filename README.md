@@ -62,7 +62,7 @@ node --test test/*.test.mjs     # in a real Chrome: search, light/dark toggle, i
 |------|------------|
 | `site/index.orna` | The home page |
 | `site/docs/` | The documentation. `docs/index.orna` is the hub: guides, then the reference |
-| `site/plugins/` | The plugins list and one page per plugin (mermaid, fontawesome, sitemap) |
+| `site/plugins/` | The plugins list and one page per plugin |
 | `site/dev/` | For developers: writing a plugin and the Go library. Docs link to it |
 | `site/templates/` | The templates gallery. Each template is one file that builds on its own with the `logo.svg` next to it, or a folder (`brand-deck/index.orna`) when it needs its own `custom.css` |
 | `site/examples/` | Filled by `build.sh` from orna's `examples/` folder. Not kept in git |

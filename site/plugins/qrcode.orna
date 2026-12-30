@@ -1,0 +1,58 @@
+---
+title: QR codes plugin - Ornadoc
+seo:
+  description: Draw QR codes in Ornadoc documents, slides and PDFs from a link or any text. Works offline.
+  url: https://ornadoc.com/plugins/qrcode/
+---
+::: include file:/_nav.orna
+
+::: container
+::: include file:/plugins/_pluginnav.orna
+
+# :fa[qrcode] QR codes
+
+Draws QR codes from `:qr[text]`, for posters, slides, invoices and tickets. Works offline and in PDFs.
+
+## Install
+
+```bash
+orna plugin add https://github.com/ornadoc/plugin-qrcode
+```
+
+[Source and issues on GitHub](https://github.com/ornadoc/plugin-qrcode).
+
+## Draw a code
+
+````markdown
+Scan to sign up: :qr[https://example.com/join]
+
+```qr title:"Guest Wi-Fi"
+WIFI:T:WPA;S:Guests;P:welcome-2026;;
+```
+````
+
+| Write | For |
+|-------|-----|
+| `:qr[text]` | A link or a short text, anywhere in a line. The text cannot contain `]` |
+| ```` ```qr ```` | Longer text or several lines, such as a contact card. `title:"..."` adds a title above it |
+
+Codes are 160px wide. Set another size, or any other [property](/docs/properties.orna), in braces or after the name:
+
+````markdown
+:qr[https://example.com]{width:80px}
+
+```qr width:240px
+https://example.com/a/long/address
+```
+````
+
+## Good to know
+
+- A code is always black on white, so it can be scanned in dark themes too.
+- The more text, the finer the pattern: keep links short, or make the code bigger. A code holds up to 2,331 bytes; for longer text the page says so instead.
+- The codes are drawn by a script in the page, so a reader without JavaScript does not see them. Print and PDF export are fine.
+- In a PowerPoint export with [`-editable`](/docs/reports.orna) there are no codes. The normal export has them.
+
+:::
+
+::: include file:/_footer.orna

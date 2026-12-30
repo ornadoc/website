@@ -1,0 +1,64 @@
+---
+title: Comments plugin - Ornadoc
+seo:
+  description: Add reader comments to the pages of an Ornadoc website, stored in GitHub Discussions by giscus and loaded only after a click.
+  url: https://ornadoc.com/plugins/comments/
+---
+::: include file:/_nav.orna
+
+::: container
+::: include file:/plugins/_pluginnav.orna
+
+# :fa[comments] Comments
+
+Adds reader comments to the pages of a [website](/docs/sites.orna) with `::: comments`. They are stored in the GitHub Discussions of your repository by [giscus](https://giscus.app), so there is no database to run.
+
+## Install
+
+```bash
+orna plugin add https://github.com/ornadoc/plugin-comments
+```
+
+It needs `bash`. On Windows, run `orna` from Git Bash or WSL. [Source and issues on GitHub](https://github.com/ornadoc/plugin-comments).
+
+## Set it up
+
+::: steps
+1. Use a public GitHub repository with Discussions turned on in its settings, and install the [giscus app](https://github.com/apps/giscus) on it.
+2. Enter the repository on [giscus.app](https://giscus.app) and pick a category. The page then shows the two ids you need.
+3. Put them in the site's `.ornarc`, as below.
+:::
+
+```yaml
+plugins:
+  comments:
+    repo: acme/blog
+    repo-id: R_kgDOxxxxxx
+    category: Announcements
+    category-id: DIC_kwDOxxxxxxxxxx
+```
+
+Then write this where the comments should be, such as at the end of a post:
+
+```markdown
+::: comments
+```
+
+| Setting | Meaning |
+|---------|---------|
+| `repo`, `repo-id` | The repository, and its id from giscus.app |
+| `category`, `category-id` | The Discussions category, and its id from giscus.app |
+| `load` | `click` (default): a "Show comments" button loads them. `auto`: they load with the page |
+| `lang` | The language of the comment box, such as `de` (default `en`). It must be one giscus has |
+
+## Good to know
+
+- With `load: click`, nothing is sent to giscus.app or GitHub until the reader asks for the comments. With `auto`, every visit is, which your privacy policy may have to mention.
+- Readers need a GitHub account to write a comment, not to read them.
+- Each page has its own discussion, found by the page's address. If you move a page, rename its discussion on GitHub to the new path.
+- Comments follow the page's light or dark theme, and its [theme-toggle](/docs/blocks.orna#theme-toggle) button.
+- Use one `::: comments` per page. It works in websites, not in single documents, and is hidden in print.
+
+:::
+
+::: include file:/_footer.orna

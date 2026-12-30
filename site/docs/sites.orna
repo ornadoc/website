@@ -143,9 +143,20 @@ build:
 
 What the last build knew is kept in your user cache folder (`~/.cache/orna` on Linux, `~/Library/Caches/orna` on macOS, `%LocalAppData%\orna` on Windows), not in the output folder. You can delete it at any time: the next build then renders every page. What belongs to a site you have not built for 30 days is deleted for you.
 
+## Plugins for websites
+
+| Plugin | What it adds |
+|--------|--------------|
+| [Sitemap](/plugins/sitemap.orna) | `sitemap.xml` for search engines, and a block that lists your pages |
+| [Feed](/plugins/feed.orna) | `feed.xml`, so people can follow your posts in a feed reader |
+| [Redirects](/plugins/redirects.orna) | Old links that keep working after you move or rename pages |
+| [Copy button](/plugins/code-copy.orna) | A **Copy** button on every code block |
+| [Comments](/plugins/comments.orna) | Reader comments, stored in GitHub Discussions |
+| [Google Analytics](/plugins/google-analytics.orna) | Visit counts, with an optional cookie consent banner |
+
 ## Next
 
-[Plugins →](/plugins/index.orna) - add your own blocks and themes.
+[Plugins →](/plugins/index.orna) - see them all, or add your own blocks and themes.
 
 :::
 

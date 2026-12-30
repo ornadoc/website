@@ -1,0 +1,41 @@
+---
+title: Copy button plugin - Ornadoc
+seo:
+  description: Add a Copy button to every code block of an Ornadoc website, with nothing to set up.
+  url: https://ornadoc.com/plugins/code-copy/
+---
+::: include file:/_nav.orna
+
+::: container
+::: include file:/plugins/_pluginnav.orna
+
+# :fa[copy] Copy button
+
+Adds a **Copy** button to every code block of a [website](/docs/sites.orna), in builds and previews.
+
+## Install
+
+```bash
+orna plugin add https://github.com/ornadoc/plugin-code-copy
+orna build site/ -o dist/     # every code block in dist/ now has the button
+```
+
+It needs `cat`. On Windows, run `orna` from Git Bash or WSL. [Source and issues on GitHub](https://github.com/ornadoc/plugin-code-copy).
+
+## Good to know
+
+There is nothing to set up. The button shows when the pointer is over a code block, when you reach it with the Tab key, and always on touch screens. It is hidden in print.
+
+- It works in websites (`orna build <folder>` and `orna preview`), not in single documents.
+- Browsers only let a page copy on `https://` or `localhost`. On plain `http://` there is no button.
+- Diagrams from the [mermaid plugin](/plugins/mermaid.orna) get no button.
+
+To change how it looks, use the site's [`custom.css`](/docs/page-settings.orna#custom-css-page-ids-and-classes):
+
+```css
+main .code-copy > button { opacity: 1; background: var(--accent); }
+```
+
+:::
+
+::: include file:/_footer.orna

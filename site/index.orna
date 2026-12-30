@@ -262,7 +262,7 @@ One file that teaches Claude Code and other coding agents to write, check and bu
 A live preview beside your text, suggestions, and mistakes underlined as you type. [Get the extension →](/vscode.orna)
 :::
 ::: card title:":fa[puzzle-piece] Plugins"
-Mermaid diagrams, more than 2,000 icons, a sitemap and analytics. Or [write your own block](/dev/plugins.orna). [See the plugins →](/plugins/index.orna)
+Mermaid diagrams, more than 2,000 icons, QR codes, citations, a feed and comments. Or [write your own block](/dev/plugins.orna). [See the plugins →](/plugins/index.orna)
 :::
 ::: card title:":fa[table] Your data"
 Charts and sortable tables from CSV and Excel, formulas in LaTeX, API docs from an OpenAPI spec. [Data & charts →](/docs/data.orna)

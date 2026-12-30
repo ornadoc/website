@@ -52,7 +52,7 @@ Check documents in pull requests and attach a PDF to every release.
 [Read →](/docs/ci.orna)
 :::
 ::: card title:":fa[puzzle-piece] Plugins and extending"
-Add diagrams, icons and a sitemap with ready-made plugins, or write your own blocks and themes.
+Add diagrams, icons, QR codes, citations, a feed or comments with ready-made plugins, or write your own blocks and themes.
 
 [Plugins →](/plugins/index.orna) · [Developers →](/dev/index.orna)
 :::
@@ -67,7 +67,7 @@ Every `:::` block with its options and an example.
 [Open →](/docs/blocks.orna)
 :::
 ::: card title:":fa[code] Fenced blocks"
-`csv`, `excel`, `math`, `openapi`, code highlighting, and `mermaid` with a [plugin](/plugins/mermaid.orna).
+`csv`, `excel`, `math`, `openapi`, code highlighting, and `mermaid` and `qr` with [plugins](/plugins/index.orna).
 
 [Open →](/docs/fences.orna)
 :::

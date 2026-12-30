@@ -66,6 +66,10 @@ Cells show their values; formulas show their last calculated result. Dates show 
 
 Diagrams from text, drawn by [Mermaid](https://mermaid.js.org), come from a plugin. See [Mermaid diagrams](/plugins/mermaid.orna) to install it and draw flowcharts, sequence, Gantt and other diagrams. Without it, a mermaid fence shows as a code block.
 
+## qr (QR codes)
+
+QR codes from a link, a Wi-Fi login or a contact card come from a plugin too. See [QR codes](/plugins/qrcode.orna) to install it.
+
 ## math
 
 A formula on its own line, written in LaTeX and drawn by MathJax, offline. For formulas inside a sentence see [inline math](/docs/inline.orna#math).

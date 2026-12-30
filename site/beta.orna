@@ -85,6 +85,12 @@ Build a site with the [sitemap plugin](/plugins/sitemap.orna), add icons with th
 | The mermaid plugin | [mermaid](https://github.com/ornadoc/plugin-mermaid/issues/new) |
 | The Font Awesome plugin | [fontawesome](https://github.com/ornadoc/plugin-fontawesome/issues/new) |
 | The Google Analytics plugin | [google-analytics](https://github.com/ornadoc/plugin-google-analytics/issues/new) |
+| The QR code plugin | [qrcode](https://github.com/ornadoc/plugin-qrcode/issues/new) |
+| The citations plugin | [citations](https://github.com/ornadoc/plugin-citations/issues/new) |
+| The feed plugin | [feed](https://github.com/ornadoc/plugin-feed/issues/new) |
+| The redirects plugin | [redirects](https://github.com/ornadoc/plugin-redirects/issues/new) |
+| The copy button plugin | [code-copy](https://github.com/ornadoc/plugin-code-copy/issues/new) |
+| The comments plugin | [comments](https://github.com/ornadoc/plugin-comments/issues/new) |
 | This website or the docs | [website](https://github.com/ornadoc/website/issues/new) |
 
 Not sure? Use **ornadoc**. We'll move it.

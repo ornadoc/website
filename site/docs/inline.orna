@@ -68,6 +68,14 @@ Inline formulas between dollar signs: `$E = mc^2$` gives $E = mc^2$. Use `$$...$
 
 Math needs text right after the opening `$`, and no digit right after the closing `$`, so prices are safe: $5 and $10 stays text. To write a dollar sign that would start math, use `\$`.
 
+## From plugins
+
+| Write | You get | Plugin |
+|-------|---------|--------|
+| `:fa[rocket]` | One of more than 2,000 icons | [Font Awesome icons](/plugins/fontawesome.orna) |
+| `:qr[https://example.com]` | A QR code | [QR codes](/plugins/qrcode.orna) |
+| `:cite[knuth84, p. 97]` | A citation from a BibTeX file | [Citations](/plugins/citations.orna) |
+
 ## Markdown
 
 Everything from Markdown and GitHub Markdown works inline: **bold**, *italic*, ~~strikethrough~~, `code`, [links](https://example.com), automatic links like https://example.com, footnotes[^1], and "smart quotes" -- with dashes.

@@ -1,0 +1,53 @@
+---
+title: Redirects plugin - Ornadoc
+seo:
+  description: Keep old links working after you move or rename pages of an Ornadoc website, on any host, with one _redirects file.
+  url: https://ornadoc.com/plugins/redirects/
+---
+::: include file:/_nav.orna
+
+::: container
+::: include file:/plugins/_pluginnav.orna
+
+# :fa[route] Redirects
+
+Keeps old links working after you move or rename pages of a [website](/docs/sites.orna). It works on any host, such as GitHub Pages, without server settings.
+
+## Install
+
+```bash
+orna plugin add https://github.com/ornadoc/plugin-redirects
+```
+
+It needs `bash`, `find`, `grep` and `tr`. On Windows, run `orna` from Git Bash or WSL. [Source and issues on GitHub](https://github.com/ornadoc/plugin-redirects).
+
+## List your redirects
+
+Make a file named `_redirects` at the top of the site, next to its `.ornarc`. Each line is an old path, a space and the new address:
+
+```text
+# Lines that start with # are comments
+/old-page/     /new-page/
+/blog.html     https://blog.example.com/
+```
+
+`orna build <folder>` then writes a small page at each old path that sends the reader on at once.
+
+- The new address is a path of the site, as in the browser (`/docs/intro.html`, or `/docs/intro/` with [`clean-urls`](/docs/page-settings.orna#page-addresses)), or a full `https://` address.
+- Remove a line, and the next build removes its page.
+- The build stops if an old path is still a page of the site, is listed twice or is not a valid path. It warns if the new address is not a page of the site.
+- The pages tell search engines not to list them, and the [sitemap plugin](/plugins/sitemap.orna) leaves them out.
+- `orna preview` does not show redirects.
+
+## Netlify and Cloudflare Pages
+
+These hosts read the same `_redirects` file, which `orna` copies to the output:
+
+- **Cloudflare Pages** redirects on the server. Its default status is 302 (temporary), so write `301` after the new address if the move is permanent.
+- **Netlify** shows the page this plugin wrote, because an existing page wins over a rule there. The reader still gets to the new address. Write `301!` after the new address to redirect on the server instead.
+
+Rules that only these hosts can follow, with `*`, `:name`, a status such as `200` or an old path that is not a page (`/old.pdf`), get no page. The build output lists them.
+
+:::
+
+::: include file:/_footer.orna

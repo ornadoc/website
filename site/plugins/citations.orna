@@ -1,0 +1,61 @@
+---
+title: Citations plugin - Ornadoc
+seo:
+  description: Cite sources from a BibTeX file in Ornadoc documents, and list them at the end of the page. Works in PDFs.
+  url: https://ornadoc.com/plugins/citations/
+---
+::: include file:/_nav.orna
+
+::: container
+::: include file:/plugins/_pluginnav.orna
+
+# :fa[quote-left] Citations
+
+Cites sources from a BibTeX file, such as an export from Zotero or Google Scholar, and lists them at the end of the page. Works in PDFs.
+
+## Install
+
+```bash
+orna plugin add https://github.com/ornadoc/plugin-citations
+```
+
+It needs `bash`, `awk` and `sort`. On Windows, run `orna` from Git Bash or WSL. [Source and issues on GitHub](https://github.com/ornadoc/plugin-citations).
+
+## Cite a source
+
+Save your sources as `references.bib` in the document's folder. In a website it can also be in a folder above it, so all pages can share the one at the top of the site. Then cite them by their key:
+
+```markdown
+Programs are written for people to read :cite[knuth84, p. 97].
+
+## References
+
+::: bibliography
+```
+
+This gives "(Knuth, 1984, p. 97)", linked to its entry in the list:
+
+> Knuth, D. E. (1984). Literate Programming. *The Computer Journal*, 27(2), 97-111. <https://doi.org/10.1093/comjnl/27.2.97>
+
+| Write | You get |
+|-------|---------|
+| `:cite[knuth84]` | (Knuth, 1984) |
+| `:cite[knuth84, p. 97]` | (Knuth, 1984, p. 97) |
+| `:cite[knuth84; dijkstra68]` | (Knuth, 1984; Dijkstra, 1968) |
+| `::: bibliography` | The list of sources, sorted by author |
+
+::: box warning title:"A website publishes references.bib"
+It is copied like any other file of the site. Exports from Zotero and similar tools can hold private notes and `file` fields with folder names of your computer, so remove those first.
+:::
+
+## Good to know
+
+- The list shows the sources the page cites. On a page that cites none, it shows the whole file: a list of publications.
+- Hiding the others is done by a script in the page. Without JavaScript, in the site's search and in an editable PowerPoint export, the whole file is listed.
+- Two works with the same authors and year become 2001a and 2001b, in the order of the file.
+- A key that is not in the file stops the build, so a typo never reaches your readers.
+- The style is author and year, close to APA. Numbered styles such as [1] are not supported.
+
+:::
+
+::: include file:/_footer.orna

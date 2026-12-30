@@ -1,7 +1,7 @@
 ---
 title: Plugins - Ornadoc
 seo:
-  description: Ornadoc plugins - Mermaid diagrams, Font Awesome icons, sitemap.xml and Google Analytics for your documents and websites. Install one with a single command.
+  description: Ornadoc plugins - Mermaid diagrams, icons, QR codes, citations, sitemap, feed, redirects, comments and analytics for your documents and websites. Install one with a single command.
   url: https://ornadoc.com/plugins/
 ---
 ::: include file:/_nav.orna
@@ -33,6 +33,36 @@ Writes `sitemap.xml` for search engines when you build a website, and lists your
 Adds Google Analytics to every page when you build a website, with an optional cookie consent banner.
 
 [How to use it →](/plugins/google-analytics.orna) · [:fa[brands github] GitHub](https://github.com/ornadoc/plugin-google-analytics)
+:::
+::: card title:":fa[qrcode] QR codes"
+QR codes from a link or any text with `:qr[...]`, for posters, slides and invoices. Offline and in PDFs.
+
+[How to use it →](/plugins/qrcode.orna) · [:fa[brands github] GitHub](https://github.com/ornadoc/plugin-qrcode)
+:::
+::: card title:":fa[quote-left] Citations"
+Cites sources from a BibTeX file with `:cite[...]`, and lists them with `::: bibliography`.
+
+[How to use it →](/plugins/citations.orna) · [:fa[brands github] GitHub](https://github.com/ornadoc/plugin-citations)
+:::
+::: card title:":fa[rss] Feed"
+Writes `feed.xml` when you build a website, so people can follow your blog in a feed reader.
+
+[How to use it →](/plugins/feed.orna) · [:fa[brands github] GitHub](https://github.com/ornadoc/plugin-feed)
+:::
+::: card title:":fa[route] Redirects"
+Keeps old links working after you move or rename pages, on any host.
+
+[How to use it →](/plugins/redirects.orna) · [:fa[brands github] GitHub](https://github.com/ornadoc/plugin-redirects)
+:::
+::: card title:":fa[copy] Copy button"
+Adds a **Copy** button to every code block of a website.
+
+[How to use it →](/plugins/code-copy.orna) · [:fa[brands github] GitHub](https://github.com/ornadoc/plugin-code-copy)
+:::
+::: card title:":fa[comments] Comments"
+Reader comments with `::: comments`, stored in your GitHub Discussions and loaded after a click.
+
+[How to use it →](/plugins/comments.orna) · [:fa[brands github] GitHub](https://github.com/ornadoc/plugin-comments)
 :::
 :::
 

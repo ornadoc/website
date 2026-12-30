@@ -1,0 +1,93 @@
+---
+title: Longer hours, more readers
+layout: slides
+theme:
+  name: light
+  accent: "#0f6b62"
+data:
+  visits: visits.csv
+  survey: survey.csv
+calc:
+  hillside: (last(visits.Hillside) / first(visits.Hillside) - 1) * 100 | 0.0%
+  total: sum(survey.Responses) | 0,0
+---
+
+::: section background-color:#0d4f49 color:#fff margin:"-64px -90px" padding:"220px 90px" height:720px
+:span[Riverside Libraries]{color:#ffd27a font-size:28px font-weight:700}
+
+# :span[Longer hours, more readers]{color:#fff font-size:72px}
+
+:span[Results of the 8-week spring pilot, for the city council]{color:#d9efec font-size:30px}
+:::
+
+---
+
+## Why we ran the pilot
+
+::: section font-size:38px line-height:1.5 padding:0 margin:0
+People who work during the day told us that they could not reach a library before it closed. For eight weeks, all three branches stayed open :span[until 21:00 on weekdays]{color:var(--accent) font-weight:700}.
+:::
+
+---
+
+## Visits grew at every branch
+
+Hillside grew fastest: weekly visits rose **{{hillside}}** from week 1 to week 8.
+
+::: chart line legend:bottom src:visits.csv title:"Visits per week, weeks 1 to 8" format:"0,0" colors:"#64748b,#c27803,#0f6b62" margin:"-28px 0 -36px"
+:::
+
+---
+
+## Why people visit
+
+Borrowing books is the top reason, out of **{{total}}** survey responses.
+
+::: chart donut legend:bottom src:survey.csv title:"Share of responses by reason" colors:"#0f6b62,#c27803,#3b6ea5,#a84a5f,#64748b" margin:"-28px 0 -36px"
+:::
+
+---
+
+::: section background-color:#fdf3df color:#23312f margin:"-64px -90px" padding:"170px 110px" height:720px
+:span[“I finish work at six. Now the library is a place I can actually go.”]{font-size:64px font-weight:700 line-height:1.25 color:#0d4f49}
+
+:span[Reader at the Hillside branch]{font-size:28px color:#4b5a57}
+:::
+
+---
+
+## Three options for the council
+
+::: grid 3
+::: card font-size:23px padding:28px
+**Option A**
+
+### Go back to the old hours
+
+:span[No extra cost]{font-size:32px font-weight:700}
+:::
+::: card font-size:23px padding:28px background-color:#0d4f49 color:#fff
+**Option B** :badge[Recommended]{warning}
+
+### :span[Keep longer hours at Hillside only]{color:#fff}
+
+:span[$48,000]{font-size:32px font-weight:700 color:#ffd27a} a year
+:::
+::: card font-size:23px padding:28px
+**Option C**
+
+### Keep longer hours at all branches
+
+:span[$131,000]{font-size:32px font-weight:700} a year
+:::
+:::
+
+---
+
+## What happens next
+
+::: steps font-size:34px
+1. **June:** the council votes
+2. **July:** staff schedules are set
+3. **September:** new hours start
+:::

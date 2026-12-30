@@ -1,0 +1,14 @@
+Build a presentation as one web page: `index.html` in the current folder. It must work offline as a single file (nothing loaded from other files or the internet), and the arrow keys must move between slides.
+
+Topic: Northwind Q3 business review, for the leadership team. Clean, modern, professional design. Exactly 8 slides:
+
+1. Title: "Northwind Q3 Business Review", July - September 2026.
+2. Key numbers, as four cards: Q3 total revenue, growth compared with Q2, won deal value, and win rate (won deals divided by won plus lost deals).
+3. Chart: monthly revenue April - September, Subscriptions and Services stacked (revenue.csv).
+4. Chart: won deal value by region (deals.csv).
+5. Table: all deals with customer, region, stage and value (deals.csv).
+6. What went well / what did not, side by side. Well: onboarding time fell from 14 to 9 days; support satisfaction reached 94%; the billing migration finished on time. Not: two enterprise renewals slipped to Q4; mobile app release delayed by five weeks; hiring is three engineers behind plan.
+7. Q4 roadmap as a timeline: October - mobile app release; November - partner portal beta; December - 2027 pricing launch.
+8. Decisions needed: approve three engineering hires; confirm the partner portal budget of $120,000; choose the 2027 pricing model.
+
+Calculate the numbers from revenue.csv and deals.csv in the current folder. Do not invent other facts. Check your result before you finish.

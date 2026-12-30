@@ -1,0 +1,14 @@
+Build a report as one web page: `index.html` in the current folder. It must work offline as a single file (nothing loaded from other files or the internet), and read well on a phone and on a desktop.
+
+Topic: Northwind Q3 2026 sales report, for the leadership team. Clean, modern, professional design. Sections, in this order:
+
+1. Title "Northwind Q3 2026 Sales Report" and a two-sentence summary with the main numbers.
+2. Key numbers, as four cards: Q3 total revenue, growth compared with Q2, won deal value, and win rate (won deals divided by won plus lost deals).
+3. Chart: monthly revenue April - September, Subscriptions and Services stacked (revenue.csv).
+4. Chart: won deal value by region (deals.csv).
+5. Table: all deals with customer, region, stage and value, which readers can sort by clicking a column heading (deals.csv).
+6. A highlighted warning: two enterprise renewals slipped to Q4.
+7. Three questions and answers that open and close: "How is win rate calculated?" (won deals divided by won plus lost deals; open deals are not counted), "What counts as revenue?" (subscriptions plus services), "When is the next report?" (January 2027).
+8. Next steps, as a numbered list: approve three engineering hires; confirm the partner portal budget of $120,000; choose the 2027 pricing model.
+
+Calculate the numbers from revenue.csv and deals.csv in the current folder. Do not invent other facts. Check your result before you finish.

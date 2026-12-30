@@ -13,6 +13,8 @@ seo:
 
 Give your assistant one example file and your data, and ask for an Ornadoc file. You get a report or slide deck with the layout, charts and tables in place. Your part is to check the facts, not to format the text.
 
+It is also cheaper than asking for HTML: in [our test](/ai-benchmark/index.orna), the same report or deck cost an AI agent 19-52% less and took 30-64% less time.
+
 ::: toc depth:2 title:"On this page"
 
 ## The short version

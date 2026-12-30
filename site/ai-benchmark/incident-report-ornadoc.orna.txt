@@ -1,0 +1,82 @@
+---
+title: Checkout outage, 12 May 2026
+theme:
+  name: light
+  accent: "#2563eb"
+data:
+  latency: latency.csv
+calc:
+  peak: max(latency.p95 ms) | 0,0
+  errors: max(latency.Errors per minute) | 0,0
+---
+# Checkout outage, 12 May 2026
+
+:badge[Resolved]{success}
+
+Checkout was slow or failing for about 40 minutes after a configuration change lowered the database connection limit.
+
+::: toc
+
+## Impact
+
+::: grid 2
+::: card title:"Highest p95 latency"
+:span[{{peak}} ms]{font-size:36px font-weight:700 color:var(--accent)}
+
+at 14:40
+:::
+::: card title:"Most errors per minute"
+:span[{{errors}} errors]{font-size:36px font-weight:700 color:var(--accent)}
+
+at 14:40
+:::
+:::
+
+## Latency over time
+
+::: chart line src:latency.csv columns:"Time, p95 ms" format:"0,0" colors:"#2563eb" title:"p95 latency (ms)"
+:::
+
+## Timeline
+
+::: timeline
+- **14:12** Configuration change deployed
+- **14:21** First alert
+- **14:34** On-call engineer finds the connection limit
+- **14:48** Change rolled back
+- **15:00** Latency back to normal
+:::
+
+## Root cause
+
+The change set the connection pool to 10 instead of 100. At normal afternoon traffic, requests waited for a free connection until they timed out.
+
+The change passed review because the value is a plain number with no unit or comment, and the staging system has too little traffic to show the problem.
+
+## Configuration
+
+**Before**
+
+```js
+pool: { max: 100, timeout_ms: 5000 }
+```
+
+**After**
+
+```js
+pool: { max: 10, timeout_ms: 5000 }
+```
+
+## Actions
+
+| Action | Owner | Due date |
+|---|---|---|
+| Add an alert on waiting connections | Platform team | 20 May |
+| Validate pool size in the deploy check | Platform team | 27 May |
+| Add a load test to staging | QA team | 10 June |
+
+## Note for support
+
+::: box warning
+**Customers who saw an error were not charged.**
+:::

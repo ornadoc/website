@@ -1,0 +1,14 @@
+Build an incident report as one web page: `index.html` in the current folder. It must work offline as a single file (nothing loaded from other files or the internet), and read well on a phone and on a desktop.
+
+Topic: checkout outage on 12 May 2026, for engineers and support staff. Clean, technical, easy to scan. Sections, in this order, with a table of contents that links to them:
+
+1. Title "Checkout outage, 12 May 2026", a badge that says Resolved, and a summary: checkout was slow or failing for about 40 minutes after a configuration change lowered the database connection limit.
+2. Impact: the highest p95 latency, the highest number of errors per minute, and when each happened (latency.csv).
+3. Chart: p95 latency over time as a line (latency.csv).
+4. Timeline: 14:12 configuration change deployed; 14:21 first alert; 14:34 on-call engineer finds the connection limit; 14:48 change rolled back; 15:00 latency back to normal.
+5. Root cause, two paragraphs: The change set the connection pool to 10 instead of 100. At normal afternoon traffic, requests waited for a free connection until they timed out. / The change passed review because the value is a plain number with no unit or comment, and the staging system has too little traffic to show the problem.
+6. The configuration before and after, as code: `pool: { max: 100, timeout_ms: 5000 }` and `pool: { max: 10, timeout_ms: 5000 }`.
+7. Actions, as a table with action, owner and due date: add an alert on waiting connections, Platform team, 20 May; validate pool size in the deploy check, Platform team, 27 May; add a load test to staging, QA team, 10 June.
+8. A highlighted note for support: customers who saw an error were not charged.
+
+Take the numbers from latency.csv in the current folder. Do not invent other facts. Check your result before you finish.

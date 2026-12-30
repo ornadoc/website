@@ -1,0 +1,40 @@
+Round,Task,Built with,Run,Cost,Seconds,Steps,Tokens written,Tokens read,Tokens read from cache
+New tasks,Library deck,Ornadoc,1,0.603,80,20,7389,49524,294786
+New tasks,Library deck,Ornadoc,2,0.496,86,18,8294,34417,274510
+New tasks,Library deck,Ornadoc,3,0.515,88,20,7729,37723,291879
+New tasks,Library deck,Plain HTML,1,0.58,118,11,13992,35326,89534
+New tasks,Library deck,Plain HTML,2,0.697,130,15,14970,46468,128415
+New tasks,Library deck,Plain HTML,3,0.633,122,13,13796,40837,154234
+New tasks,Incident report,Ornadoc,1,0.27,32,13,2910,24683,71643
+New tasks,Incident report,Ornadoc,2,0.283,32,15,2926,25543,100422
+New tasks,Incident report,Ornadoc,3,0.278,32,14,2881,25715,71425
+New tasks,Incident report,Plain HTML,1,0.481,82,12,10133,31984,111919
+New tasks,Incident report,Plain HTML,2,0.578,88,14,10883,40364,185289
+New tasks,Incident report,Plain HTML,3,0.601,95,14,11611,41303,191331
+Tuned,Business review deck,Ornadoc,1,0.19,32,10,3321,12438,120376
+Tuned,Business review deck,Ornadoc,2,0.206,30,10,3518,15044,77629
+Tuned,Business review deck,Ornadoc,3,0.346,72,15,6829,20353,231095
+Tuned,Business review deck,Plain HTML,1,0.546,104,10,13186,32144,127667
+Tuned,Business review deck,Plain HTML,2,0.598,113,13,13882,35813,170946
+Tuned,Business review deck,Plain HTML,3,0.446,97,10,11456,24853,89363
+Tuned,Sales report,Ornadoc,1,0.4,48,19,4812,34061,154548
+Tuned,Sales report,Ornadoc,2,0.43,52,22,5134,36717,167730
+Tuned,Sales report,Ornadoc,3,0.375,48,18,5099,29927,170061
+Tuned,Sales report,Plain HTML,1,0.635,92,20,11708,45146,197874
+Tuned,Sales report,Plain HTML,2,0.708,109,16,13611,47631,276333
+Tuned,Sales report,Plain HTML,3,0.68,110,19,13686,45288,220057
+Halfway,Business review deck,Ornadoc,1,0.442,87,17,7601,28798,296912
+Halfway,Business review deck,Ornadoc,2,0.413,63,14,5830,31632,219251
+Halfway,Business review deck,Ornadoc,3,0.531,85,19,8314,37695,315056
+Halfway,Business review deck,Plain HTML,1,0.467,109,12,12128,24891,124842
+Halfway,Business review deck,Plain HTML,2,0.605,149,11,13921,37803,120269
+Halfway,Business review deck,Plain HTML,3,0.504,98,12,11502,31320,118058
+Halfway,Sales report,Ornadoc,1,0.289,48,18,4667,20061,174201
+Halfway,Sales report,Ornadoc,2,0.563,97,28,7463,44856,276100
+Halfway,Sales report,Ornadoc,3,0.407,55,21,5130,33018,202784
+Halfway,Sales report,Plain HTML,2,0.607,99,17,12660,40486,149464
+Halfway,Sales report,Plain HTML,3,0.695,113,16,13312,47080,262285
+Before,Business review deck,Ornadoc,1,0.727,178,22,9949,56844,364349
+Before,Business review deck,Plain HTML,1,0.565,112,12,13310,34290,123174
+Before,Sales report,Ornadoc,1,0.857,105,35,9864,70173,489762
+Before,Sales report,Plain HTML,1,0.757,126,18,14595,52694,217518

@@ -107,6 +107,41 @@ See template
 :::
 :::
 
+::: section id:agents
+::: container
+## Your AI agent builds it for less
+
+Without Ornadoc, an agent writes hundreds of lines of HTML, CSS and JavaScript for one report, and you pay for each of them. With Ornadoc, it writes the content and names the blocks.
+
+::: grid 3
+::: card title:"Lower cost"
+:span[19-52%]{font-size:2.8rem font-weight:700 line-height:1.2 color:var(--accent)}
+
+**lower cost** for the same report or slide deck
+:::
+::: card title:"Less waiting"
+:span[30-64%]{font-size:2.8rem font-weight:700 line-height:1.2 color:var(--accent)}
+
+**less time** until it is ready
+:::
+::: card title:"Less to write"
+:span[45-73%]{font-size:2.8rem font-weight:700 line-height:1.2 color:var(--accent)}
+
+**fewer tokens** for the agent to write
+:::
+:::
+
+Compared with plain HTML from the same agent: Claude Opus 5.6, two documents, median of 3 runs each way.
+
+::: button href:/ai-benchmark/index.orna
+See the full test
+:::
+::: button secondary href:/docs/ai.orna#install-the-skill
+Give your agent the skill
+:::
+:::
+:::
+
 ::: section id:difference
 ::: container
 ## Markdown is a great starting point. Ornadoc takes it further.

@@ -1,0 +1,181 @@
+---
+title: AI agents build reports for 19-52% less with Ornadoc
+seo:
+  description: We gave an AI agent the same report and slide deck to build with Ornadoc and with plain HTML. Ornadoc cost 19-52% less and took 30-64% less time. All numbers, prompts and pages are here.
+  url: https://ornadoc.com/ai-benchmark/
+---
+::: include file:/_nav.orna
+
+::: container
+
+# Your AI agent builds the same report for less
+
+Ask an AI agent for a report or a slide deck, and it writes hundreds of lines of HTML, CSS and JavaScript. You pay for every line, and you wait for it. So we gave an agent the same jobs twice: once with Ornadoc, once with plain HTML.
+
+::: grid 3 id:ai-numbers
+::: card title:"Lower cost"
+:span[19-52%]{font-size:2.6rem font-weight:700 line-height:1.2 color:var(--accent)}
+
+The incident report cost $0.28 instead of $0.58, the slide deck $0.52 instead of $0.63.
+:::
+::: card title:"Less waiting"
+:span[30-64%]{font-size:2.6rem font-weight:700 line-height:1.2 color:var(--accent)}
+
+The report was ready in 32 seconds instead of 88, the deck in 86 instead of 122.
+:::
+::: card title:"Less to write"
+:span[45-73%]{font-size:2.6rem font-weight:700 line-height:1.2 color:var(--accent)}
+
+The agent wrote 2,910 tokens for the report instead of 10,883.
+:::
+:::
+
+Every page had the right numbers and worked offline, whichever way it was built. Measured with Claude Opus 5.6 in Claude Code, median of 3 runs each way.
+
+::: button href:/docs/ai.orna#install-the-skill
+Give your agent the skill
+:::
+::: button secondary href:#run-it-yourself
+Run the test yourself
+:::
+
+## The results
+
+Two jobs, each with its own data file: a seven-slide deck for a city council, and an incident report for engineers. Ornadoc had never been tried on either of them.
+
+::: grid 2
+::: chart bar title:"Cost (US$, lower is better)" format:"$0.00" colors:"#94a3b8,#4f46e5"
+labels: Slide deck, Incident report
+Plain HTML: 0.63, 0.58
+Ornadoc: 0.52, 0.28
+:::
+::: chart bar title:"Time (seconds, lower is better)" colors:"#94a3b8,#4f46e5"
+labels: Slide deck, Incident report
+Plain HTML: 122, 88
+Ornadoc: 86, 32
+:::
+:::
+
+| | Deck: Ornadoc | Deck: plain HTML | Report: Ornadoc | Report: plain HTML |
+|---|--:|--:|--:|--:|
+| Cost | **$0.52** | $0.63 | **$0.28** | $0.58 |
+| Lowest and highest | $0.50 - $0.60 | $0.58 - $0.70 | $0.27 - $0.28 | $0.48 - $0.60 |
+| Time | **86 s** | 122 s | **32 s** | 88 s |
+| Tokens written | **7,729** | 13,992 | **2,910** | 10,883 |
+| Tokens read | **37,723** | 40,837 | **25,543** | 40,364 |
+| Tokens read again from cache | 291,879 | **128,415** | **71,643** | 185,289 |
+| Steps the agent took | 20 | **13** | 14 | 14 |
+
+The report is the clear win: the most expensive Ornadoc run cost less than the cheapest HTML run. On the deck the gap is smaller, and the two ranges overlap a little. The agent took more steps there: it looked up chart options in the docs, adjusted the layout, and lost a few turns to a filter that could not handle the survey answer "Study or work". We have fixed that filter since, and left the numbers as they were.
+
+## Why it costs less
+
+**The agent writes the content, not the page.** Cards, charts, the table of contents, phone layout and slide navigation are already in Ornadoc. The agent names them and moves on. This is the whole latency chart in the incident report:
+
+```
+::: chart line src:latency.csv columns:"Time, p95 ms" format:"0,0" colors:"#2563eb" title:"p95 latency (ms)"
+:::
+```
+
+In plain HTML, the agent has to work out the axes, the scale and every point, and draw them.
+
+| The same incident report | Lines | Size |
+|---|--:|--:|
+| [Written in Ornadoc](/ai-benchmark/incident-report-ornadoc.orna.txt) | 82 | 1.8 KB |
+| [Written in HTML](/ai-benchmark/incident-report-plain.html.txt) | 265 | 13.9 KB |
+
+Written tokens are the expensive ones: with this model they [cost five times as much](https://platform.claude.com/docs/en/models/opus-5-6/overview) as the tokens it reads. They are also what you wait for.
+
+You keep the short file, too. To change a sentence or a color next month, you or your agent edit those 82 lines.
+
+## What you get
+
+The run with the middle cost each way, as the agent delivered it. First the report:
+
+::: grid 2
+::: section padding:0 margin:0
+**Ornadoc, $0.28**
+
+![Incident report built with Ornadoc: a Resolved badge, a contents box, two cards with the highest latency and errors, and a line chart](/img/ai-report-orna.webp)
+:::
+::: section padding:0 margin:0
+**Plain HTML, $0.58**
+
+![The same incident report in plain HTML: contents at the side, large numbers, and a line chart with the times of the change and the rollback marked](/img/ai-report-plain.webp)
+:::
+:::
+
+Four of the seven slides:
+
+::: grid 2
+::: section padding:0 margin:0
+**Ornadoc, $0.52**
+
+![Slides built with Ornadoc: a green title slide, a line chart, a quote, and three options with one recommended](/img/ai-deck-orna.webp)
+:::
+::: section padding:0 margin:0
+**Plain HTML, $0.63**
+
+![The same slides in plain HTML: a title slide with drawn houses, a line chart with labels on the lines, a quote on yellow, and three options](/img/ai-deck-plain.webp)
+:::
+:::
+
+::: box note title:"To be fair about it"
+The plain HTML pages are often richer. The agent drew a row of houses for the title slide and wrote labels right on the chart lines. If you want a one-off page with its own artwork, and the price does not matter, let your agent write HTML. For the reports and decks you need every week, in the same style and with the right numbers, use Ornadoc.
+:::
+
+## How we tested
+
+- **The same job.** Both ways got the same prompt and data. The Ornadoc prompt had one more line: "Use Ornadoc: the `orna` command is installed."
+- **The same agent.** Claude Opus 5.6 in Claude Code at medium effort, with the same tools and no other instructions or plugins. Both ways ran side by side.
+- **Everything counted.** The cost includes reading the [Ornadoc skill](/docs/ai.orna#install-the-skill). It does not include installing `orna`, which you do once. Costs are what Claude Code reports, at list prices.
+- **Every page checked.** We compared the numbers with the data, looked for missing slides, cut-off text and anything loaded from the internet, and compared screenshots of every page.
+
+::: details title:"What this test does not show"
+Three runs each way is a small test, with one model, on two kinds of document. It covers the first build only, not later changes. Another model or a very different document can give another result. If you try one, [tell us what you find](https://github.com/ornadoc/ornadoc/issues).
+:::
+
+### How we got here
+
+Our first try went the other way: Ornadoc cost **more** than plain HTML, $0.73 against $0.57 for a deck and $0.86 against $0.76 for a report, with one run each. The agent's log showed why. It guessed options that did not exist, tripped over bugs and kept resizing small charts.
+
+We fixed those bugs, made charts fill their slide, and wrote the missing answers into the skill. On those same two jobs, Ornadoc then cost 41-62% less. But we had tuned it on them, so that number flatters us. The results at the top come from two new jobs, written after those changes.
+
+That also means you need a current version: [update `orna`](/docs/getting-started.orna#install) and [the skill](/docs/ai.orna#install-the-skill) if yours are older than this test, December 2026.
+
+## Run it yourself
+
+Put these files in one folder:
+
+- the script, [run.sh](/ai-benchmark/run.sh)
+- the two prompts, [library-deck.txt](/ai-benchmark/library-deck.txt) and [incident-report.txt](/ai-benchmark/incident-report.txt)
+- their data, [visits.csv](/ai-benchmark/visits.csv), [survey.csv](/ai-benchmark/survey.csv) and [latency.csv](/ai-benchmark/latency.csv)
+
+You need `orna`, `jq` and Claude Code. Then try one job, once each way, for about $1:
+
+```bash
+N=1 bash run.sh incident-report
+```
+
+`bash run.sh` repeats the whole test: 12 runs, about $6. The agents run commands on their own, so use a computer or container where that is fine. The pages land in `results/`. Open them: a cheap page with wrong numbers is no bargain.
+
+### All our runs
+
+Every run we measured, also as [results.csv](/ai-benchmark/results.csv). "New tasks" are the results above. "Before", "Halfway" and "Tuned" are the two jobs we improved Ornadoc on, a [business review deck](/ai-benchmark/business-review-deck.txt) and a [sales report](/ai-benchmark/sales-report.txt), with [revenue.csv](/ai-benchmark/revenue.csv) and [deals.csv](/ai-benchmark/deals.csv). One HTML run is left out: it hung for two minutes on a question from the shell, which was our setup's fault.
+
+```csv src:results.csv columns:"Round, Task, Built with, Run, Cost, Seconds, Steps, Tokens written" format:"Cost: $0.00; Tokens written: 0,0"
+```
+
+## Try it on your next report
+
+Install the skill once, then ask your agent for a report the way you always do.
+
+::: button href:/docs/ai.orna
+Set up your agent
+:::
+::: button secondary href:/docs/getting-started.orna
+Install Ornadoc
+:::
+:::
+
+::: include file:/_footer.orna

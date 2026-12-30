@@ -12,6 +12,8 @@ seo:
 
 How long does it take to turn a Markdown file into HTML, or into a PDF? How long does a live preview take to start, and to show your edit? We timed `orna` against pandoc, typst, Hugo, MkDocs and Marp on the same three files: a short page, a large document and a very large one.
 
+Looking for what an AI agent spends on a report? That is the [AI agent benchmark](/ai-benchmark/index.orna).
+
 ::: grid 3
 ::: card title:":fa[bolt] 23 ms to HTML"
 The fastest HTML build here at every size. The very large document, with 900 tables, takes 0.57 seconds. Hugo takes 0.76 and pandoc 6.1.

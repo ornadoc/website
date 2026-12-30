@@ -358,7 +358,7 @@ A column with a comma in its name can't be chosen: rename it in the file.
 ::: chart bar src:deals.csv where:"Stage != Won and Stage != Lost" columns:"Region, Value" group:sum format:"$0a"
 :::
 
-- `where` compares a column with `=`, `!=`, `<`, `<=`, `>` or `>=`. Join tests with `and`. Capitals do not matter, dates are written `2026-12-31`, and `Closed = ` finds empty cells. `{{name}}` variables work in it.
+- `where` compares a column with `=`, `!=`, `<`, `<=`, `>` or `>=`. Join tests with `and` or `or`; `and` binds tighter, so `Stage = Won and Value > 1000 or Stage = Open` keeps the large won deals and all open ones. Put quotes around a value that contains one of these words: `Reason = "Study or work"`, or with single quotes inside a block option: `where:"Reason = 'Study or work'"`. Capitals do not matter, dates are written `2026-12-31`, and `Closed = ` finds empty cells. `{{name}}` variables work in it.
 - `group` is `sum`, `count`, `average`, `median`, `min` or `max`.
 
 You can use files as they are exported:

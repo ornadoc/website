@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checkout outage, 12 May 2026</title>
+<style>
+:root{
+  color-scheme:light dark;
+  --page:#fff;--soft:#f4f5f6;--ink:#191919;--ink-2:#5c5c5c;--line:#e2e2e2;--axis:#b5b5b5;
+  --series:#257de0;--link:#1b64be;--ok:#006c10;--changed:#cce3fd;--note:#e8f2fe;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono",monospace;
+}
+@media (prefers-color-scheme:dark){:root{
+  --page:#191919;--soft:#242424;--ink:#efefef;--ink-2:#a8a8a8;--line:#363636;--axis:#5a5a5a;
+  --series:#338ced;--link:#84b9f3;--ok:#53c556;--changed:#0f4a96;--note:#15293f;
+}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--page);color:var(--ink);font:1rem/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+.page{max-width:62rem;margin:0 auto;padding:1.75rem 1.125rem 4rem}
+h1,h2,p,ol,ul,dl,dd,figure,pre{margin:0;padding:0}
+h1{font-size:clamp(1.75rem,1.4rem + 1.8vw,2.5rem);line-height:1.15;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:1.3125rem;line-height:1.3;letter-spacing:-.01em;margin-bottom:.875rem}
+a{color:var(--link);text-underline-offset:.2em}
+:focus-visible{outline:2px solid var(--series);outline-offset:3px;border-radius:2px}
+p{max-width:66ch}
+p+p{margin-top:1rem}
+time,td,th,dd{font-variant-numeric:tabular-nums}
+main section{margin-top:3rem;scroll-margin-top:1.5rem}
+
+.title{display:flex;flex-wrap:wrap;align-items:center;gap:.625rem 1rem}
+.badge{display:inline-flex;align-items:center;gap:.4em;border:1px solid currentColor;color:var(--ok);border-radius:4px;padding:.125rem .55rem;font-size:.875rem;font-weight:600}
+.summary{margin-top:1rem;font-size:1.125rem}
+
+.toc{margin-top:1.75rem;padding:.875rem 0;border-block:1px solid var(--line)}
+.toc h2{font-size:.875rem;letter-spacing:0;margin-bottom:.25rem}
+.toc ol{list-style:none;columns:2;column-gap:1.25rem}
+.toc a{display:block;padding:.3rem 0;font-size:.9375rem;text-decoration:none;break-inside:avoid}
+.toc a:hover{text-decoration:underline}
+
+.impact{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem}
+.impact dt{color:var(--ink-2);font-size:.9375rem;line-height:1.4}
+.impact div{display:flex;flex-direction:column}
+.impact .n{font-size:clamp(1.75rem,1.3rem + 2vw,2.5rem);font-weight:650;line-height:1.2;letter-spacing:-.02em;margin-top:auto;padding-top:.25rem;font-variant-numeric:normal}
+.impact .n small{font-size:.5em;font-weight:500;letter-spacing:0}
+.after{margin-top:1rem;color:var(--ink-2);font-size:.9375rem}
+
+#plot{position:relative;margin-top:.25rem;min-height:300px}
+#plot svg{display:block;width:100%;touch-action:pan-y}
+#plot text{font:12px system-ui,-apple-system,"Segoe UI",sans-serif;fill:var(--ink-2);font-variant-numeric:tabular-nums}
+#plot text.strong{fill:var(--ink);font-weight:600;font-size:13px}
+#tip{position:absolute;top:0;pointer-events:none;background:var(--page);border:1px solid var(--axis);border-radius:4px;padding:.3rem .55rem;font-size:.8125rem;line-height:1.4;white-space:nowrap}
+#tip[hidden]{display:none}
+#tip b{display:block;font-size:.9375rem}
+summary{cursor:pointer;color:var(--link);font-size:.9375rem;padding:.5rem 0;width:max-content}
+
+table{border-collapse:collapse;width:100%;line-height:1.45}
+th,td{text-align:left;vertical-align:top;padding:.7rem 1rem .7rem 0;border-bottom:1px solid var(--line)}
+th:last-child,td:last-child{padding-right:0;white-space:nowrap}
+thead th{font-size:.875rem;color:var(--ink-2);font-weight:600;border-bottom-color:var(--axis)}
+.data{max-width:28rem;font-size:.9375rem}
+.data th,.data td{padding-block:.35rem}
+.data :is(th,td):not(:first-child){text-align:right;white-space:normal}
+.data tbody th{font-weight:400}
+
+.timeline{list-style:none}
+.timeline li{display:grid;grid-template-columns:3.25rem 1fr;gap:1.75rem;position:relative;padding-bottom:1.125rem}
+.timeline li:last-child{padding-bottom:0}
+.timeline time{font-weight:600}
+.timeline li::before{content:"";position:absolute;left:calc(4.125rem - 4.5px);top:.5rem;width:9px;height:9px;border-radius:50%;background:var(--axis);z-index:1}
+.timeline li::after{content:"";position:absolute;left:calc(4.125rem - .5px);top:.8rem;bottom:-.8rem;width:1px;background:var(--axis)}
+.timeline li:last-child::after{display:none}
+
+.config{display:grid;gap:1rem}
+.config h3{font-size:.9375rem;font-weight:600;margin:0 0 .375rem}
+pre{background:var(--soft);border-radius:4px;padding:.8rem .875rem;overflow-x:auto;font:clamp(.75rem,.55rem + .9vw,.9375rem)/1.5 var(--mono)}
+code{font:inherit}
+pre mark{background:var(--changed);color:inherit;font-weight:700;border-radius:2px;padding:.1em 0}
+
+.note{background:var(--note);border:1px solid var(--series);border-radius:6px;padding:1.125rem 1.25rem}
+.note h2{margin-bottom:.25rem}
+.note p{font-size:1.125rem}
+
+@media (min-width:56rem){
+  .page{display:grid;grid-template-columns:11rem minmax(0,1fr);column-gap:3.5rem;grid-template-rows:auto 1fr;padding-top:3.5rem}
+  header{grid-column:2}
+  main{grid-column:2}
+  .toc{grid-column:1;grid-row:1/3;align-self:start;position:sticky;top:2rem;margin:0;padding:0;border:0}
+  .toc ol{columns:1}
+  .impact{grid-template-columns:repeat(2,minmax(0,16rem))}
+}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+@media print{.toc{display:none}.page{display:block}section{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="page">
+<header id="summary">
+  <div class="title"><h1>Checkout outage, 12 May 2026</h1><span class="badge"><span aria-hidden="true">✓</span>Resolved</span></div>
+  <p class="summary">Checkout was slow or failing for about 40 minutes after a configuration change lowered the database connection limit.</p>
+</header>
+
+<nav class="toc" aria-labelledby="toc-h">
+  <h2 id="toc-h">Contents</h2>
+  <ol>
+    <li><a href="#summary">Summary</a></li>
+    <li><a href="#impact">Impact</a></li>
+    <li><a href="#latency">Latency chart</a></li>
+    <li><a href="#timeline">Timeline</a></li>
+    <li><a href="#root-cause">Root cause</a></li>
+    <li><a href="#configuration">Configuration</a></li>
+    <li><a href="#actions">Actions</a></li>
+    <li><a href="#support">Note for support</a></li>
+  </ol>
+</nav>
+
+<main>
+<section id="impact">
+  <h2>Impact</h2>
+  <dl class="impact">
+    <div><dt>Highest p95 latency</dt><dd class="n">4,100 <small>ms</small></dd><dd>at <time>14:40</time></dd></div>
+    <div><dt>Highest errors per minute</dt><dd class="n">438</dd><dd>at <time>14:40</time></dd></div>
+  </dl>
+  <p class="after">At 14:00, before the change, p95 latency was 220 ms with 2 errors per minute. Readings are 10 minutes apart.</p>
+</section>
+
+<section id="latency">
+  <h2>p95 latency over time</h2>
+  <figure>
+    <div id="plot"></div>
+    <details>
+      <summary>Show the data as a table</summary>
+      <table class="data">
+        <thead><tr><th scope="col">Time</th><th scope="col">p95 latency (ms)</th><th scope="col">Errors per minute</th></tr></thead>
+        <tbody id="rows">
+          <tr><th scope="row">14:00</th><td>220</td><td>2</td></tr>
+          <tr><th scope="row">14:10</th><td>235</td><td>3</td></tr>
+          <tr><th scope="row">14:20</th><td>1,480</td><td>96</td></tr>
+          <tr><th scope="row">14:30</th><td>3,900</td><td>412</td></tr>
+          <tr><th scope="row">14:40</th><td>4,100</td><td>438</td></tr>
+          <tr><th scope="row">14:50</th><td>2,600</td><td>201</td></tr>
+          <tr><th scope="row">15:00</th><td>310</td><td>8</td></tr>
+          <tr><th scope="row">15:10</th><td>225</td><td>2</td></tr>
+        </tbody>
+      </table>
+    </details>
+  </figure>
+</section>
+
+<section id="timeline">
+  <h2>Timeline</h2>
+  <ol class="timeline">
+    <li><time>14:12</time><span>Configuration change deployed</span></li>
+    <li><time>14:21</time><span>First alert</span></li>
+    <li><time>14:34</time><span>On-call engineer finds the connection limit</span></li>
+    <li><time>14:48</time><span>Change rolled back</span></li>
+    <li><time>15:00</time><span>Latency back to normal</span></li>
+  </ol>
+</section>
+
+<section id="root-cause">
+  <h2>Root cause</h2>
+  <p>The change set the connection pool to 10 instead of 100. At normal afternoon traffic, requests waited for a free connection until they timed out.</p>
+  <p>The change passed review because the value is a plain number with no unit or comment, and the staging system has too little traffic to show the problem.</p>
+</section>
+
+<section id="configuration">
+  <h2>Configuration before and after</h2>
+  <div class="config">
+    <div><h3>Before</h3><pre tabindex="0" aria-label="Configuration before the change"><code>pool: { max: <mark>100</mark>, timeout_ms: 5000 }</code></pre></div>
+    <div><h3>After</h3><pre tabindex="0" aria-label="Configuration after the change"><code>pool: { max: <mark>10</mark>, timeout_ms: 5000 }</code></pre></div>
+  </div>
+</section>
+
+<section id="actions">
+  <h2>Actions</h2>
+  <table>
+    <thead><tr><th scope="col">Action</th><th scope="col">Owner</th><th scope="col">Due date</th></tr></thead>
+    <tbody>
+      <tr><td>Add an alert on waiting connections</td><td>Platform team</td><td>20 May</td></tr>
+      <tr><td>Validate pool size in the deploy check</td><td>Platform team</td><td>27 May</td></tr>
+      <tr><td>Add a load test to staging</td><td>QA team</td><td>10 June</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="support" class="note">
+  <h2>Note for support</h2>
+  <p>Customers who saw an error were <strong>not charged</strong>.</p>
+</section>
+</main>
+</div>
+
+<script>
+(function(){
+  var plot=document.getElementById('plot'),NS='http://www.w3.org/2000/svg';
+  var mins=function(t){var p=t.split(':');return p[0]*60+ +p[1]};
+  // The table is the single source of the chart's data.
+  var data=[].map.call(document.querySelectorAll('#rows tr'),function(r){
+    return {t:r.cells[0].textContent,m:mins(r.cells[0].textContent),v:+r.cells[1].textContent.replace(',','')}});
+  var events=[['14:12','deployed'],['14:48','rolled back']];
+  var fmt=function(n){return n.toLocaleString('en-US')};
+  var peak=data.reduce(function(a,b){return b.v>a.v?b:a});
+  var active=-1,lastW=0;
+
+  function draw(){
+    var W=plot.clientWidth,H=W<520?300:340,L=42,R=16,T=46,B=28,YM=5000;
+    if(!W)return; lastW=W;
+    var m0=data[0].m,m1=data[data.length-1].m;
+    var x=function(m){return L+(m-m0)/(m1-m0)*(W-L-R)},y=function(v){return H-B-v/YM*(H-T-B)};
+    plot.textContent='';
+    function el(n,a,txt){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;svg.appendChild(e);return e}
+    var svg=document.createElementNS(NS,'svg');
+    svg.setAttribute('viewBox','0 0 '+W+' '+H);svg.setAttribute('height',H);
+    svg.setAttribute('role','img');svg.setAttribute('tabindex','0');
+    svg.setAttribute('aria-label','Line chart of p95 latency from 14:00 to 15:10. It rises from 220 ms at 14:00 to a peak of 4,100 ms at 14:40 and returns to 225 ms at 15:10. Use the arrow keys to read each value.');
+    plot.appendChild(svg);
+    el('text',{x:0,y:12},'ms');
+    for(var v=0;v<=YM;v+=1000){
+      el('line',{x1:L,x2:W-R,y1:y(v),y2:y(v),style:'stroke:var('+(v?'--line':'--axis')+')'});
+      el('text',{x:L-8,y:y(v)+4,'text-anchor':'end'},fmt(v));
+    }
+    data.forEach(function(d,i){
+      if(W<400&&i%2)return;
+      el('text',{x:x(d.m),y:H-8,'text-anchor':i==data.length-1?'end':'middle',dx:i==data.length-1?R:0},d.t)});
+    events.forEach(function(e){var X=x(mins(e[0]));
+      el('line',{x1:X,x2:X,y1:20,y2:H-B,'stroke-dasharray':'3 3',style:'stroke:var(--ink-2)'});
+      el('text',{x:X,y:12,'text-anchor':'middle'},e[0]+' '+e[1])});
+    el('polyline',{points:data.map(function(d){return x(d.m)+','+y(d.v)}).join(' '),fill:'none','stroke-width':2,'stroke-linejoin':'round','stroke-linecap':'round',style:'stroke:var(--series)'});
+    data.forEach(function(d){el('circle',{cx:x(d.m),cy:y(d.v),r:4,'stroke-width':2,style:'fill:var(--series);stroke:var(--page)'})});
+    var pl=el('text',{x:x(peak.m)-(W<520?16:0),y:y(peak.v)-12,'text-anchor':'middle','class':'strong'},fmt(peak.v)+' ms');
+    var cross=el('line',{y1:T,y2:H-B,style:'stroke:var(--ink)',visibility:'hidden'});
+    var dot=el('circle',{r:6,'stroke-width':2,style:'fill:var(--series);stroke:var(--page)',visibility:'hidden'});
+    var tip=document.createElement('div');tip.id='tip';tip.hidden=true;tip.setAttribute('role','status');plot.appendChild(tip);
+
+    function show(i){
+      active=i;var on=i>=0,s=on?'visible':'hidden';
+      cross.setAttribute('visibility',s);dot.setAttribute('visibility',s);
+      pl.setAttribute('visibility',on?'hidden':'visible');tip.hidden=!on;if(!on)return;
+      var d=data[i],X=x(d.m);
+      cross.setAttribute('x1',X);cross.setAttribute('x2',X);
+      dot.setAttribute('cx',X);dot.setAttribute('cy',y(d.v));
+      tip.textContent='';var b=document.createElement('b');b.textContent=fmt(d.v)+' ms';
+      tip.appendChild(b);tip.appendChild(document.createTextNode('p95 at '+d.t));
+      var w=tip.offsetWidth,left=X+12;if(left+w>W)left=X-12-w;
+      tip.style.left=left+'px';
+      tip.style.top=Math.max(T-20,Math.min(y(d.v)-24,H-B-60))+'px';
+    }
+    function near(e){var px=e.clientX-svg.getBoundingClientRect().left,b=0;
+      data.forEach(function(d,i){if(Math.abs(x(d.m)-px)<Math.abs(x(data[b].m)-px))b=i});show(b)}
+    svg.addEventListener('pointermove',near);svg.addEventListener('pointerdown',near);
+    svg.addEventListener('pointerleave',function(){show(-1)});
+    svg.addEventListener('blur',function(){show(-1)});
+    svg.addEventListener('keydown',function(e){
+      var n=data.length-1,i={ArrowRight:Math.min(n,active+1),ArrowLeft:active<0?n:Math.max(0,active-1),Home:0,End:n,Escape:-1}[e.key];
+      if(i!=null){e.preventDefault();show(i)}});
+  }
+  draw();
+  addEventListener('resize',function(){if(plot.clientWidth!==lastW)draw()});
+})();
+</script>
+<noscript><style>#plot{display:none}</style></noscript>
+</body>
+</html>

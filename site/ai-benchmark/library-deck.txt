@@ -1,0 +1,13 @@
+Build a presentation as one web page: `index.html` in the current folder. It must work offline as a single file (nothing loaded from other files or the internet), and the arrow keys must move between slides.
+
+Topic: Riverside Libraries, results of the spring pilot with longer opening hours, for the city council. Friendly, clear, professional design. Exactly 7 slides:
+
+1. Title: "Longer hours, more readers", Riverside Libraries spring pilot, 8 weeks.
+2. Why we ran the pilot, as a short paragraph: people who work during the day told us that they could not reach a library before it closed. For eight weeks, all three branches stayed open until 21:00 on weekdays.
+3. Chart: weekly visits of the three branches as lines (visits.csv), with one sentence that says which branch grew fastest from week 1 to week 8, and by what percentage.
+4. Chart: why people visit, as shares of all survey responses (survey.csv), and the total number of responses.
+5. A reader's quote, large: "I finish work at six. Now the library is a place I can actually go." - reader at the Hillside branch.
+6. Three options compared side by side: A, go back to the old hours, no extra cost; B, keep longer hours at Hillside only, $48,000 a year; C, keep longer hours at all branches, $131,000 a year. Mark option B as our recommendation.
+7. What happens next, in order: the council votes in June; staff schedules are set in July; new hours start in September.
+
+Calculate the numbers from visits.csv and survey.csv in the current folder. Do not invent other facts. Check your result before you finish.

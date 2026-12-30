@@ -113,6 +113,8 @@ Use `gap:8px` to change the space between columns.
 
 A band of the page with its own background, wider than the text. Use it for hero areas and highlighted parts.
 
+With `theme: max-width: none` it reaches both edges of the window, and one that opens the page starts at the very top. Put its text in a [`container`](#container) to keep it readable.
+
 | Option | Meaning |
 |--------|---------|
 | `title` | Bold first line |

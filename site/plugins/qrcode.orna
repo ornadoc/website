@@ -24,12 +24,18 @@ orna plugin add https://github.com/ornadoc/plugin-qrcode
 ## Draw a code
 
 ````markdown
-Scan to sign up: :qr[https://example.com/join]
+Scan to read the docs: :qr[https://ornadoc.com/docs/]
 
 ```qr title:"Guest Wi-Fi"
 WIFI:T:WPA;S:Guests;P:welcome-2026;;
 ```
 ````
+
+Scan to read the docs: :qr[https://ornadoc.com/docs/]
+
+```qr title:"Guest Wi-Fi"
+WIFI:T:WPA;S:Guests;P:welcome-2026;;
+```
 
 | Write | For |
 |-------|-----|
@@ -39,12 +45,18 @@ WIFI:T:WPA;S:Guests;P:welcome-2026;;
 Codes are 160px wide. Set another size, or any other [property](/docs/properties.orna), in braces or after the name:
 
 ````markdown
-:qr[https://example.com]{width:80px}
+:qr[https://ornadoc.com]{width:80px}
 
 ```qr width:240px
-https://example.com/a/long/address
+https://ornadoc.com/docs/getting-started/
 ```
 ````
+
+:qr[https://ornadoc.com]{width:80px}
+
+```qr width:240px
+https://ornadoc.com/docs/getting-started/
+```
 
 ## Good to know
 

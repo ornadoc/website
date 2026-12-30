@@ -5,6 +5,7 @@
 #   ORNA_MERMAID=folder|git-url the mermaid plugin, for the diagrams (default ../plugin-mermaid)
 #   ORNA_SITEMAP=folder|git-url the sitemap plugin, for sitemap.xml (default ../plugin-sitemap)
 #   ORNA_FONTAWESOME=folder|git-url the fontawesome plugin, for the icons (default ../plugin-fontawesome)
+#   ORNA_QRCODE=folder|git-url the qrcode plugin, for the examples on its page (default ../plugin-qrcode)
 #   ORNA_SKILLS=/path/to/repo the skills repo, for the AI skill (default ../skills; without it, the copy in site/skills/ is used)
 #   ORNA_GA=folder|git-url the google-analytics plugin, for analytics and the cookie banner (default ../plugin-google-analytics)
 set -euo pipefail
@@ -77,6 +78,8 @@ sed -n '/^````$/,/^````$/p' site/skills/ornadoc/SKILL.md.txt > site/docs/_cheat-
 "$orna" plugin add "${ORNA_SITEMAP:-../plugin-sitemap}" >/dev/null
 # The :fa[...] icons in the cards and docs need the fontawesome plugin.
 "$orna" plugin add "${ORNA_FONTAWESOME:-../plugin-fontawesome}" >/dev/null
+# The QR codes page shows its examples drawn.
+"$orna" plugin add "${ORNA_QRCODE:-../plugin-qrcode}" >/dev/null
 # Google Analytics and the cookie banner: settings under plugins: in site/.ornarc.
 "$orna" plugin add "${ORNA_GA:-../plugin-google-analytics}" >/dev/null
 

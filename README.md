@@ -17,19 +17,20 @@ Pages have clean addresses (`/plugins/`, not `/plugins.html`): `clean-urls: true
 
 ## Build
 
-The build uses five other [ornadoc](https://github.com/ornadoc) repositories. Clone them next to this one and `./build.sh` finds them:
+The build uses six other [ornadoc](https://github.com/ornadoc) repositories. Clone them next to this one and `./build.sh` finds them:
 
 ```sh
 git clone https://github.com/ornadoc/ornadoc
 git clone https://github.com/ornadoc/plugin-sitemap
 git clone https://github.com/ornadoc/plugin-mermaid
 git clone https://github.com/ornadoc/plugin-fontawesome
+git clone https://github.com/ornadoc/plugin-qrcode
 git clone https://github.com/ornadoc/plugin-google-analytics
 git clone https://github.com/ornadoc/website
 cd website && ./build.sh
 ```
 
-`build.sh` builds `orna` from source, copies orna's examples into `site/examples/`, installs the mermaid, sitemap, fontawesome and google-analytics plugins for this build only, renders each template's PDF, runs `orna check site`, and writes `dist/`.
+`build.sh` builds `orna` from source, copies orna's examples into `site/examples/`, installs the mermaid, sitemap, fontawesome, qrcode and google-analytics plugins for this build only, renders each template's PDF, runs `orna check site`, and writes `dist/`.
 
 | Variable | Default | Use |
 |----------|---------|-----|
@@ -38,6 +39,7 @@ cd website && ./build.sh
 | `ORNA_SITEMAP` | `../plugin-sitemap` | The sitemap plugin: a folder or a git URL |
 | `ORNA_MERMAID` | `../plugin-mermaid` | The mermaid plugin: a folder or a git URL |
 | `ORNA_FONTAWESOME` | `../plugin-fontawesome` | The fontawesome plugin: a folder or a git URL |
+| `ORNA_QRCODE` | `../plugin-qrcode` | The qrcode plugin: a folder or a git URL |
 | `ORNA_SKILLS` | `../skills` | The skills repo folder, for the AI skill. Without it, the copy in `site/skills/` is used |
 | `ORNA_GA` | `../plugin-google-analytics` | The google-analytics plugin: a folder or a git URL |
 
@@ -52,7 +54,7 @@ Run the tests after a build:
 
 ```sh
 test/linkcheck.sh               # every link and #anchor points somewhere
-node --test test/*.test.mjs     # in a real Chrome: search, light/dark toggle, icons, phone layout,
+node --test test/*.test.mjs     # in a real Chrome: search, light/dark toggle, icons, QR codes, phone layout,
                                 # contrast, tap-target and alt-text audit at 390, 768, 1280px
 ```
 

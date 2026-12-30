@@ -56,6 +56,7 @@ jobs:
           ORNA_SITEMAP: https://github.com/ornadoc/plugin-sitemap
           ORNA_MERMAID: https://github.com/ornadoc/plugin-mermaid
           ORNA_FONTAWESOME: https://github.com/ornadoc/plugin-fontawesome
+          ORNA_QRCODE: https://github.com/ornadoc/plugin-qrcode
           ORNA_GA: https://github.com/ornadoc/plugin-google-analytics
         run: website/build.sh
 

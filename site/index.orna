@@ -1,7 +1,7 @@
 ---
 title: Ornadoc - Markdown that turns into designed documents
 seo:
-  description: Write Markdown, get a designed report, website, PDF or PowerPoint deck. Free, open source, and easy for AI assistants to write.
+  description: Write Markdown, get a designed report, website, PDF, Word file or PowerPoint deck. Free, open source, and easy for AI assistants to write.
   url: https://ornadoc.com/
 ---
 ::: include file:/_nav.orna
@@ -12,7 +12,7 @@ seo:
 ::: section id:hero-text
 # Write in Markdown. Ship a designed document.
 
-One text file becomes a print-ready PDF, a PowerPoint deck or a web page. A folder of them becomes a website. Free, open source and [in public beta](#beta).
+One text file becomes a print-ready PDF, a Word file, a PowerPoint deck or a web page. A folder of them becomes a website. Free, open source and [in public beta](#beta).
 
 ::: button href:/docs/getting-started.orna
 Get started
@@ -213,7 +213,7 @@ Actual: 529, 550, 588
 
 ::: grid 2 id:bento
 ::: card id:out-reports title:"Reports and PDFs"
-Proposals, invoices, white papers. Set the paper size, cover, headers and page numbers in a few lines. Charts and tables read your CSV files.
+Proposals, invoices, white papers. Set the paper size, cover, headers and page numbers in a few lines. Charts and tables read your CSV files. For a version to edit, [export it to Word](/docs/reports.orna#word-and-google-docs).
 
 [Reports guide →](/docs/reports.orna)
 

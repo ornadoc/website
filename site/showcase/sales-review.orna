@@ -45,6 +45,12 @@ This is the whole file, `sales-review.orna`. Save `deals.csv` and `revenue.csv` 
 orna build sales-review.orna -o sales-review.pdf
 ```
 
+To edit it in Word or Google Docs, with a simpler look:
+
+```
+orna build sales-review.orna -o sales-review.docx
+```
+
 ::: include file:/examples/_src-sales-review.orna
 
 :::

@@ -49,6 +49,12 @@ This is the whole file, `demo.orna`. Save `regions.csv`, `chart.svg` and `_discl
 orna build demo.orna -o demo.pdf
 ```
 
+To edit it in Word or Google Docs, with a simpler look:
+
+```
+orna build demo.orna -o demo.docx
+```
+
 ::: include file:/examples/_src-demo.orna
 
 :::

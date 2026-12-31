@@ -615,10 +615,10 @@ Source
 ::: steps
 1. **Get the source** - click *Source*, save it as `deck.orna`, and save [logo.svg](/templates/logo.svg) or [logo-white.svg](/templates/logo-white.svg) next to it, or point the image at your own logo. Templates with a *Source & details* button have a page of their own, with the source and any data files to save next to it.
 2. **Edit** - change the `vars:` and the text, and set your colors and font under `theme:`. Preview live with `orna preview deck.orna`. Starting from scratch? `orna new deck -type slides` (or `-type report`) writes a smaller starter.
-3. **Build** - `orna build deck.orna -o deck.pdf`, or `-o deck.html`, or `-o deck.pptx` for slides.
+3. **Build** - `orna build deck.orna -o deck.pdf`, or `-o deck.html`, or `-o deck.pptx` for slides. For a report to edit in Word, `-o report.docx`.
 :::
 
-The badge on each template is what it is made for, not a limit: every one also builds as a web page and as a PDF. Slides are presented in the browser with the arrow keys and can be [any size](/docs/reports.orna#slides). Reports set their paper, margins, headers and footers under `pdf:`.
+The badge on each template is what it is made for, not a limit: every one also builds as a web page, a PDF and a Word file. Slides are presented in the browser with the arrow keys and can be [any size](/docs/reports.orna#slides). Reports set their paper, margins, headers and footers under `pdf:`.
 
 Building the same document every week or on every release? Let [CI build it](/docs/ci.orna). Made something you like? Themes and blocks can be shared as a [plugin](/dev/plugins.orna).
 

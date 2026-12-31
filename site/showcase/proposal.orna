@@ -39,6 +39,12 @@ This is the whole file, `proposal.orna`. Build it with:
 orna build proposal.orna -o proposal.pdf
 ```
 
+Does the client want to edit it? This makes a Word file, with a simpler look:
+
+```
+orna build proposal.orna -o proposal.docx
+```
+
 ::: include file:/examples/_src-proposal.orna
 
 :::

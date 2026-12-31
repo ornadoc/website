@@ -168,7 +168,7 @@ jobs:
 
 GitLab CI, Jenkins and the rest need the same three commands: download `orna`, run `orna check`, run `orna build`. On an ARM machine, download `orna_linux_arm64.tar.gz`.
 
-Two things differ from GitHub's runners when you build a PDF or PowerPoint file:
+Two things differ from GitHub's runners when you build a PDF, a PowerPoint file or a Word file with charts:
 
 - **There may be no browser.** Install one, for example with `apt-get install -y chromium`, or run [`orna install-chrome`](/docs/cli.orna#orna-install-chrome).
 - **Jobs in a container run as root**, and Chrome refuses to start as root. The [FAQ has the fix](/docs/faq.orna#chrome-root).

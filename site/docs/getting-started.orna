@@ -1,7 +1,7 @@
 ---
 title: Get started - Ornadoc
 seo:
-  description: Install Ornadoc and build your first designed report, web page, PDF or slide deck from a Markdown file in a few minutes.
+  description: Install Ornadoc and build your first designed report, web page, PDF, Word file or slide deck from a Markdown file in a few minutes.
   url: https://ornadoc.com/docs/getting-started/
 ---
 ::: include file:/_nav.orna
@@ -11,13 +11,13 @@ seo:
 
 # Get started
 
-Install one program, write a short text file and turn it into a web page, a PDF or a slide deck. It takes a few minutes. Want to try it first? The [live editor](https://editor.ornadoc.com) runs in your browser, with nothing to install.
+Install one program, write a short text file and turn it into a web page, a PDF, a Word file or a slide deck. It takes a few minutes. Want to try it first? The [live editor](https://editor.ornadoc.com) runs in your browser, with nothing to install.
 
 ::: toc depth:2
 
 ## Install
 
-Ornadoc is one program, `orna`. Only PDF export needs something more: a browser, which you probably already have.
+Ornadoc is one program, `orna`. Only PDF and PowerPoint export, and the charts in Word files, need something more: a browser, which you probably already have.
 
 ::: tabs
 ::: tab title:"Terminal"
@@ -45,7 +45,7 @@ Check that it works:
 orna version
 ```
 
-PDF export uses Chrome, Chromium or Edge. Set `ORNA_CHROME` to its path if Ornadoc does not find it. No browser, or want faster PDFs? Run [`orna install-chrome`](/docs/cli.orna#orna-install-chrome).
+These exports use Chrome, Chromium or Edge. Set `ORNA_CHROME` to its path if Ornadoc does not find it. No browser, or want faster exports? Run [`orna install-chrome`](/docs/cli.orna#orna-install-chrome).
 
 ## Your first document
 
@@ -85,6 +85,11 @@ orna build hello.orna            # writes hello.html
 ::: tab title:"PDF"
 ```bash
 orna build hello.orna -o hello.pdf
+```
+:::
+::: tab title:"Word"
+```bash
+orna build hello.orna -o hello.docx   # text to edit, with a simpler look
 ```
 :::
 ::: tab title:"Website"

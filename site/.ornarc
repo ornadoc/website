@@ -14,7 +14,7 @@ theme:
 website:
   name: Ornadoc
   favicon: /favicon.svg
-  description: Ornadoc turns Markdown into designed reports, websites, PDFs and PowerPoint slides.
+  description: Ornadoc turns Markdown into designed reports, websites, PDFs, Word files and PowerPoint slides.
   author: Ornadoc
   lang: en
   # Pages are served as /plugins/ instead of /plugins.html (needs a web server, not file://).

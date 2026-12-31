@@ -40,8 +40,8 @@ Wherever you start, these are the parts we most want tested:
 ::: card title:":fa[print] PDFs and print"
 Page breaks, covers, headers and page numbers, long tables across pages. Does it print the way it looks on screen?
 :::
-::: card title:":fa[film] Slides and PowerPoint"
-Export a deck to `.pptx` and open it in PowerPoint, Google Slides or Keynote. What moved, what's missing?
+::: card title:":fa[film] PowerPoint and Word"
+Export a deck to `.pptx` or a report to `.docx`, and open it in PowerPoint, Word, Google Docs or Keynote. What moved, what's missing?
 :::
 ::: card title:":fa[globe] Websites"
 `orna build` a folder of pages. Check the navigation, search, links and how it looks on your phone.

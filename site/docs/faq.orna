@@ -40,7 +40,7 @@ Yes, except PDF and PowerPoint, and the charts in Word files. HTML pages, whole 
 - **Docker or a slim image:** install a browser first, for example `apt-get install -y chromium`, or set `ORNA_CHROME` to its path.
 :::
 ::: details title:"How is it different from Pandoc, Quarto, Marp or Slidev?"
-Pandoc converts between many formats and leaves the design to you. Quarto is built around running R and Python code in documents. Marp and Slidev make slides only. Ornadoc does designed documents: layout, charts and tables written in Markdown, and the same file becomes a web page, a website, a PDF or a PowerPoint deck, from one program. Only PDF export needs something more: Chrome, Chromium or Edge.
+Pandoc converts between many formats and leaves the design to you. Quarto is built around running R and Python code in documents. Marp and Slidev make slides only. Ornadoc does designed documents: layout, charts and tables written in Markdown, and the same file becomes a web page, a website, a PDF, a Word file or a PowerPoint deck, from one program. Only PDF and PowerPoint export, and the charts in Word files, need something more: Chrome, Chromium or Edge.
 :::
 
 ## Fixes for common problems
@@ -79,7 +79,7 @@ curl -fsSL https://ornadoc.com/install.sh | ORNA_INSTALL_DIR="$HOME/.local/bin" 
 macOS blocks programs downloaded from the internet that are not from the App Store. Allow it once with `xattr -d com.apple.quarantine orna`, or open System Settings > Privacy & Security and click "Open Anyway".
 :::
 ::: details id:chrome-root title:"PDF export fails or says it cannot find Chrome"
-PDF and PowerPoint export use Chrome, Chromium or Edge. Run `orna install-chrome` to download a small one, install one yourself, or point Ornadoc at it with `ORNA_CHROME`, for example `export ORNA_CHROME=/usr/bin/chromium`. HTML output does not need a browser.
+PDF and PowerPoint export, and the charts in Word files, use Chrome, Chromium or Edge. Run `orna install-chrome` to download a small one, install one yourself, or point Ornadoc at it with `ORNA_CHROME`, for example `export ORNA_CHROME=/usr/bin/chromium`. HTML output does not need a browser.
 
 In Docker, or anywhere you run as root, Chrome refuses to start without its `--no-sandbox` option and the export fails with "chrome print failed". Point `ORNA_CHROME` at a small script that adds it:
 

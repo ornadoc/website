@@ -175,7 +175,7 @@ address: https://example.com
 
 ## Code
 
-A fence of three backticks; the word after it picks the highlighting: `go`, `js`, `python`, `sql`, `yaml`, `bash` and many more.
+A fence of three backticks; the word after it picks the highlighting: `orna`, `md`, `go`, `js`, `python`, `sql`, `yaml`, `bash` and many more.
 
 ::: grid 2
 ````markdown

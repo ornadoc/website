@@ -20,7 +20,7 @@ orna plugin add https://github.com/ornadoc/plugin-sitemap
 orna build site/ -o dist/     # also writes dist/sitemap.xml
 ```
 
-It needs `bash`, `find`, `awk`, `sed` and `sort`. On Windows, run `orna` from Git Bash or WSL. [Source and issues on GitHub](https://github.com/ornadoc/plugin-sitemap).
+It needs `bash`, `find`, `stat`, `awk`, `sed` and `sort`. On Windows, run `orna` from Git Bash or WSL. [Source and issues on GitHub](https://github.com/ornadoc/plugin-sitemap).
 
 ## sitemap.xml
 
@@ -31,11 +31,23 @@ website:
   url: https://example.com
 ```
 
-Pages with `robots: noindex` in their `seo:` settings are left out, and so are pages with no address at all. Then add the sitemap to your `robots.txt`:
+Pages with `robots: noindex` in their `seo:` settings are left out, and so are pages with no address at all. A page's last modified date is the day its source file was last modified, or [last committed to git](#last-modified-dates-from-git). Then add the sitemap to your `robots.txt`:
 
 ```text
 Sitemap: https://example.com/sitemap.xml
 ```
+
+### Last modified dates from git
+
+A fresh git checkout, as in CI, sets every file's time to now, so every page would get the day of the build. To use the day of each file's last commit instead, set `lastmod` in the site's `.ornarc`:
+
+```yaml
+plugins:
+  sitemap:
+    lastmod: git   # default: file
+```
+
+This requires `git`, with the site in a git repository and its full history: in GitHub Actions, set `fetch-depth: 0` on `actions/checkout`. Without them the sitemap is still written, but with no dates, and the build output says why. Files that are not committed have no date.
 
 ## ::: sitemap
 

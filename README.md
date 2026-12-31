@@ -42,6 +42,7 @@ cd website && ./build.sh
 | `ORNA_QRCODE` | `../plugin-qrcode` | The qrcode plugin: a folder or a git URL |
 | `ORNA_SKILLS` | `../skills` | The skills repo folder, for the AI skill. Without it, the copy in `site/skills/` is used |
 | `ORNA_GA` | `../plugin-google-analytics` | The google-analytics plugin: a folder or a git URL |
+| `ORNA_CODE_COPY` | `../plugin-code-copy` | The code-copy plugin: a folder or a git URL |
 
 ```sh
 ORNA=/path/to/orna ./build.sh

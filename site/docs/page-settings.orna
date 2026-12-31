@@ -301,6 +301,7 @@ Every page gets one `id`, on its `<main>`, from its file name and folder. Every 
 | `` ```csv ``, `` ```excel `` | `.orna-csv`, `.orna-excel` |
 | a plugin block `::: note` | `.orna-note` |
 | `::: box id:promo` | `#promo` - an id you set yourself, for one item or an in-page link |
+| `::: box class:"quiet wide"` | `.quiet`, `.wide` - classes you set yourself, for as many blocks as you like |
 
 ```css
 /* custom.css */
@@ -308,6 +309,7 @@ h1 { letter-spacing: -0.02em; }
 .orna-card { border-radius: 4px; }                 /* every card */
 #page-docs-intro .orna-card { border: 2px solid var(--accent); } /* cards on one page */
 #promo { background: #fef3c7; }                    /* one block */
+.quiet { opacity: .7; }                            /* every block with class:quiet */
 ```
 
 - Page ids don't change when you add or move blocks. A website build stops with an error if two pages would get the same id (`docs/intro.md` and `docs-intro.md`). A document read from stdin has no file name, so no page id.

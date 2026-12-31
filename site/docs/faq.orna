@@ -28,7 +28,7 @@ No. Ornadoc runs on your machine and needs no internet. The pages it builds load
 Yes. `orna build README.md` works as it is. Rename a file to `.orna` when you start adding blocks, or keep `.md`: both are built.
 :::
 ::: details title:"Which editor should I use?"
-Any text editor. To try Ornadoc without installing anything, use the [live editor](https://editor.ornadoc.com) in your browser: your document stays on your device. Choose a website, slides or a PDF document, pick a design, and change it by pointing and typing. [VS Code with the Ornadoc extension](/vscode.orna) adds a live preview and underlines mistakes as you type. Without the extension, `orna preview file.orna` shows a preview in your browser that reloads on save.
+Any text editor. To try Ornadoc without installing anything, use the [live editor](https://editor.ornadoc.com) in your browser: your document stays on your device. Choose a website, slides or a PDF document, pick a design, and change it by pointing and typing. [VS Code with the Ornadoc extension](/vscode.orna) adds a live preview and underlines mistakes as you type. The [Viewer app](/viewer.orna) is the live editor for the files on your computer. Without the extension, `orna preview file.orna` shows a preview in your browser that reloads on save.
 :::
 ::: details title:"Can I share a document with someone who does not have Ornadoc?"
 Yes. Everything Ornadoc builds stands on its own: a single HTML file, a PDF, a PowerPoint file, or a folder of web pages you can put on any web host. To share the `.orna` file itself, point them to the free [Viewer app](/viewer.orna).
@@ -67,7 +67,7 @@ On Windows, in PowerShell:
 irm https://ornadoc.com/uninstall.ps1 | iex
 ```
 
-This removes the `orna` that the install command added, and on Windows its folder from your `PATH`. Your documents stay, and so do your plugins, which the Viewer app uses too: the script shows where they are and how to delete them.
+This removes the `orna` that the install command added, and on Windows its folder from your `PATH`. Your documents stay, and so do your plugins: the script shows where they are and how to delete them.
 
 **Another folder:** `orna` goes to `/usr/local/bin`, or `%LOCALAPPDATA%\Programs\orna` on Windows. Set `ORNA_INSTALL_DIR` to choose another one, for example when you cannot use `sudo`. Set it for the uninstall too.
 

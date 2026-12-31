@@ -8,6 +8,7 @@
 #   ORNA_QRCODE=folder|git-url the qrcode plugin, for the examples on its page (default ../plugin-qrcode)
 #   ORNA_SKILLS=/path/to/repo the skills repo, for the AI skill (default ../skills; without it, the copy in site/skills/ is used)
 #   ORNA_GA=folder|git-url the google-analytics plugin, for analytics and the cookie banner (default ../plugin-google-analytics)
+#   ORNA_CODE_COPY=folder|git-url the code-copy plugin, for the Copy button on commands and examples (default ../plugin-code-copy)
 set -euo pipefail
 cd "$(dirname "$0")"
 
@@ -82,6 +83,8 @@ sed -n '/^````$/,/^````$/p' site/skills/ornadoc/SKILL.md.txt > site/docs/_cheat-
 "$orna" plugin add "${ORNA_QRCODE:-../plugin-qrcode}" >/dev/null
 # Google Analytics and the cookie banner: settings under plugins: in site/.ornarc.
 "$orna" plugin add "${ORNA_GA:-../plugin-google-analytics}" >/dev/null
+# A Copy button on every command and example.
+"$orna" plugin add "${ORNA_CODE_COPY:-../plugin-code-copy}" >/dev/null
 
 "$orna" check site
 "$orna" build site -o dist

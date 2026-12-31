@@ -1,7 +1,7 @@
 ---
-title: Ornadoc Viewer - open .orna files on Windows, Mac and Linux
+title: Ornadoc Viewer - read and write .orna files on Windows, Mac and Linux
 seo:
-  description: A free app that opens .orna documents in a window on Windows, macOS and Linux. Download, install, double-click a file.
+  description: A free app to read, write and design .orna documents on Windows, macOS and Linux. Download, install, double-click a file.
   url: https://ornadoc.com/viewer/
 ---
 ::: include file:/_nav.orna
@@ -10,7 +10,7 @@ seo:
 
 # Ornadoc Viewer
 
-Someone sent you an `.orna` file? Install this free app, then double-click the file to read it. No terminal and nothing else to install.
+Someone sent you an `.orna` file? Install this free app, then double-click the file to read it or change it. You can also start documents of your own. No terminal and nothing else to install.
 
 ## Get the app
 
@@ -29,20 +29,20 @@ Windows and macOS warn about the app because it is not signed yet. Allow it once
 ::: card title:":fa[folder-open] Opens your files"
 Double-click an `.orna` file, or use **File > Open**. Markdown (`.md`) files open too, and **Open Recent** keeps the last 10.
 :::
+::: card title:":fa[pen-ruler] Edits by pointing and typing"
+**Design** changes the page itself, **Code** shows its text next to a live preview. It works like the [live editor](https://editor.ornadoc.com), with the files on your computer.
+:::
+::: card title:":fa[file-export] Saves in the format you need"
+Make a PDF, a PowerPoint file or a web page from the same document.
+:::
 ::: card title:":fa[expand] Shows slides full screen"
-Choose **File > Full Screen** and move with the arrow keys.
-:::
-::: card title:":fa[rotate] Stays up to date"
-The page refreshes when the document is saved. **Help > Update Ornadoc** gets the newest version of `orna`, which is built in.
-:::
-::: card title:":fa[puzzle-piece] Adds diagrams and icons"
-If a document uses Mermaid diagrams or Font Awesome icons, install them with one click in **File > Plugins**.
+Choose **Present** and move with the arrow keys.
 :::
 :::
 
-If a document uses pictures or data files, keep them in the same folder as the document.
+If a document uses pictures or data files, keep them in the same folder as the document. Mermaid diagrams, QR codes and Font Awesome icons are built in; for other plugins, use [the `orna` program](/download.orna#create).
 
-Want to write your own? [Get started with Ornadoc →](/docs/getting-started.orna)
+Want to learn how to write them? [Get started with Ornadoc →](/docs/getting-started.orna)
 
 :::
 

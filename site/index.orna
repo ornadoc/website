@@ -27,7 +27,7 @@ Open editor
 Linux, macOS and Windows · Works offline · No account  
 The editor runs in your browser, with nothing to install.
 :::
-::: section id:terminal
+::: section id:terminal class:no-copy
 Start a report
 
 ```
@@ -380,7 +380,7 @@ Build your first document
 Read the docs
 :::
 
-Only want to read `.orna` files? [Get the Viewer app →](/viewer.orna) · [All downloads →](/download.orna)
+Want an app instead of a terminal? [Get the Viewer app →](/viewer.orna) · [All downloads →](/download.orna)
 :::
 :::
 

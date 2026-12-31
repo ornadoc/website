@@ -15,7 +15,7 @@
 - [Websites](https://ornadoc.com/docs/sites/): a folder of .orna files as a site with navigation and search
 - [Download](https://ornadoc.com/download/): the Viewer app, the orna program, the VS Code extension and the official plugins
 - [Live editor](https://editor.ornadoc.com): write .orna in the browser with a live preview, download a web page, PDF or PowerPoint; nothing to install
-- [Viewer](https://ornadoc.com/viewer/): app that opens .orna files in a window on Windows, macOS and Linux
+- [Viewer](https://ornadoc.com/viewer/): app to read, write and design .orna files on Windows, macOS and Linux
 - [Plugins](https://ornadoc.com/plugins/): Mermaid diagrams, Font Awesome icons, QR codes, citations, sitemap.xml, Atom feed, redirects, copy buttons, comments, Google Analytics
 - [Write a plugin](https://ornadoc.com/dev/plugins/): add blocks, inline elements and themes without Go
 - [Go library](https://ornadoc.com/dev/extending/): use Ornadoc from Go and register your own blocks

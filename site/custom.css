@@ -104,8 +104,8 @@ a.orna-button:hover { filter: brightness(.9); transform: translateY(-2px); }
 #terminal > p::before { content: "> "; }
 #terminal pre { margin: 0 0 18px; padding: 0; border: 0; border-radius: 0; background: none; color: #ffffff; font-size: 1em; white-space: pre-wrap; }
 #terminal pre code { font-size: 1em; }
-#terminal > pre code::before { content: "$ "; color: var(--highlight); }
-#terminal > pre:last-child { margin-bottom: 0; }
+#terminal > :is(pre, .code-copy) code::before { content: "$ "; color: var(--highlight); }
+#terminal > pre:last-child, #terminal > .code-copy:last-child > pre { margin-bottom: 0; }
 #editor { margin: 0 0 18px; padding: 0; border-radius: 6px; overflow: hidden; background: #ffffff; color: #1f2933; }
 #editor > p { margin: 0; padding: 5px 14px; background: #e4ecf5; color: #46586b; font-size: .85em; }
 #editor pre { margin: 0; padding: 12px 14px; color: #1f2933; }
@@ -113,6 +113,8 @@ a.orna-button:hover { filter: brightness(.9); transform: translateY(-2px); }
 @media (min-width: 992px) {
   #hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr) !important; }
 }
+
+@media (hover: none) { #bento .code-copy > pre { padding-right: 76px; } } /* the plugin's room for its button, lost to the padding below */
 
 /* Before and after. */
 #difference .orna-card { min-width: 0; }
@@ -131,6 +133,7 @@ a.orna-button:hover { filter: brightness(.9); transform: translateY(-2px); }
 #bento > #out-decks { background: #1e1b4b; color: #ffffff; }
 #bento > #out-decks a { color: #c7d2fe; }
 #bento pre { width: 100%; padding: 24px; font-size: 1em; margin: auto 0 0; white-space: pre-wrap; }
+#bento .code-copy { width: 100%; margin: auto 0 0; } /* the code-copy plugin's box around the <pre> */
 @media (min-width: 992px) {
   #bento { grid-template-columns: repeat(12, minmax(0, 1fr)) !important; }
   #out-reports, #out-ai { grid-column: span 7; }

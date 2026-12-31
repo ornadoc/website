@@ -33,7 +33,7 @@ main() {
   fi
   for data in "$config" "$cache"; do
     [ -d "$data" ] || continue
-    if [ "$data" = "$config" ]; then what="Your plugins, also used by the Ornadoc Viewer, are"; else what="The build cache is"; fi
+    if [ "$data" = "$config" ]; then what="Your plugins are"; else what="The build cache is"; fi
     echo "$what still in $data. To delete it:"
     echo "  rm -r \"$data\""
   done

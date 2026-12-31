@@ -34,7 +34,7 @@
   if ($found) { Write-Host "Another orna is still installed, not by this script: $found" }
 
   foreach ($data in @(
-      @('Your plugins, also used by the Ornadoc Viewer, are', "$env:APPDATA\orna"),
+      @('Your plugins are', "$env:APPDATA\orna"),
       @('The build cache is', "$env:LOCALAPPDATA\orna"))) {
     if (Test-Path $data[1]) {
       Write-Host "$($data[0]) still in $($data[1]). To delete it:"

@@ -85,7 +85,7 @@ Tables readers can sort: a ```csv fence (or ```csv src:data.csv, ```excel src:bo
 Table options: where: columns: group: as in charts; subtotal:Region total:"Value; Margin: average" format:"Value: $0,0; Margin: 0.0%" highlight:"Margin < 0: red"
 Inline: :badge[New]{success}  :kbd[Ctrl+S]  :mark[text]  :span[text]{color:#db2777}  :icon[rocket]
 A big number on a card: :span[{{won}}]{font-size:40px font-weight:700 color:var(--accent)}
-Any block takes CSS properties as name:value; quote values with spaces.
+Any block takes CSS properties as name:value; quote values with spaces. It also takes id:name (once per page) and class:name, for custom.css.
 There is no display, position, flex or grid-template: use ::: grid, whose columns are all the same width.
 Animation: animate:fade|zoom|pop|blur|drop|expand|unfold|slide-up|slide-down|slide-left|slide-right|wipe-right|wipe-left|wipe-up|wipe-down|flip|rotate|roll|swing|skew|bounce|pulse|heartbeat|float|flash|shake|wobble|tada|jello|spin|draw  animate-duration:2s  animate-delay:.5s  animate-repeat:infinite|3
 (on a chart, animate:draw reveals the data point by point; PDFs show the final state)

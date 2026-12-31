@@ -1,7 +1,7 @@
 ---
 title: Download Ornadoc - Viewer app, orna, VS Code extension and plugins
 seo:
-  description: Every Ornadoc download in one place - the Viewer app to read .orna files, the orna program to create them, the VS Code extension and the official plugins.
+  description: Every Ornadoc download in one place - the Viewer app to read and write .orna files, the orna program to build them, the VS Code extension and the official plugins.
   url: https://ornadoc.com/download/
 ---
 ::: include file:/_nav.orna
@@ -14,16 +14,16 @@ Everything here is free and open source. Pick what you want to do:
 
 | You want to | Get |
 |-------------|-----|
-| Read an `.orna` file someone sent you | [The Viewer app](#read) |
+| Read or edit `.orna` files in an app, without a terminal | [The Viewer app](#read) |
 | Turn text into web pages, PDFs and slides | [The `orna` program](#create) |
 | Try Ornadoc without installing anything | [The live editor](https://editor.ornadoc.com) |
 | Write with a live preview beside your text | [The VS Code extension](#write) |
 | Add diagrams, icons or website extras | [A plugin](#plugins) |
 
 ::: section id:read
-## Read: the Viewer app
+## Read and write: the Viewer app
 
-Double-click an `.orna` file and it opens in a window, as its author designed it. `orna` is built in, so there is nothing else to install.
+Double-click an `.orna` file and it opens in a window, as its author designed it. Change it by pointing and typing, or start a website, slides or a PDF document of your own. There is nothing else to install.
 
 ::: include file:/_viewer-downloads.orna
 
@@ -61,7 +61,7 @@ code --install-extension ornadoc.ornadoc
 ::: section id:plugins
 ## Extend: official plugins
 
-Plugins add what not everyone needs. In the Viewer, install Mermaid diagrams and Font Awesome icons with one click in **File > Plugins**. With `orna`, run the command on the card.
+Plugins add what not everyone needs. The Viewer app has Mermaid diagrams, QR codes and Font Awesome icons built in, and does not run other plugins. With `orna`, run the command on the card.
 
 ### For documents
 

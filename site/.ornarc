@@ -29,3 +29,6 @@ plugins:
     id: G-L7KZCX2GYE
     consent: on
     consent-text: _cookies.orna
+  # Last modified dates in sitemap.xml: the last commit, since a checkout in CI resets the file times.
+  sitemap:
+    lastmod: git

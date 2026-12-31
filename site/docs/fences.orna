@@ -122,7 +122,7 @@ paths:
 
 ## Code
 
-Any other name is a language to highlight: `go`, `js`, `ts`, `php`, `java`, `css`, `html`, `python`, `bash`, `sql`, `yaml`, `json`, `rust`, `c`, `kotlin`, `swift` and [hundreds more](https://github.com/alecthomas/chroma#supported-languages). Colors are written into the page, so PDFs keep them.
+Any other name is a language to highlight: `orna`, `md`, `go`, `js`, `ts`, `php`, `java`, `css`, `html`, `python`, `bash`, `sql`, `yaml`, `json`, `rust`, `c`, `kotlin`, `swift` and [hundreds more](https://github.com/alecthomas/chroma#supported-languages). Colors are written into the page, so PDFs keep them.
 
 ```go
 func main() {

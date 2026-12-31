@@ -1,7 +1,7 @@
 ---
 title: Command line - Ornadoc
 seo:
-  description: Ornadoc command line reference - build, check, preview and convert Markdown to HTML, PDF and PowerPoint with the orna CLI.
+  description: Ornadoc command line reference - build, check, preview and convert Markdown to HTML, PDF, PowerPoint and Word with the orna CLI.
   url: https://ornadoc.com/docs/cli/
 ---
 ::: include file:/_nav.orna
@@ -12,7 +12,7 @@ seo:
 # Command line
 
 ```
-orna build   <doc.orna | doc.md | - | folder>  [-o out] [-format html | pdf | pptx] [-strict] [-json] [-rebuild-all] [-base dir] [-root dir] [-editable]
+orna build   <doc.orna | doc.md | - | folder>  [-o out] [-format html | pdf | docx | pptx] [-strict] [-json] [-rebuild-all] [-base dir] [-root dir] [-editable]
 orna check   [-root dir] <doc | folder>...
 orna preview <doc | folder> [-addr 127.0.0.1:4321-4340] [-interval 250ms] [-root dir]
 orna new     <file> [-type doc | slides | report]
@@ -30,13 +30,14 @@ orna version
 
 ## orna build
 
-Renders a document to HTML or PDF, or a folder to a website.
+Renders a document to HTML, PDF or Word, or a folder to a website.
 
 | You run | You get |
 |---------|---------|
 | `orna build doc.orna` | `doc.html` next to it |
 | `orna build doc.orna -o out/report.html` | HTML at that path |
 | `orna build doc.orna -o report.pdf` | A PDF (needs Chrome or Chromium) |
+| `orna build doc.orna -o report.docx` | A [Word file](/docs/reports.orna#word-and-google-docs) with text and tables you can edit. Google Docs opens it too. Charts and diagrams need Chrome or Chromium |
 | `orna build deck.orna -o deck.pptx` | A [PowerPoint file](/docs/reports.orna#powerpoint-and-google-slides) of a slide deck that looks exactly like the HTML (needs Chrome or Chromium). Google Slides opens it too |
 | `orna build deck.orna -o deck.pptx -editable` | The same deck as text and tables you can edit, with a simpler look |
 | `orna build README.md` | Plain Markdown works too |
@@ -47,8 +48,8 @@ Renders a document to HTML or PDF, or a folder to a website.
 
 | Flag | Meaning |
 |------|---------|
-| `-o`, `-output` | Output file (`.html`, `.htm`, `.pdf`, or `.pptx` for a slide deck) or, for a folder, the output folder |
-| `-format` | `html`, `pdf` or `pptx`. Without it, the extension of `-o` decides, else `html`. A folder is always `html` |
+| `-o`, `-output` | Output file (`.html`, `.htm`, `.pdf`, `.docx`, or `.pptx` for a slide deck) or, for a folder, the output folder |
+| `-format` | `html`, `pdf`, `docx` or `pptx`. Without it, the extension of `-o` decides, else `html`. A folder is always `html` |
 | `-strict` | Fail on warnings, such as broken links and missing images, and write nothing |
 | `-json` | Print a [report](#build-report) on standard output |
 | `-rebuild-all` | With a folder: render every page, not only the ones that [changed since the last build](/docs/sites.orna#rebuilding) |

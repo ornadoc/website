@@ -1,7 +1,7 @@
 ---
 title: Reports & slides - Ornadoc
 seo:
-  description: Write designed reports and slide decks in Markdown with Ornadoc - themes, PDF reports, slides, and export to PowerPoint and Google Slides.
+  description: Write designed reports and slide decks in Markdown with Ornadoc - themes, PDF reports, slides, and export to PowerPoint, Word, Google Slides and Google Docs.
   url: https://ornadoc.com/docs/reports/
 ---
 ::: include file:/_nav.orna
@@ -158,6 +158,24 @@ To change the text in PowerPoint, add `-editable`. The look is then simpler. Wit
 | Math | Its source, as code text |
 
 Charts and diagrams are drawn with Chrome. Without it, a chart becomes its data table and a diagram its source; the rest never needs Chrome. The look of cards is not kept. Excel and OpenAPI blocks, includes, SVG and remote images are left out, tables show their first 15 rows and 8 columns, and text that doesn't fit is made smaller.
+
+## Word and Google Docs
+
+`orna build doc.orna -o doc.docx` exports a Word file with text to edit. Google Docs, LibreOffice and Pages open it too. It keeps the content and a simpler look; for a file that looks exactly like the page, make a PDF.
+
+| In Ornadoc | In Word |
+|----------|---------------|
+| Headings, paragraphs, lists, quotes, code, footnotes | Editable text, with Word's own heading styles and lists |
+| Tables, ```` ```csv ````, ```` ```excel ```` | Editable tables, with all their rows |
+| Boxes, cards, covers, blocks with a background | Shaded boxes, with text to edit |
+| Grids, tabs | One block after another |
+| `::: chart`, ```` ```mermaid ````, SVG images | Pictures |
+| Local `.png`, `.jpg`, `.gif` images | Pictures |
+| `::: toc`, links in the page | Links to the headings |
+| [`pdf:`](/docs/page-settings.orna#pdf-pages) - `size`, `margin`, `header`, `footer` | Page size, margins, and header and footer text with page numbers |
+| Math | Its source, as code text |
+
+Pages are white in every theme; the accent color and the colors set on blocks stay. Charts and diagrams are drawn with Chrome. Without it, a chart becomes its labels and values and a diagram its source, with a warning; the rest never needs Chrome. Images from the web become links. Menus, search boxes, animations, `custom.css` and Font Awesome icons are left out. In a slide deck, every slide starts a new page.
 
 ## Next
 

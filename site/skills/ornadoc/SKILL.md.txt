@@ -1,13 +1,13 @@
 ---
 name: ornadoc
-description: Write, check and build Ornadoc (.orna) documents - Markdown plus blocks for designed reports, PDFs, PowerPoint slide decks and web pages. Use when the user asks for an Ornadoc file, or for a report, proposal, slide deck or PDF in a project that has .orna files or the orna command.
+description: Write, check and build Ornadoc (.orna) documents - Markdown plus blocks for designed reports, PDFs, Word files, PowerPoint slide decks and web pages. Use when the user asks for an Ornadoc file, or for a report, proposal, slide deck or PDF in a project that has .orna files or the orna command.
 license: MIT
 ---
 # Write Ornadoc documents
 
 1. If the project has `.orna` files or an `.ornarc`, read one first and match its style. Do not repeat settings that `.ornarc` already has.
 2. Write the document with the cheat sheet below. Use only facts and numbers from the user or their files. Point charts and tables at data files with `src:` instead of copying the numbers.
-3. Check and build in one command: `orna check file.orna && orna build file.orna -o file.html` (or `-o file.pdf`, or `-o file.pptx` for slides). The check prints each mistake with its line. Fix them all, and any `warn` lines, then run the same command again.
+3. Check and build in one command: `orna check file.orna && orna build file.orna -o file.html` (or `-o file.pdf`, `-o file.docx` for Word, or `-o file.pptx` for slides). The check prints each mistake with its line. Fix them all, and any `warn` lines, then run the same command again.
 4. Look at the result once, when the check is clean: it does not find everything (see below). For slides, build a PDF and read it: one page per slide. Fix everything you see in one edit, and look again only if you changed the layout.
 
 You do not need to read the generated HTML or test these, they always work: the page is one file with its styles and scripts inside (images stay next to it) and loads nothing from the internet unless the document links to it; it fits phones; `csv` tables sort when a heading is clicked; slides move with the arrow keys, Page Up/Down and a click. The cheat sheet covers most documents, so open the full reference only for something it does not have.
@@ -19,7 +19,7 @@ If `orna` is not installed, say so and point to https://ornadoc.com/docs/getting
 ## Cheat sheet
 
 ````
-Ornadoc (.orna) = Markdown plus blocks. Build: orna build file.orna [-o file.pdf|file.pptx]. Check: orna check file.orna.
+Ornadoc (.orna) = Markdown plus blocks. Build: orna build file.orna [-o file.pdf|file.docx|file.pptx]. Check: orna check file.orna.
 
 Front matter:
 ---
@@ -110,5 +110,6 @@ Spacing: padding, margin, margin-top, margin-right, margin-bottom, margin-left, 
 - **Footnotes** can be defined at the end of the document, or of the slide that uses them, also for text inside blocks. A note defined inside a block works only in that block, and is listed there.
 - **Inline labels** are plain text: no Markdown inside `:badge[...]`.
 - **Diagrams** in `mermaid` fences need a plugin: `orna plugin add https://github.com/ornadoc/plugin-mermaid`. Without it they show as code, and `orna check` does not check their syntax.
+- **Word files keep the content, not the design.** Text, tables and boxes can be edited; grids become one column, pages are white, and math is its source. Charts and diagrams are pictures (needs Chrome). When the look matters, make a PDF.
 - **PowerPoint slides are exact pictures of the HTML** (needs Chrome), so their text cannot be edited. When the user wants to edit it, add `-editable`: this keeps the content, not the design. Cards become text, an `excel` fence becomes a short placeholder (a `csv` fence stays a table), `pdf: size` is ignored, and includes, SVG and remote images are left out.
 - **Slides do not scroll.** Keep each one to a heading and a few short points, a chart or a grid, then look at the PDF for text that does not fit.

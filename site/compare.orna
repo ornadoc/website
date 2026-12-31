@@ -89,7 +89,7 @@ AsciiDoc here means [Asciidoctor](https://docs.asciidoctor.org/asciidoctor/lates
 - **It is young.** Block names and options may still change before 1.0. See [what beta means](/beta.orna).
 - **Other sites do not know it.** GitHub shows a `.orna` file as text, not as the finished page. Share the built page or PDF instead.
 - **No React or Vue components.** You add blocks with a [plugin](/dev/plugins.orna). For an interactive app, use MDX.
-- **No EPUB, DocBook or Word files.** Output is HTML, PDF and PowerPoint.
+- **No EPUB or DocBook files.** Output is HTML, PDF, PowerPoint and [Word](/docs/reports.orna#word-and-google-docs).
 
 Comparing with Pandoc, Quarto, Marp or Slidev? That is [in the FAQ](/docs/faq.orna#questions). For speed, see the [benchmarks](/benchmarks.orna).
 

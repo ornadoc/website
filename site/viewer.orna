@@ -33,7 +33,7 @@ Double-click an `.orna` file, or use **File > Open**. Markdown (`.md`) files ope
 **Design** changes the page itself, **Code** shows its text next to a live preview. It works like the [live editor](https://editor.ornadoc.com), with the files on your computer.
 :::
 ::: card title:":fa[file-export] Saves in the format you need"
-Make a PDF, a PowerPoint file or a web page from the same document.
+Make a PDF, a PowerPoint or Word file, or a web page from the same document.
 :::
 ::: card title:":fa[expand] Shows slides full screen"
 Choose **Present** and move with the arrow keys.

@@ -33,7 +33,7 @@ Windows and macOS show a warning the first time. [Here is how to allow the app â
 ::: section id:create
 ## Create: the `orna` program
 
-One program for the terminal. It turns a text file into a web page, a PDF or a PowerPoint deck, and a folder of them into a website. Only PDF and PowerPoint export need something more: Chrome, Chromium or Edge.
+One program for the terminal. It turns a text file into a web page, a PDF, a Word file or a PowerPoint deck, and a folder of them into a website. Only PDF and PowerPoint export, and charts in Word files, need something more: Chrome, Chromium or Edge.
 
 ### With one command
 

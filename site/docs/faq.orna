@@ -31,10 +31,10 @@ Yes. `orna build README.md` works as it is. Rename a file to `.orna` when you st
 Any text editor. To try Ornadoc without installing anything, use the [live editor](https://editor.ornadoc.com) in your browser: your document stays on your device. Choose a website, slides or a PDF document, pick a design, and change it by pointing and typing. [VS Code with the Ornadoc extension](/vscode.orna) adds a live preview and underlines mistakes as you type. The [Viewer app](/viewer.orna) is the live editor for the files on your computer. Without the extension, `orna preview file.orna` shows a preview in your browser that reloads on save.
 :::
 ::: details title:"Can I share a document with someone who does not have Ornadoc?"
-Yes. Everything Ornadoc builds stands on its own: a single HTML file, a PDF, a PowerPoint file, or a folder of web pages you can put on any web host. To share the `.orna` file itself, point them to the free [Viewer app](/viewer.orna).
+Yes. Everything Ornadoc builds stands on its own: a single HTML file, a PDF, a PowerPoint or Word file, or a folder of web pages you can put on any web host. To share the `.orna` file itself, point them to the free [Viewer app](/viewer.orna).
 :::
 ::: details id:ci title:"Does it work in CI or Docker, with no browser installed?"
-Yes, except PDF and PowerPoint. HTML pages, whole websites and `orna check` need no browser: diagrams and math run later, in the reader's browser. Only `-o file.pdf` and `-o file.pptx` need Chrome, Chromium or Edge, because the browser draws the pages. Without one, a PowerPoint deck has simpler, editable slides.
+Yes, except PDF and PowerPoint, and the charts in Word files. HTML pages, whole websites and `orna check` need no browser: diagrams and math run later, in the reader's browser. Only `-o file.pdf` and `-o file.pptx` need Chrome, Chromium or Edge, because the browser draws the pages. Without one, a PowerPoint deck has simpler, editable slides, and a Word file has its charts and diagrams as text.
 
 - **GitHub Actions:** the Ubuntu runners already have Google Chrome, so PDF export works as it is. [Workflows to copy](/docs/ci.orna).
 - **Docker or a slim image:** install a browser first, for example `apt-get install -y chromium`, or set `ORNA_CHROME` to its path.

@@ -277,7 +277,7 @@ Serves a live page for your browser that reloads each time you save.
 orna build review.orna -o review.pdf
 ```
 
-Leave out `-o` for a web page. For a deck, `-o deck.pptx` makes a PowerPoint file.
+Leave out `-o` for a web page. `-o report.docx` makes a Word file to edit. For a deck, `-o deck.pptx` makes a PowerPoint file.
 :::
 :::
 
@@ -340,7 +340,7 @@ Yes. Ornadoc is open source under the MIT license, for personal and commercial u
 No. Ornadoc runs on your machine and needs no internet. The pages it builds load nothing from the internet unless your document links to it.
 :::
 ::: details title:"Do I have to install anything else?"
-Only for PDFs and PowerPoint files: Ornadoc draws them with Chrome, Chromium or Edge, and you probably have one already. Web pages and websites need nothing else.
+Only for PDFs, PowerPoint files and the charts in Word files: Ornadoc draws them with Chrome, Chromium or Edge, and you probably have one already. Web pages and websites need nothing else.
 :::
 ::: details title:"I already have Markdown files. Do they work?"
 Yes. Ornadoc builds `.md` files as they are. Add blocks only where you want them.

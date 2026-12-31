@@ -130,6 +130,27 @@ Time: 536, 702, 2461, 3469
 `orna preview` renders the page whenever it is requested, so these times are mostly the render itself. The open page checks for changes every 250 ms, so in the browser an edit shows up to 250 ms later than the table says, about 125 ms on average. `orna preview -interval 50ms` shortens that wait. Hugo and MkDocs rebuild the site when the file changes, then tell the page to reload.
 :::
 
+## Word, PowerPoint and websites
+
+What `orna` alone takes for bigger jobs. The [examples](/templates/index.orna) and the very large document are the ones on this site, so you can time the same files.
+
+| Job | Command | Time |
+|-----|---------|-----:|
+| Proposal with 1 chart, to Word | `orna build proposal.orna -o proposal.docx` | **0.7 s** |
+| Sales review with 4 charts, to Word | `orna build sales-review.orna -o sales-review.docx` | **1.2 s** |
+| Demo with 7 charts and pictures, to Word | `orna build demo.orna -o demo.docx` | **1.7 s** |
+| Very large document with 900 tables, to Word | `orna build huge.md -o huge.docx` | **1.2 s** |
+| Deck of 5 slides, to PowerPoint | `orna build slides.orna -o slides.pptx` | **2.5 s** |
+| Deck of 7 slides, to PowerPoint | `orna build pitch.orna -o pitch.pptx` | **3.1 s** |
+| This website, all 92 pages | `orna build site -o dist -rebuild-all` | **0.30 s** |
+| This website, nothing changed | `orna build site -o dist` | **0.21 s** |
+
+Slides, charts and diagrams are drawn by Chrome, with up to four running at once. That is most of the time of an export: text and tables need no browser.
+
+These times are with the regular Google Chrome. The smaller `chrome-headless-shell`, which [`orna install-chrome`](/docs/cli.orna#orna-install-chrome) downloads, starts faster: with it, the proposal takes 0.4 seconds, the sales review 0.5, the demo 1.0, and the two decks 1.8 and 2.3.
+
+The same build turns the three documents above into HTML in 21 ms, 61 ms and 490 ms. It is newer than the one in the comparison with other tools, which is only updated when all the tools are timed together.
+
 ## Run it yourself
 
 These numbers come from one Intel laptop running Ubuntu 22.04 (details under [Test setup](#test-setup)). Run the same script on yours, with the same files or your own:
@@ -199,6 +220,7 @@ nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
 | Operating system | Ubuntu 22.04.5 LTS (Linux 6.8) |
 | Versions | Ornadoc development build of December 2026, pandoc 3.6.4, typst 0.13.1, Hugo 0.145.0 extended, MkDocs 1.6.1, Marp CLI 4.5.1, Google Chrome 149 |
 | Runs | All tools were measured in one session in December 2026. Each number is the median of 10 runs for the small and large documents, and of 5 runs for the very large one. |
+| Word, PowerPoint and websites | Measured on 31 December 2026 with a development build made after Ornadoc 0.3.1. Each number is the median after one warm-up run: of 5 runs for Word and PowerPoint, and of 10 for the website and HTML. |
 | Same work | For each document, we checked that every tool's HTML has all the sections, tables and links. |
 | Marp | Marp makes slides, so the script starts a new slide at each heading. Text that does not fit on a slide is cut off in its PDF. |
 

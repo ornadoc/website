@@ -154,7 +154,7 @@ The download is over 100 MB and takes about 300 MB on disk. It goes into `orna/c
 | `ORNA_PLUGINS` | The folder [plugins](/plugins/index.orna) are installed in and loaded from. Default: `orna/plugins` in your user config folder |
 | `ORNA_CONFIG` | Path to a [shared settings file](/docs/page-settings.orna#shared-settings-ornarc) for every command. Without it, Ornadoc uses the nearest `.ornarc` above each document |
 | `ORNA_PREVIEW_PORTS` | Port range `orna preview` takes the first free port from. Default: `4321-4340` |
-| `ORNA_CHROME` | Path to the browser for PDF export. Without it, Ornadoc uses the one from [`orna install-chrome`](#orna-install-chrome), then looks for `chrome-headless-shell`, Google Chrome, Chromium and Microsoft Edge on `PATH` and in their usual install folders on macOS and Windows. Only PDF export needs a browser: see [CI and Docker](/docs/faq.orna#ci) and [PDF export is slow](/docs/faq.orna#slow-pdf) |
+| `ORNA_CHROME` | Path to the browser for PDF and PowerPoint export, and the charts, diagrams, QR codes and SVG images in Word files. Without it, Ornadoc uses the one from [`orna install-chrome`](#orna-install-chrome), then looks for `chrome-headless-shell`, Google Chrome, Chromium and Microsoft Edge on `PATH` and in their usual install folders on macOS and Windows. Nothing else needs a browser: see [CI and Docker](/docs/faq.orna#ci) and [PDF export is slow](/docs/faq.orna#slow-pdf) |
 
 :::
 

@@ -268,6 +268,8 @@ pdf:
 
 In headers and footers, `{title}` is the title, `{page}` the page number, `{pages}` the page count, and `{{name}}` any variable. A [`cover`](/docs/blocks.orna#cover) page has no header or footer.
 
+A [Word file](/docs/reports.orna#word-and-google-docs) uses these settings too, with two differences: its margins are at least 1 cm, and a cover page has the header and footer. A slide deck exported to Word is on A4 pages, without them.
+
 ## Variables
 
 Your own values go under `vars:`. Write `{{name}}` anywhere in the text, and in headers and footers. `{{title}}` is the title, unless `vars:` has its own `title`.

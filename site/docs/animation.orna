@@ -279,11 +279,12 @@ PDFs show the final state.
 
 To animate plain Markdown, such as a heading or a list, put it in a [`::: container`](/docs/blocks.orna#container) or a [`::: center`](/docs/blocks.orna#center) block. Inline, `:span[new]{animate:fade}` fades in one word.
 
-## In slides, PDFs and PowerPoint
+## In slides, PDFs, PowerPoint and Word
 
 - **Slides** - each slide plays its animations when you open it, and again when you come back to it.
 - **PDF** - animations are skipped, so every page shows the final state: whole charts, visible blocks.
 - **PowerPoint** - the `.pptx` export has no animations; each slide shows its content.
+- **Word** - the `.docx` export has no animations either; charts are pictures of the final state.
 - **Reduced motion** - readers who turned on "reduce motion" in their system settings see the final state, without animation.
 
 :::

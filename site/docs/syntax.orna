@@ -42,11 +42,11 @@ Any **Markdown** here, including other blocks.
 | `timeline` | A bullet list drawn as a timeline |
 | `chart` | Charts with optional target and average lines, see [Data & charts](/docs/data.orna) |
 | `toc` | A table of contents of the page |
-| `cover` | A full first page for PDFs |
+| `cover` | A full first page for PDFs, a shaded box on its own page in Word |
 | `include file:...` | Inserts another file |
 | `search` | A site search box |
 | `theme-toggle` | A light/dark mode button |
-| `pagebreak` | A page break in PDFs, a new slide in decks |
+| `pagebreak` | A page break in PDFs and Word files, a new slide in decks |
 
 Each block, with all its options and an example, is in the [Blocks reference](/docs/blocks.orna).
 

@@ -381,7 +381,7 @@ A table of contents of the page's headings, with links. :badge[no closing]{neutr
 
 ## cover
 
-A full first page for PDF reports: it fills the page edge to edge and has no header or footer. On screen it fills the window, like a title screen.
+A full first page for PDF reports: it fills the page edge to edge and has no header or footer. On screen it fills the window, like a title screen. In a [Word file](/docs/reports.orna#word-and-google-docs) it is a shaded box on a page of its own.
 
 ````
 ::: cover background:"linear-gradient(135deg, #1e3a8a, #7c3aed)" color:white
@@ -466,7 +466,7 @@ To style dark mode yourself, see [custom CSS](/docs/page-settings.orna#dark-mode
 
 ## pagebreak
 
-Starts a new page in PDFs, and a new slide in a [slide deck](/docs/reports.orna#slides) (HTML, PDF and PowerPoint). In a report it does nothing on screen. :badge[no closing]{neutral}
+Starts a new page in PDFs and Word files, and a new slide in a [slide deck](/docs/reports.orna#slides) (HTML, PDF and PowerPoint). In a report it does nothing on screen. :badge[no closing]{neutral}
 
 ````
 ::: pagebreak

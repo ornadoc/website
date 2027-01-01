@@ -77,7 +77,7 @@ Markdown has no callout of its own, so this is a quote; some sites, such as GitH
 | Tables from a CSV file | Built in, sortable | No | Your components | Built in |
 | Web page | Yes | With a converter | Through your JavaScript build | Yes |
 | PDF | Yes, printed by Chrome, Chromium or Edge | With another tool | With another tool | Yes, with Asciidoctor PDF |
-| Word file | Yes, with text and tables to edit | With another tool | With another tool | With another tool |
+| Word file (`.docx`) | [Yes, with text and tables to edit](/docs/reports.orna#word-and-google-docs) | With another tool | With another tool | With another tool |
 | Slides | In the browser, PDF, PowerPoint | With another tool | With another tool | In the browser, with Asciidoctor reveal.js |
 | EPUB, DocBook, man pages | No | With another tool | With another tool | Yes, EPUB with an add-on |
 | You install | One program | Depends on the tool | Node.js packages | Asciidoctor, on Ruby, Node.js or Java |

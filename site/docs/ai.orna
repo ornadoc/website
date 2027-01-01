@@ -23,7 +23,7 @@ It is also cheaper than asking for HTML: in [our test](/ai-benchmark/index.orna)
 1. **Give your assistant an example.** Download any `.orna` file from the [templates](/templates/index.orna), or paste the [cheat sheet](#cheat-sheet) below.
 2. **Ask for your document**, with your data. Say "as an Ornadoc file".
 3. **Check it:** `orna check report.orna`. If there are errors, paste them back. Coding agents run the check and fix the file themselves.
-4. **Build it:** `orna build report.orna -o report.pdf`.
+4. **Build it:** `orna build report.orna -o report.pdf`, or `-o report.docx` for a Word file to edit.
 :::
 
 ## Prompts that work

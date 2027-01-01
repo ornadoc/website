@@ -124,6 +124,8 @@ paths:
 
 Any other name is a language to highlight: `orna`, `md`, `go`, `js`, `ts`, `php`, `java`, `css`, `html`, `python`, `bash`, `sql`, `yaml`, `json`, `rust`, `c`, `kotlin`, `swift` and [hundreds more](https://github.com/alecthomas/chroma#supported-languages). Colors are written into the page, so PDFs keep them.
 
+Code takes `id:` and `class:` after the language, for [custom CSS](/docs/page-settings.orna#custom-css-page-ids-and-classes) and links in the page: `` ```go class:small ``. Anything else after the language is ignored. The background and the colors of the code are written on its elements, so to change those in `custom.css`, add `!important`.
+
 ```go
 func main() {
 	fmt.Println("Hello from Ornadoc")

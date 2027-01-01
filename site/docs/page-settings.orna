@@ -304,6 +304,7 @@ Every page gets one `id`, on its `<main>`, from its file name and folder. Every 
 | a plugin block `::: note` | `.orna-note` |
 | `::: box id:promo` | `#promo` - an id you set yourself, for one item or an in-page link |
 | `::: box class:"quiet wide"` | `.quiet`, `.wide` - classes you set yourself, for as many blocks as you like |
+| `` ```go class:small `` | `.small` - every fenced block takes `id:` and `class:` too, code included |
 
 ```css
 /* custom.css */

@@ -151,7 +151,7 @@ Everything you know still works, and your `.md` files build as they are. When a 
 ::: grid 2
 ::: card title:"Markdown"
 ````
-**Revenue:** $588k (+8%)
+**Revenue:** $588k (+7%)
 
 **Deals won:** 23
 
@@ -162,7 +162,7 @@ Everything you know still works, and your `.md` files build as they are. When a 
 | Nov   | 588 |
 ````
 
-**Revenue:** $588k (+8%)
+**Revenue:** $588k (+7%)
 
 **Deals won:** 23
 
@@ -176,7 +176,7 @@ Everything you know still works, and your `.md` files build as they are. When a 
 ````
 ::: grid 2
 ::: card title:"Revenue"
-**$588k** :badge[+8%]{success}
+**$588k** :badge[+7%]{success}
 :::
 ::: card title:"Deals won"
 **23**
@@ -190,7 +190,7 @@ Actual: 529, 550, 588
 
 ::: grid 2
 ::: card title:"Revenue"
-**$588k** :badge[+8%]{success}
+**$588k** :badge[+7%]{success}
 :::
 ::: card title:"Deals won"
 **23**
